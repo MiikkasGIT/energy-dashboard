@@ -11,7 +11,16 @@ import {
   integerPart,
   thousandsPart,
 } from './readings.format';
-import type { AssetEnergyShare } from './readings.types';
+import type { AssetEnergyShare, AssetSortField, SortDirection } from './readings.types';
+
+interface Column {
+  label: string;
+  /** null for a column that cannot be sorted. */
+  field: AssetSortField | null;
+  isNumeric: boolean;
+  cellClass: string;
+  paddingClass: string;
+}
 
 interface Props {
   /** Empty while the assets are still loading. */
@@ -21,14 +30,80 @@ interface Props {
   hasError: boolean;
   /** The asset the page is filtered by, null for all assets. */
   selectedAsset: string | null;
+  sortBy: AssetSortField;
+  direction: SortDirection;
 }
 
 interface Emits {
   select: [asset: string];
+  sort: [field: AssetSortField];
 }
 
 const props = defineProps<Props>();
 defineEmits<Emits>();
+
+const columns: Column[] = [
+  {
+    label: 'Asset',
+    field: 'asset',
+    isNumeric: false,
+    cellClass: 'sm:w-[36%]',
+    paddingClass: 'px-4 sm:ps-6',
+  },
+  {
+    label: '',
+    field: null,
+    isNumeric: false,
+    cellClass: 'hidden w-[22%] sm:table-cell',
+    paddingClass: '',
+  },
+  {
+    label: 'Consumption (MWh)',
+    field: 'totalEnergyKwh',
+    isNumeric: true,
+    cellClass: 'sm:w-[16%]',
+    paddingClass: 'px-2 sm:px-4',
+  },
+  {
+    label: 'Share',
+    field: null,
+    isNumeric: true,
+    cellClass: 'sm:w-[11%]',
+    paddingClass: 'px-2 sm:px-4',
+  },
+  {
+    label: 'High-price cost (€)',
+    field: 'highPriceCostEur',
+    isNumeric: true,
+    cellClass: 'sm:w-[15%]',
+    paddingClass: 'ps-2 pe-4 sm:ps-4 sm:pe-6',
+  },
+];
+
+/** Columns that cannot be sorted have no aria-sort at all. */
+function ariaSort(column: Column): 'ascending' | 'descending' | 'none' | undefined {
+  if (column.field === null) {
+    return undefined;
+  }
+  if (props.sortBy !== column.field) {
+    return 'none';
+  }
+  if (props.direction === 'asc') {
+    return 'ascending';
+  }
+  return 'descending';
+}
+
+/**
+ * Numbers are aligned to the end, with the arrow before the label so the label stays above them.
+ * The negative margin keeps the arrow from widening the column, which has no room on a phone.
+ */
+function alignmentClass(column: Column): string {
+  if (column.isNumeric) {
+    return 'flex-row-reverse text-end [&>svg]:-ms-4.5';
+  }
+  return 'text-start';
+}
 
 const largestEnergyShare = computed((): number => {
   let largestShare = 0;
@@ -73,21 +148,44 @@ function rowClass(asset: AssetEnergyShare): string {
       <table class="w-full text-start sm:min-w-3xl sm:table-fixed sm:whitespace-nowrap">
         <thead class="text-xs text-white/60">
           <tr>
-            <th scope="col" class="px-4 pt-1 pb-2.5 text-start font-medium sm:w-[36%] sm:ps-6">
-              Asset
-            </th>
-            <th class="hidden w-[22%] sm:table-cell" />
-            <th scope="col" class="px-2 pt-1 pb-2.5 text-end font-medium sm:w-[16%] sm:px-4">
-              Consumption (MWh)
-            </th>
-            <th scope="col" class="px-2 pt-1 pb-2.5 text-end font-medium sm:w-[11%] sm:px-4">
-              Share
-            </th>
             <th
+              v-for="column in columns"
+              :key="column.label"
               scope="col"
-              class="ps-2 pe-4 pt-1 pb-2.5 text-end font-medium sm:w-[15%] sm:ps-4 sm:pe-6"
+              :aria-sort="ariaSort(column)"
+              class="p-0 font-medium"
+              :class="column.cellClass"
             >
-              High-price cost (€)
+              <button
+                v-if="column.field !== null"
+                type="button"
+                class="flex w-full cursor-pointer items-center gap-1 pt-1 pb-2.5 transition-colors duration-150 ease-out motion-reduce:transition-none hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand"
+                :class="[column.paddingClass, alignmentClass(column)]"
+                @click="$emit('sort', column.field)"
+              >
+                {{ column.label }}
+                <svg
+                  v-if="sortBy === column.field"
+                  aria-hidden="true"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="size-3.5 shrink-0 text-white"
+                  :class="{ 'rotate-180': direction === 'desc' }"
+                >
+                  <path d="M7 11V3M3.5 6.5 7 3l3.5 3.5" />
+                </svg>
+              </button>
+              <span
+                v-else
+                class="block pt-1 pb-2.5"
+                :class="[column.paddingClass, alignmentClass(column)]"
+              >
+                {{ column.label }}
+              </span>
             </th>
           </tr>
         </thead>

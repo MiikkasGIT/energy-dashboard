@@ -1,87 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import {
-  fetchEnergyByAsset,
-  fetchHourlyReadings,
-  fetchReadings,
-} from '../src/readings/readings.api';
-import type { ReadingsQuery } from '../src/readings/readings.types';
-
-const query: ReadingsQuery = {
-  range: '28d',
-  asset: null,
-  page: 2,
-  size: 10,
-  sortBy: 'energyKwh',
-  direction: 'desc',
-};
-
-const pageJson = {
-  content: [
-    {
-      id: '0b0e5a0e-6f0c-4c58-9a59-0e4a3c1d2f10',
-      externalId: 'R00002',
-      asset: 'Compressed air station',
-      assetType: 'compressor',
-      measuredAt: '2026-11-15T23:00:00.000Z',
-      energyKwh: 169.1,
-      priceEurMwh: 87.54,
-      priceLevel: 'MEDIUM',
-    },
-  ],
-  totalElements: 21,
-  totalPages: 3,
-  page: 2,
-  size: 10,
-};
+import { fetchEnergyByAsset, fetchHourlyReadings } from '../src/readings/readings.api';
 
 function mockFetch(response: Response): ReturnType<typeof vi.fn> {
   const fetchMock = vi.fn().mockResolvedValue(response);
   vi.stubGlobal('fetch', fetchMock);
   return fetchMock;
 }
-
-describe('fetchReadings', () => {
-  afterEach(() => {
-    vi.unstubAllGlobals();
-  });
-
-  it('sends range, paging and sorting as query parameters', async () => {
-    const fetchMock = mockFetch(Response.json(pageJson));
-
-    await fetchReadings(query);
-
-    expect(fetchMock).toHaveBeenCalledWith(
-      '/api/readings?range=28d&page=2&size=10&sortBy=energyKwh&direction=desc',
-    );
-  });
-
-  it('adds the asset to the query parameters when one is selected', async () => {
-    const fetchMock = mockFetch(Response.json(pageJson));
-
-    await fetchReadings({ ...query, asset: 'Paint shop dryer' });
-
-    expect(fetchMock).toHaveBeenCalledWith(
-      '/api/readings?range=28d&page=2&size=10&sortBy=energyKwh&direction=desc&asset=Paint+shop+dryer',
-    );
-  });
-
-  it('returns the page with the time as a Date', async () => {
-    mockFetch(Response.json(pageJson));
-
-    const page = await fetchReadings(query);
-
-    expect(page.totalElements).toBe(21);
-    expect(page.totalPages).toBe(3);
-    expect(page.content[0]?.measuredAt).toEqual(new Date('2026-11-15T23:00:00.000Z'));
-    expect(page.content[0]?.energyKwh).toBe(169.1);
-  });
-
-  it('throws when the server answers with an error', async () => {
-    mockFetch(Response.json({ message: 'Internal server error' }, { status: 500 }));
-
-    await expect(fetchReadings(query)).rejects.toThrow('status 500');
-  });
-});
 
 const hourlyReadingsJson = {
   period: { start: '2026-11-15T23:00:00.000Z', end: '2026-11-22T22:00:00.000Z' },
@@ -142,7 +66,7 @@ describe('fetchEnergyByAsset', () => {
     vi.unstubAllGlobals();
   });
 
-  it('asks for the range and returns the assets as the server sends them', async () => {
+  it('asks for the range and the sorting and returns the assets as the server sends them', async () => {
     const assetsJson = [
       {
         asset: 'Paint shop dryer',
@@ -154,15 +78,17 @@ describe('fetchEnergyByAsset', () => {
     ];
     const fetchMock = mockFetch(Response.json(assetsJson));
 
-    const assets = await fetchEnergyByAsset('all');
+    const assets = await fetchEnergyByAsset('all', 'highPriceCostEur', 'asc');
 
-    expect(fetchMock).toHaveBeenCalledWith('/api/readings/by-asset?range=all');
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/readings/by-asset?range=all&sortBy=highPriceCostEur&direction=asc',
+    );
     expect(assets).toEqual(assetsJson);
   });
 
   it('throws when the server answers with an error', async () => {
     mockFetch(Response.json({ message: 'Internal server error' }, { status: 500 }));
 
-    await expect(fetchEnergyByAsset('all')).rejects.toThrow('status 500');
+    await expect(fetchEnergyByAsset('all', 'totalEnergyKwh', 'desc')).rejects.toThrow('status 500');
   });
 });

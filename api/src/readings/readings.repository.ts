@@ -1,11 +1,11 @@
-import { asc, between, desc, eq, sql, sum, type SQL } from 'drizzle-orm';
+import { asc, between, desc, eq, sql, sum, type SQL, type SQLWrapper } from 'drizzle-orm';
 import type { Database } from '../db/client';
-import { energyReadings, type EnergyReading } from '../db/schema';
+import { energyReadings } from '../db/schema';
 import type {
   AssetEnergy,
   AssetFilter,
+  AssetsQuery,
   HourlyReading,
-  ReadingsQuery,
   TimeWindow,
 } from './readings.schemas';
 
@@ -13,11 +13,16 @@ export interface ReadingsRepository {
   /** The first and the last hour that have readings. */
   findDataPeriod(): Promise<TimeWindow>;
   findAssetNames(): Promise<string[]>;
-  findPage(query: ReadingsQuery, window: TimeWindow, asset: AssetFilter): Promise<EnergyReading[]>;
-  count(window: TimeWindow, asset: AssetFilter): Promise<number>;
   findHours(window: TimeWindow, asset: AssetFilter): Promise<HourlyReading[]>;
-  findAssets(window: TimeWindow, asset: AssetFilter): Promise<AssetEnergy[]>;
+  findAssets(window: TimeWindow, query: AssetsQuery): Promise<AssetEnergy[]>;
 }
+
+const assetTotalEnergyKwh = sum(energyReadings.energyKwh).mapWith(Number);
+// An asset that never ran in a HIGH price hour has no rows to add up, so the sum is null.
+const assetHighPriceCostEur =
+  sql`coalesce(sum(${energyReadings.energyKwh} * ${energyReadings.priceEurMwh} / 1000) filter (where ${energyReadings.priceLevel} = 'HIGH'), 0)`.mapWith(
+    Number,
+  );
 
 /** The rows inside the window, and only those of the asset when one is given. */
 function matchesFilter(window: TimeWindow, asset: AssetFilter): SQL {
@@ -28,8 +33,18 @@ function matchesFilter(window: TimeWindow, asset: AssetFilter): SQL {
   return sql`${isInWindow} and ${eq(energyReadings.asset, asset)}`;
 }
 
-function buildSortOrder(query: ReadingsQuery): SQL {
-  const sortColumn = energyReadings[query.sortBy];
+function findAssetSortColumn(sortBy: AssetsQuery['sortBy']): SQLWrapper {
+  if (sortBy === 'asset') {
+    return energyReadings.asset;
+  }
+  if (sortBy === 'highPriceCostEur') {
+    return assetHighPriceCostEur;
+  }
+  return assetTotalEnergyKwh;
+}
+
+function buildAssetSortOrder(query: AssetsQuery): SQL {
+  const sortColumn = findAssetSortColumn(query.sortBy);
   if (query.direction === 'desc') {
     return desc(sortColumn);
   }
@@ -60,25 +75,6 @@ export function createReadingsRepository(database: Database): ReadingsRepository
     return assetNames;
   }
 
-  async function findPage(
-    query: ReadingsQuery,
-    window: TimeWindow,
-    asset: AssetFilter,
-  ): Promise<EnergyReading[]> {
-    // The id is the second sort key, so rows with equal values keep a stable order across pages.
-    return database
-      .select()
-      .from(energyReadings)
-      .where(matchesFilter(window, asset))
-      .orderBy(buildSortOrder(query), asc(energyReadings.id))
-      .limit(query.size)
-      .offset(query.page * query.size);
-  }
-
-  async function count(window: TimeWindow, asset: AssetFilter): Promise<number> {
-    return database.$count(energyReadings, matchesFilter(window, asset));
-  }
-
   async function findHours(window: TimeWindow, asset: AssetFilter): Promise<HourlyReading[]> {
     return database
       .select({
@@ -93,26 +89,20 @@ export function createReadingsRepository(database: Database): ReadingsRepository
       .orderBy(asc(energyReadings.measuredAt));
   }
 
-  async function findAssets(window: TimeWindow, asset: AssetFilter): Promise<AssetEnergy[]> {
-    const totalEnergyKwh = sum(energyReadings.energyKwh).mapWith(Number);
-    // An asset that never ran in a HIGH price hour has no rows to add up, so the sum is null.
-    const highPriceCostEur =
-      sql`coalesce(sum(${energyReadings.energyKwh} * ${energyReadings.priceEurMwh} / 1000) filter (where ${energyReadings.priceLevel} = 'HIGH'), 0)`.mapWith(
-        Number,
-      );
-
+  async function findAssets(window: TimeWindow, query: AssetsQuery): Promise<AssetEnergy[]> {
+    // The asset name is the second sort key, so assets with equal values keep a stable order.
     return database
       .select({
         asset: energyReadings.asset,
         assetType: energyReadings.assetType,
-        totalEnergyKwh,
-        highPriceCostEur,
+        totalEnergyKwh: assetTotalEnergyKwh,
+        highPriceCostEur: assetHighPriceCostEur,
       })
       .from(energyReadings)
-      .where(matchesFilter(window, asset))
+      .where(between(energyReadings.measuredAt, window.start, window.end))
       .groupBy(energyReadings.asset, energyReadings.assetType)
-      .orderBy(desc(totalEnergyKwh));
+      .orderBy(buildAssetSortOrder(query), asc(energyReadings.asset));
   }
 
-  return { findDataPeriod, findAssetNames, findPage, count, findHours, findAssets };
+  return { findDataPeriod, findAssetNames, findHours, findAssets };
 }

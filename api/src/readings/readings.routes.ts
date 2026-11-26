@@ -2,15 +2,14 @@ import type { FastifyInstance } from 'fastify';
 import type { Database } from '../db/client';
 import { createReadingsRepository } from './readings.repository';
 import {
+  assetsQuerySchema,
   createAssetQuerySchema,
   rangeQuerySchema,
-  readingsQuerySchema,
   type AssetEnergyShare,
   type AssetFilter,
   type HourlyReadings,
-  type ReadingsPage,
 } from './readings.schemas';
-import { getEnergyByAsset, getHourlyReadings, getReadingsPage } from './readings.service';
+import { getEnergyByAsset, getHourlyReadings } from './readings.service';
 
 export interface ReadingsRoutesOptions {
   database: Database;
@@ -27,22 +26,15 @@ export async function readingsRoutes(
     return createAssetQuerySchema(assetNames).parse(requestQuery).asset;
   }
 
-  app.get('/api/readings', async (request): Promise<ReadingsPage> => {
-    // An invalid query throws a ZodError, the central error handler turns it into a 400.
-    const query = readingsQuerySchema.parse(request.query);
-    const asset = await parseAsset(request.query);
-    return getReadingsPage(repository, query, asset);
-  });
-
   app.get('/api/readings/hourly', async (request): Promise<HourlyReadings> => {
+    // An invalid query throws a ZodError, the central error handler turns it into a 400.
     const query = rangeQuerySchema.parse(request.query);
     const asset = await parseAsset(request.query);
     return getHourlyReadings(repository, query.range, asset);
   });
 
   app.get('/api/readings/by-asset', async (request): Promise<AssetEnergyShare[]> => {
-    const query = rangeQuerySchema.parse(request.query);
-    const asset = await parseAsset(request.query);
-    return getEnergyByAsset(repository, query.range, asset);
+    const query = assetsQuerySchema.parse(request.query);
+    return getEnergyByAsset(repository, query);
   });
 }

@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import type { EnergyReading } from '../src/db/schema';
 import type { ReadingsRepository } from '../src/readings/readings.repository';
 import type {
   AssetEnergy,
   AssetFilter,
+  AssetsQuery,
   HourlyReading,
-  ReadingsQuery,
   TimeWindow,
 } from '../src/readings/readings.schemas';
 import {
@@ -15,20 +14,8 @@ import {
   calculateWindow,
   getEnergyByAsset,
   getHourlyReadings,
-  getReadingsPage,
   summarizeHours,
 } from '../src/readings/readings.service';
-
-const reading: EnergyReading = {
-  id: '0b0e5a0e-6f0c-4c58-9a59-0e4a3c1d2f10',
-  externalId: 'T00001',
-  asset: 'Compressed air station',
-  assetType: 'compressor',
-  measuredAt: new Date('2026-11-16T00:00:00+01:00'),
-  energyKwh: 169.1,
-  priceEurMwh: 87.54,
-  priceLevel: 'MEDIUM',
-};
 
 const hours: HourlyReading[] = [
   {
@@ -89,33 +76,23 @@ const previousHours: HourlyReading[] = [
 interface FakeRepository extends ReadingsRepository {
   /** Every window the service asked for, in the order of the calls. */
   requestedWindows: TimeWindow[];
-  /** The asset filter of every call, in the same order. */
+  /** The asset filter of every call that takes one, in the order of the calls. */
   requestedAssets: AssetFilter[];
+  /** The query of every call for the assets. */
+  requestedAssetQueries: AssetsQuery[];
 }
 
-function createFakeRepository(content: EnergyReading[], total: number): FakeRepository {
+function createFakeRepository(): FakeRepository {
   const requestedWindows: TimeWindow[] = [];
   const requestedAssets: AssetFilter[] = [];
+  const requestedAssetQueries: AssetsQuery[] = [];
 
   return {
     requestedWindows,
     requestedAssets,
+    requestedAssetQueries,
     findDataPeriod: async (): Promise<TimeWindow> => dataPeriod,
     findAssetNames: async (): Promise<string[]> => ['Induction furnace 1', 'Forklift charging'],
-    findPage: async (
-      query: ReadingsQuery,
-      window: TimeWindow,
-      asset: AssetFilter,
-    ): Promise<EnergyReading[]> => {
-      requestedWindows.push(window);
-      requestedAssets.push(asset);
-      return content;
-    },
-    count: async (window: TimeWindow, asset: AssetFilter): Promise<number> => {
-      requestedWindows.push(window);
-      requestedAssets.push(asset);
-      return total;
-    },
     findHours: async (window: TimeWindow, asset: AssetFilter): Promise<HourlyReading[]> => {
       requestedWindows.push(window);
       requestedAssets.push(asset);
@@ -124,16 +101,12 @@ function createFakeRepository(content: EnergyReading[], total: number): FakeRepo
       }
       return previousHours;
     },
-    findAssets: async (window: TimeWindow, asset: AssetFilter): Promise<AssetEnergy[]> => {
+    findAssets: async (window: TimeWindow, query: AssetsQuery): Promise<AssetEnergy[]> => {
       requestedWindows.push(window);
-      requestedAssets.push(asset);
+      requestedAssetQueries.push(query);
       return assets;
     },
   };
-}
-
-function createQuery(page: number, size: number): ReadingsQuery {
-  return { range: '7d', page, size, sortBy: 'measuredAt', direction: 'asc' };
 }
 
 describe('calculateWindow', () => {
@@ -170,82 +143,6 @@ describe('calculatePreviousWindow', () => {
 
   it('returns no previous window for the range "all"', () => {
     expect(calculatePreviousWindow('all', dataPeriod)).toBeNull();
-  });
-});
-
-describe('getReadingsPage', () => {
-  it('returns the content together with the paging information', async () => {
-    const repository = createFakeRepository([reading], 21);
-
-    const result = await getReadingsPage(repository, createQuery(2, 10), undefined);
-
-    expect(result).toEqual({
-      content: [reading],
-      totalElements: 21,
-      totalPages: 3,
-      page: 2,
-      size: 10,
-    });
-  });
-
-  it('does not add an extra page when the total is an exact multiple of the size', async () => {
-    const repository = createFakeRepository([reading], 20);
-
-    const result = await getReadingsPage(repository, createQuery(0, 10), undefined);
-
-    expect(result.totalPages).toBe(2);
-  });
-
-  it('reports zero pages for an empty table', async () => {
-    const repository = createFakeRepository([], 0);
-
-    const result = await getReadingsPage(repository, createQuery(0, 10), undefined);
-
-    expect(result.totalPages).toBe(0);
-    expect(result.content).toEqual([]);
-  });
-
-  it('reads and counts only the readings inside the window of the range', async () => {
-    const repository = createFakeRepository([reading], 21);
-
-    await getReadingsPage(repository, createQuery(0, 10), undefined);
-
-    expect(repository.requestedWindows).toEqual([lastWeek, lastWeek]);
-  });
-});
-
-describe('the asset filter', () => {
-  it('reads and counts the page of all assets when no asset is given', async () => {
-    const repository = createFakeRepository([reading], 21);
-
-    await getReadingsPage(repository, createQuery(0, 10), undefined);
-
-    expect(repository.requestedAssets).toEqual([undefined, undefined]);
-  });
-
-  it('reads and counts only the page of the given asset', async () => {
-    const repository = createFakeRepository([reading], 21);
-
-    await getReadingsPage(repository, createQuery(0, 10), 'Induction furnace 1');
-
-    expect(repository.requestedAssets).toEqual(['Induction furnace 1', 'Induction furnace 1']);
-  });
-
-  it('reads the hours of the given asset for the summary and for the previous summary', async () => {
-    const repository = createFakeRepository([], 0);
-
-    await getHourlyReadings(repository, '7d', 'Induction furnace 1');
-
-    expect(repository.requestedWindows).toEqual([lastWeek, weekBeforeLast]);
-    expect(repository.requestedAssets).toEqual(['Induction furnace 1', 'Induction furnace 1']);
-  });
-
-  it('reads the energy of the given asset only', async () => {
-    const repository = createFakeRepository([], 0);
-
-    await getEnergyByAsset(repository, '7d', 'Forklift charging');
-
-    expect(repository.requestedAssets).toEqual(['Forklift charging']);
   });
 });
 
@@ -370,7 +267,7 @@ describe('averageWorkdayProfile', () => {
 
 describe('getHourlyReadings', () => {
   it('returns the period, the workday profile and the summary of the range', async () => {
-    const repository = createFakeRepository([], 0);
+    const repository = createFakeRepository();
 
     const result = await getHourlyReadings(repository, '7d', undefined);
 
@@ -380,7 +277,7 @@ describe('getHourlyReadings', () => {
   });
 
   it('returns the summary of the period right before as previousSummary', async () => {
-    const repository = createFakeRepository([], 0);
+    const repository = createFakeRepository();
 
     const result = await getHourlyReadings(repository, '7d', undefined);
 
@@ -393,8 +290,17 @@ describe('getHourlyReadings', () => {
     });
   });
 
+  it('reads the hours of the given asset for the summary and for the previous summary', async () => {
+    const repository = createFakeRepository();
+
+    await getHourlyReadings(repository, '7d', 'Induction furnace 1');
+
+    expect(repository.requestedWindows).toEqual([lastWeek, weekBeforeLast]);
+    expect(repository.requestedAssets).toEqual(['Induction furnace 1', 'Induction furnace 1']);
+  });
+
   it('returns no previousSummary for the range "all"', async () => {
-    const repository = createFakeRepository([], 0);
+    const repository = createFakeRepository();
 
     const result = await getHourlyReadings(repository, 'all', undefined);
 
@@ -420,12 +326,14 @@ describe('addEnergyShares', () => {
 });
 
 describe('getEnergyByAsset', () => {
-  it('returns the assets of the range with their shares', async () => {
-    const repository = createFakeRepository([], 0);
+  it('returns the assets of the range with their shares, in the order of the repository', async () => {
+    const repository = createFakeRepository();
+    const query: AssetsQuery = { range: '28d', sortBy: 'highPriceCostEur', direction: 'asc' };
 
-    const result = await getEnergyByAsset(repository, '28d', undefined);
+    const result = await getEnergyByAsset(repository, query);
 
     expect(result).toEqual(addEnergyShares(assets));
     expect(repository.requestedWindows).toEqual([calculateWindow('28d', dataPeriod)]);
+    expect(repository.requestedAssetQueries).toEqual([query]);
   });
 });

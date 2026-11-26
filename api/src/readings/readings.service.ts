@@ -3,10 +3,9 @@ import type {
   AssetEnergy,
   AssetEnergyShare,
   AssetFilter,
+  AssetsQuery,
   HourlyReading,
   HourlyReadings,
-  ReadingsPage,
-  ReadingsQuery,
   ReadingsRange,
   ReadingsSummary,
   TimeWindow,
@@ -84,25 +83,6 @@ async function getWindow(
 ): Promise<TimeWindow> {
   const dataPeriod = await repository.findDataPeriod();
   return calculateWindow(range, dataPeriod);
-}
-
-export async function getReadingsPage(
-  repository: ReadingsRepository,
-  query: ReadingsQuery,
-  asset: AssetFilter,
-): Promise<ReadingsPage> {
-  const window = await getWindow(repository, query.range);
-  const content = await repository.findPage(query, window, asset);
-  const totalElements = await repository.count(window, asset);
-  const totalPages = Math.ceil(totalElements / query.size);
-
-  return {
-    content,
-    totalElements,
-    totalPages,
-    page: query.page,
-    size: query.size,
-  };
 }
 
 /** What the energy of one hour cost at the day-ahead price of that hour. */
@@ -261,10 +241,9 @@ export function addEnergyShares(assets: AssetEnergy[]): AssetEnergyShare[] {
 
 export async function getEnergyByAsset(
   repository: ReadingsRepository,
-  range: ReadingsRange,
-  asset: AssetFilter,
+  query: AssetsQuery,
 ): Promise<AssetEnergyShare[]> {
-  const window = await getWindow(repository, range);
-  const assets = await repository.findAssets(window, asset);
+  const window = await getWindow(repository, query.range);
+  const assets = await repository.findAssets(window, query);
   return addEnergyShares(assets);
 }

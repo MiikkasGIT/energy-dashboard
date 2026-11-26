@@ -1,42 +1,14 @@
-export type PriceLevel = 'LOW' | 'MEDIUM' | 'HIGH';
+type PriceLevel = 'LOW' | 'MEDIUM' | 'HIGH';
 
-export type SortField =
-  'asset' | 'assetType' | 'measuredAt' | 'energyKwh' | 'priceEurMwh' | 'priceLevel';
+/** The columns "Consumption by asset" can be sorted by. */
+export type AssetSortField = 'asset' | 'totalEnergyKwh' | 'highPriceCostEur';
 
 export type SortDirection = 'asc' | 'desc';
 
 export type ReadingsRange = '7d' | '28d' | 'all';
 
-export interface Reading {
-  id: string;
-  externalId: string;
-  asset: string;
-  assetType: string;
-  measuredAt: Date;
-  energyKwh: number;
-  priceEurMwh: number;
-  priceLevel: PriceLevel;
-}
-
-export interface ReadingsPage {
-  content: Reading[];
-  totalElements: number;
-  totalPages: number;
-  page: number;
-  size: number;
-}
-
 /** The name of the asset the page is filtered by, null for all assets. */
 export type AssetFilter = string | null;
-
-export interface ReadingsQuery {
-  range: ReadingsRange;
-  asset: AssetFilter;
-  page: number;
-  size: number;
-  sortBy: SortField;
-  direction: SortDirection;
-}
 
 /** The first and the last hour of a range. */
 export interface Period {

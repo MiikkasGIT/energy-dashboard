@@ -1,17 +1,6 @@
 import { z } from 'zod';
 import type { EnergyReading } from '../db/schema';
 
-export const SORTABLE_FIELDS = [
-  'asset',
-  'assetType',
-  'measuredAt',
-  'energyKwh',
-  'priceEurMwh',
-  'priceLevel',
-] as const;
-
-export const MAX_PAGE_SIZE = 100;
-
 export const RANGES = ['7d', '28d', 'all'] as const;
 
 export const rangeQuerySchema = z.object({
@@ -43,22 +32,14 @@ export interface TimeWindow {
   end: Date;
 }
 
-export const readingsQuerySchema = rangeQuerySchema.extend({
-  page: z.coerce.number().int().min(0).default(0),
-  size: z.coerce.number().int().min(1).max(MAX_PAGE_SIZE).default(10),
-  sortBy: z.enum(SORTABLE_FIELDS).default('measuredAt'),
-  direction: z.enum(['asc', 'desc']).default('asc'),
+const ASSET_SORT_FIELDS = ['asset', 'totalEnergyKwh', 'highPriceCostEur'] as const;
+
+export const assetsQuerySchema = rangeQuerySchema.extend({
+  sortBy: z.enum(ASSET_SORT_FIELDS).default('totalEnergyKwh'),
+  direction: z.enum(['asc', 'desc']).default('desc'),
 });
 
-export type ReadingsQuery = z.infer<typeof readingsQuerySchema>;
-
-export interface ReadingsPage {
-  content: EnergyReading[];
-  totalElements: number;
-  totalPages: number;
-  page: number;
-  size: number;
-}
+export type AssetsQuery = z.infer<typeof assetsQuerySchema>;
 
 /** All readings of one hour added up. Price and price level are the same for every asset in an hour. */
 export type HourlyReading = Pick<EnergyReading, 'priceEurMwh' | 'priceLevel'> & {

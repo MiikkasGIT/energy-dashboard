@@ -2,18 +2,7 @@
 
 const LOCALE = 'en-GB';
 
-const dayFormat = new Intl.DateTimeFormat(LOCALE, {
-  weekday: 'short',
-  day: 'numeric',
-  month: 'short',
-});
-const timeOfDayFormat = new Intl.DateTimeFormat(LOCALE, {
-  hour: '2-digit',
-  minute: '2-digit',
-  hourCycle: 'h23',
-});
 const dateFormat = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'medium' });
-const countFormat = new Intl.NumberFormat(LOCALE);
 const wholeNumberFormat = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 0 });
 const oneDecimalFormat = new Intl.NumberFormat(LOCALE, {
   minimumFractionDigits: 1,
@@ -34,11 +23,6 @@ const percentagePointsFormat = new Intl.NumberFormat(LOCALE, {
   signDisplay: 'exceptZero',
 });
 
-/** "Mon 16 Nov, 00:00" */
-export function formatTime(time: Date): string {
-  return `${dayFormat.format(time)}, ${timeOfDayFormat.format(time)}`;
-}
-
 /** "16–22 Nov 2026", the parts both days share are written once. */
 export function formatDateRange(start: Date, end: Date): string {
   return dateFormat.formatRange(start, end);
@@ -56,10 +40,6 @@ export function formatAssetType(assetType: string): string {
   }
   const words = assetType.replaceAll('_', ' ');
   return words.charAt(0).toUpperCase() + words.slice(1);
-}
-
-export function formatCount(count: number): string {
-  return countFormat.format(count);
 }
 
 /** Rounded to a whole number, for places with little room like a tooltip. */

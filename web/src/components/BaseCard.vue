@@ -39,8 +39,5 @@ function bodyClass(): string {
     <div :class="bodyClass()">
       <slot />
     </div>
-    <footer v-if="$slots.footer" class="border-t border-white/5 px-4 py-4 sm:px-6">
-      <slot name="footer" />
-    </footer>
   </section>
 </template>

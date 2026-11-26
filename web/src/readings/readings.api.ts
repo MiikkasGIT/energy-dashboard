@@ -1,50 +1,16 @@
 import type {
   AssetEnergyShare,
   AssetFilter,
+  AssetSortField,
   HourlyReadings,
   Period,
-  Reading,
-  ReadingsPage,
-  ReadingsQuery,
   ReadingsRange,
+  SortDirection,
 } from './readings.types';
 
-// JSON has no date type, so the time arrives as an ISO string.
-type ReadingJson = Omit<Reading, 'measuredAt'> & { measuredAt: string };
-type ReadingsPageJson = Omit<ReadingsPage, 'content'> & { content: ReadingJson[] };
+// JSON has no date type, so the times arrive as ISO strings.
 type PeriodJson = Record<keyof Period, string>;
 type HourlyReadingsJson = Omit<HourlyReadings, 'period'> & { period: PeriodJson };
-
-function buildReadingsUrl(query: ReadingsQuery): string {
-  const parameters = new URLSearchParams({
-    range: query.range,
-    page: String(query.page),
-    size: String(query.size),
-    sortBy: query.sortBy,
-    direction: query.direction,
-  });
-  if (query.asset !== null) {
-    parameters.set('asset', query.asset);
-  }
-  return `/api/readings?${parameters.toString()}`;
-}
-
-function parseReadings(readingsJson: ReadingJson[]): Reading[] {
-  const readings: Reading[] = [];
-  for (const readingJson of readingsJson) {
-    readings.push({ ...readingJson, measuredAt: new Date(readingJson.measuredAt) });
-  }
-  return readings;
-}
-
-export async function fetchReadings(query: ReadingsQuery): Promise<ReadingsPage> {
-  const response = await fetch(buildReadingsUrl(query));
-  if (!response.ok) {
-    throw new Error(`Loading readings failed with status ${response.status}`);
-  }
-  const pageJson: ReadingsPageJson = await response.json();
-  return { ...pageJson, content: parseReadings(pageJson.content) };
-}
 
 function parsePeriod(periodJson: PeriodJson): Period {
   return { start: new Date(periodJson.start), end: new Date(periodJson.end) };
@@ -70,8 +36,13 @@ export async function fetchHourlyReadings(
   return { ...hourlyReadingsJson, period: parsePeriod(hourlyReadingsJson.period) };
 }
 
-export async function fetchEnergyByAsset(range: ReadingsRange): Promise<AssetEnergyShare[]> {
-  const response = await fetch(`/api/readings/by-asset?range=${range}`);
+export async function fetchEnergyByAsset(
+  range: ReadingsRange,
+  sortBy: AssetSortField,
+  direction: SortDirection,
+): Promise<AssetEnergyShare[]> {
+  const parameters = new URLSearchParams({ range, sortBy, direction });
+  const response = await fetch(`/api/readings/by-asset?${parameters.toString()}`);
   if (!response.ok) {
     throw new Error(`Loading energy by asset failed with status ${response.status}`);
   }

@@ -1,9 +1,9 @@
 # Energy Readings
 
-A sortable, paginated table of hourly energy readings from an industrial plant.
-The API imports a CSV file into PostgreSQL on startup and serves it over REST, the Vue frontend shows it in a table.
+A dashboard of hourly energy readings from an industrial plant.
+The API imports a CSV file into PostgreSQL on startup and serves it over REST, the Vue frontend shows key figures, a weekday load profile and the consumption by asset.
 
-![The readings table](docs/screenshot.png)
+![The dashboard](docs/screenshot.png)
 
 ## Run
 
@@ -16,7 +16,7 @@ npm run dev
 ```
 
 Then open http://localhost:5173. The API listens on http://localhost:3000, for example
-`GET /api/readings?page=0&size=10&sortBy=measuredAt&direction=asc`.
+`GET /api/readings/by-asset?range=7d&sortBy=totalEnergyKwh&direction=desc`.
 
 ## Check
 

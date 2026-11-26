@@ -4,7 +4,6 @@ import AssetFilterSelect from './readings/AssetFilterSelect.vue';
 import EnergyByAsset from './readings/EnergyByAsset.vue';
 import RangeSelector from './readings/RangeSelector.vue';
 import ReadingsKpiRow from './readings/ReadingsKpiRow.vue';
-import ReadingsTable from './readings/ReadingsTable.vue';
 import WorkdayProfile from './readings/WorkdayProfile.vue';
 import { formatDateRange } from './readings/readings.format';
 import type {
@@ -15,10 +14,9 @@ import type {
 } from './readings/readings.types';
 import { useEnergyByAsset } from './readings/useEnergyByAsset';
 import { useHourlyReadings } from './readings/useHourlyReadings';
-import { useReadingsTable } from './readings/useReadingsTable';
 
 const range = ref<ReadingsRange>('7d');
-/** Drives the KPIs, the load profile and the table. "Consumption by asset" always shows all assets. */
+/** Drives the KPIs and the load profile. "Consumption by asset" always shows all assets. */
 const selectedAsset = ref<AssetFilter>(null);
 
 const {
@@ -26,18 +24,14 @@ const {
   hasError: hasHourlyError,
   loadHourlyReadings,
 } = useHourlyReadings(range, selectedAsset);
-const { assets, hasError: hasAssetsError, loadEnergyByAsset } = useEnergyByAsset(range);
 const {
-  readingsPage,
-  isLoading,
-  hasError: hasTableError,
+  assets,
+  hasError: hasAssetsError,
   sortBy,
   direction,
-  loadFirstPage,
+  loadEnergyByAsset,
   sortByColumn,
-  goToPreviousPage,
-  goToNextPage,
-} = useReadingsTable(range, selectedAsset);
+} = useEnergyByAsset(range);
 
 const summary = computed((): ReadingsSummary | null => {
   if (hourlyReadings.value === null) {
@@ -92,14 +86,8 @@ const assetNames = computed((): string[] => {
   return names;
 });
 
-/** Everything that follows the asset filter. The table goes back to its first page. */
-function loadFilteredData(): void {
-  void loadHourlyReadings();
-  void loadFirstPage();
-}
-
 function loadEverything(): void {
-  loadFilteredData();
+  void loadHourlyReadings();
   void loadEnergyByAsset();
 }
 
@@ -110,12 +98,12 @@ function toggleAsset(asset: string): void {
   } else {
     selectedAsset.value = asset;
   }
-  loadFilteredData();
+  void loadHourlyReadings();
 }
 
 function selectAsset(asset: AssetFilter): void {
   selectedAsset.value = asset;
-  loadFilteredData();
+  void loadHourlyReadings();
 }
 
 function selectRange(newRange: ReadingsRange): void {
@@ -160,17 +148,10 @@ onMounted(loadEverything);
       :period="period"
       :has-error="hasAssetsError"
       :selected-asset="selectedAsset"
-      @select="toggleAsset"
-    />
-    <ReadingsTable
-      :readings-page="readingsPage"
       :sort-by="sortBy"
       :direction="direction"
-      :is-loading="isLoading"
-      :has-error="hasTableError"
+      @select="toggleAsset"
       @sort="sortByColumn"
-      @previous-page="goToPreviousPage"
-      @next-page="goToNextPage"
     />
   </main>
 </template>

@@ -9,7 +9,6 @@
   --color-good: #58c55c;
   --color-warn: #f0983a;
   --color-bad: #ec4d41;
-  --color-neutral: #a3a3a3;
   /* A stronger curve than the built-in ease-out, used by every ease-out class. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   /* The same for movement on screen, used by every ease-in-out class. */
