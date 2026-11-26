@@ -71,6 +71,10 @@ describe('ReadingsTable', () => {
     const cells = rows[0]!.findAll('td');
     expect(cells[0]!.text()).toBe('Compressed air station');
     expect(cells[1]!.text()).toBe('Compressor');
+    expect(cells[0]!.find('svg').exists()).toBe(true);
+    expect(cells[0]!.find('.bg-neutral').exists()).toBe(true);
+    expect(rows[1]!.find('.bg-bad').exists()).toBe(true);
+    expect(cells[3]!.find('span').text()).toBe('.0');
     expect(cells[2]!.text()).toContain('2026');
     expect(cells[3]!.text()).toBe('169.0');
     expect(cells[4]!.text()).toBe('87.50');

@@ -1,8 +1,14 @@
 import type { FastifyInstance } from 'fastify';
 import type { Database } from '../db/client';
 import { createReadingsRepository } from './readings.repository';
-import { readingsQuerySchema, type HourlyReadings, type ReadingsPage } from './readings.schemas';
-import { getHourlyReadings, getReadingsPage } from './readings.service';
+import {
+  rangeQuerySchema,
+  readingsQuerySchema,
+  type AssetEnergyShare,
+  type HourlyReadings,
+  type ReadingsPage,
+} from './readings.schemas';
+import { getEnergyByAsset, getHourlyReadings, getReadingsPage } from './readings.service';
 
 export interface ReadingsRoutesOptions {
   database: Database;
@@ -20,7 +26,13 @@ export async function readingsRoutes(
     return getReadingsPage(repository, query);
   });
 
-  app.get('/api/readings/hourly', async (): Promise<HourlyReadings> => {
-    return getHourlyReadings(repository);
+  app.get('/api/readings/hourly', async (request): Promise<HourlyReadings> => {
+    const query = rangeQuerySchema.parse(request.query);
+    return getHourlyReadings(repository, query.range);
+  });
+
+  app.get('/api/readings/by-asset', async (request): Promise<AssetEnergyShare[]> => {
+    const query = rangeQuerySchema.parse(request.query);
+    return getEnergyByAsset(repository, query.range);
   });
 }

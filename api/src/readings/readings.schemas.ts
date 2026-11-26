@@ -12,7 +12,21 @@ export const SORTABLE_FIELDS = [
 
 export const MAX_PAGE_SIZE = 100;
 
-export const readingsQuerySchema = z.object({
+export const RANGES = ['7d', '28d', 'all'] as const;
+
+export const rangeQuerySchema = z.object({
+  range: z.enum(RANGES).default('7d'),
+});
+
+export type ReadingsRange = z.infer<typeof rangeQuerySchema>['range'];
+
+/** The first and the last hour that belong to a range, both included. */
+export interface TimeWindow {
+  start: Date;
+  end: Date;
+}
+
+export const readingsQuerySchema = rangeQuerySchema.extend({
   page: z.coerce.number().int().min(0).default(0),
   size: z.coerce.number().int().min(1).max(MAX_PAGE_SIZE).default(10),
   sortBy: z.enum(SORTABLE_FIELDS).default('measuredAt'),
@@ -35,6 +49,20 @@ export type HourlyReading = Pick<EnergyReading, 'priceEurMwh' | 'priceLevel'> & 
   totalEnergyKwh: number;
 };
 
+/** All readings of one asset added up. */
+export type AssetEnergy = Pick<EnergyReading, 'asset' | 'assetType'> & {
+  totalEnergyKwh: number;
+  /** The part of the total that was used in HIGH price hours. */
+  highPriceEnergyKwh: number;
+};
+
+export type AssetEnergyShare = AssetEnergy & {
+  /** Share of the total energy of all assets, between 0 and 1. */
+  energyShare: number;
+  /** Share of this asset's energy that was used in HIGH price hours, between 0 and 1. */
+  highPriceEnergyShare: number;
+};
+
 export interface ReadingsSummary {
   totalEnergyMwh: number;
   /** Energy-weighted average price: total cost divided by total energy. */
@@ -43,7 +71,20 @@ export interface ReadingsSummary {
   highPriceEnergyShare: number;
 }
 
+/** The average of all hours of a range that fall on the same weekday and hour of the day. */
+export type WeekdayHour = Pick<EnergyReading, 'priceLevel'> & {
+  /** 1 for Monday to 7 for Sunday, in the time zone of the plant. */
+  weekday: number;
+  /** 0 to 23, in the time zone of the plant. */
+  hourOfDay: number;
+  averageEnergyKwh: number;
+  averagePriceEurMwh: number;
+};
+
 export interface HourlyReadings {
-  hours: HourlyReading[];
+  period: TimeWindow;
+  weekdayHours: WeekdayHour[];
   summary: ReadingsSummary;
+  /** The summary of the period of the same length right before, null for the range "all". */
+  previousSummary: ReadingsSummary | null;
 }

@@ -1,6 +1,12 @@
 import { ref, type Ref } from 'vue';
 import { fetchReadings } from './readings.api';
-import type { ReadingsPage, ReadingsQuery, SortDirection, SortField } from './readings.types';
+import type {
+  ReadingsPage,
+  ReadingsQuery,
+  ReadingsRange,
+  SortDirection,
+  SortField,
+} from './readings.types';
 
 const PAGE_SIZE = 10;
 
@@ -11,13 +17,14 @@ export interface ReadingsTableState {
   sortBy: Ref<SortField>;
   direction: Ref<SortDirection>;
   loadReadings: () => Promise<void>;
+  loadFirstPage: () => Promise<void>;
   sortByColumn: (field: SortField) => Promise<void>;
   goToPreviousPage: () => Promise<void>;
   goToNextPage: () => Promise<void>;
 }
 
-/** Holds the sorting and paging of the readings table and loads the matching page. */
-export function useReadingsTable(): ReadingsTableState {
+/** Holds the sorting and paging of the readings table and loads the matching page of the selected range. */
+export function useReadingsTable(range: Ref<ReadingsRange>): ReadingsTableState {
   const readingsPage = ref<ReadingsPage | null>(null);
   const isLoading = ref(false);
   const hasError = ref(false);
@@ -27,6 +34,7 @@ export function useReadingsTable(): ReadingsTableState {
 
   async function loadReadings(): Promise<void> {
     const query: ReadingsQuery = {
+      range: range.value,
       page: pageNumber.value,
       size: PAGE_SIZE,
       sortBy: sortBy.value,
@@ -45,6 +53,11 @@ export function useReadingsTable(): ReadingsTableState {
     }
   }
 
+  async function loadFirstPage(): Promise<void> {
+    pageNumber.value = 0;
+    await loadReadings();
+  }
+
   async function sortByColumn(field: SortField): Promise<void> {
     if (sortBy.value !== field) {
       sortBy.value = field;
@@ -54,8 +67,7 @@ export function useReadingsTable(): ReadingsTableState {
     } else {
       direction.value = 'asc';
     }
-    pageNumber.value = 0;
-    await loadReadings();
+    await loadFirstPage();
   }
 
   async function goToPreviousPage(): Promise<void> {
@@ -75,6 +87,7 @@ export function useReadingsTable(): ReadingsTableState {
     sortBy,
     direction,
     loadReadings,
+    loadFirstPage,
     sortByColumn,
     goToPreviousPage,
     goToNextPage,

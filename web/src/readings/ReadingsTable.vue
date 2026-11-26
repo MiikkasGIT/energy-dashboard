@@ -3,12 +3,15 @@ import { computed } from 'vue';
 import BaseBadge, { type BadgeTone } from '../components/BaseBadge.vue';
 import BaseButton from '../components/BaseButton.vue';
 import BaseCard from '../components/BaseCard.vue';
+import AssetTypeIcon from './AssetTypeIcon.vue';
 import {
+  decimalPart,
   formatAssetType,
   formatCount,
   formatEnergy,
   formatPrice,
   formatTime,
+  integerPart,
 } from './readings.format';
 import type { PriceLevel, ReadingsPage, SortDirection, SortField } from './readings.types';
 
@@ -154,14 +157,27 @@ function priceLevelTone(priceLevel: PriceLevel): BadgeTone {
             :key="reading.id"
             class="border-t border-white/5 hover:bg-white/[0.03]"
           >
-            <td class="py-2.5 ps-4 pe-4 sm:ps-6">{{ reading.asset }}</td>
-            <td class="px-4 py-2.5 text-white/60">{{ formatAssetType(reading.assetType) }}</td>
-            <td class="px-4 py-2.5 whitespace-nowrap text-white/60">
-              {{ formatTime(reading.measuredAt) }}
+            <td class="h-14 ps-4 pe-4 sm:ps-6">
+              <div class="flex items-center gap-3">
+                <AssetTypeIcon :asset-type="reading.assetType" :price-level="reading.priceLevel" />
+                {{ reading.asset }}
+              </div>
             </td>
-            <td class="py-2.5 ps-4 pe-8.5 text-end">{{ formatEnergy(reading.energyKwh) }}</td>
-            <td class="py-2.5 ps-4 pe-8.5 text-end">{{ formatPrice(reading.priceEurMwh) }}</td>
-            <td class="py-2.5 ps-4 pe-4 sm:pe-6">
+            <td class="px-4 text-white/60">{{ formatAssetType(reading.assetType) }}</td>
+            <td class="px-4 text-white/60">{{ formatTime(reading.measuredAt) }}</td>
+            <td class="ps-4 pe-8.5 text-end">
+              {{ integerPart(formatEnergy(reading.energyKwh))
+              }}<span class="text-white/60">{{
+                decimalPart(formatEnergy(reading.energyKwh))
+              }}</span>
+            </td>
+            <td class="ps-4 pe-8.5 text-end">
+              {{ integerPart(formatPrice(reading.priceEurMwh))
+              }}<span class="text-white/60">{{
+                decimalPart(formatPrice(reading.priceEurMwh))
+              }}</span>
+            </td>
+            <td class="ps-4 pe-4 sm:pe-6">
               <BaseBadge :tone="priceLevelTone(reading.priceLevel)">
                 {{ reading.priceLevel }}
               </BaseBadge>

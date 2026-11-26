@@ -19,18 +19,32 @@ interface ReadingJson {
   priceLevel: string;
 }
 
+interface ReadingsSummaryJson {
+  totalEnergyMwh: number;
+  averagePricePaidEurMwh: number;
+  highPriceEnergyShare: number;
+}
+
 interface HourlyReadingsJson {
-  hours: {
-    hour: string;
-    totalEnergyKwh: number;
-    priceEurMwh: number;
+  period: { start: string; end: string };
+  weekdayHours: {
+    weekday: number;
+    hourOfDay: number;
+    averageEnergyKwh: number;
+    averagePriceEurMwh: number;
     priceLevel: string;
   }[];
-  summary: {
-    totalEnergyMwh: number;
-    averagePricePaidEurMwh: number;
-    highPriceEnergyShare: number;
-  };
+  summary: ReadingsSummaryJson;
+  previousSummary: ReadingsSummaryJson | null;
+}
+
+interface AssetEnergyShareJson {
+  asset: string;
+  assetType: string;
+  totalEnergyKwh: number;
+  highPriceEnergyKwh: number;
+  energyShare: number;
+  highPriceEnergyShare: number;
 }
 
 interface ReadingsPageJson {
@@ -65,7 +79,7 @@ describe('GET /api/readings', () => {
     await connection.pool.end();
   });
 
-  it('returns the first page sorted by time when no parameters are given', async () => {
+  it('returns the first page of the last 7 days sorted by time when no parameters are given', async () => {
     const page = await getPage('');
 
     expect(Object.keys(page).sort()).toEqual([
@@ -81,6 +95,19 @@ describe('GET /api/readings', () => {
     expect(page.totalPages).toBe(111);
     expect(page.content).toHaveLength(10);
     expect(page.content[0]?.measuredAt).toBe('2026-11-15T23:00:00.000Z');
+  });
+
+  it.each([
+    ['7d', 1104, '2026-11-15T23:00:00.000Z'],
+    ['28d', 4416, '2026-10-25T23:00:00.000Z'],
+    ['all', 8837, '2026-09-27T22:00:00.000Z'],
+  ])('returns only the readings of the range %s', async (range, totalElements, firstTime) => {
+    const page = await getPage(`?range=${range}`);
+    const lastPage = await getPage(`?range=${range}&direction=desc`);
+
+    expect(page.totalElements).toBe(totalElements);
+    expect(page.content[0]?.measuredAt).toBe(firstTime);
+    expect(lastPage.content[0]?.measuredAt).toBe('2026-11-22T22:00:00.000Z');
   });
 
   it('returns real JSON types for one reading', async () => {
@@ -165,6 +192,8 @@ describe('GET /api/readings', () => {
     '?sortBy=externalId',
     '?sortBy=measured_at;drop table energy_readings',
     '?direction=up',
+    '?range=24h',
+    '?range=',
   ])('answers %s with a neutral 400', async (queryString) => {
     const response = await app.inject({ method: 'GET', url: `/api/readings${queryString}` });
 
@@ -176,7 +205,12 @@ describe('GET /api/readings', () => {
 describe('GET /api/readings/hourly', () => {
   let connection: DatabaseConnection;
   let app: FastifyInstance;
-  let hourlyReadings: HourlyReadingsJson;
+
+  async function getHourlyReadings(queryString: string): Promise<HourlyReadingsJson> {
+    const response = await app.inject({ method: 'GET', url: `/api/readings/hourly${queryString}` });
+    expect(response.statusCode).toBe(200);
+    return response.json<HourlyReadingsJson>();
+  }
 
   beforeAll(async () => {
     connection = await connectToTestDatabase();
@@ -184,10 +218,6 @@ describe('GET /api/readings/hourly', () => {
     await loadReadings(connection.database, REAL_CSV);
     app = buildApp({ database: connection.database, logger: false });
     await app.ready();
-
-    const response = await app.inject({ method: 'GET', url: '/api/readings/hourly' });
-    expect(response.statusCode).toBe(200);
-    hourlyReadings = response.json<HourlyReadingsJson>();
   });
 
   afterAll(async () => {
@@ -196,25 +226,178 @@ describe('GET /api/readings/hourly', () => {
     await connection.pool.end();
   });
 
-  it('returns hours and summary directly', () => {
-    expect(Object.keys(hourlyReadings).sort()).toEqual(['hours', 'summary']);
+  it('returns period, weekday hours and both summaries directly', async () => {
+    const hourlyReadings = await getHourlyReadings('');
+
+    expect(Object.keys(hourlyReadings).sort()).toEqual([
+      'period',
+      'previousSummary',
+      'summary',
+      'weekdayHours',
+    ]);
   });
 
-  it('returns one entry per hour of the week, oldest first', () => {
-    expect(hourlyReadings.hours).toHaveLength(168);
-    expect(hourlyReadings.hours[0]).toEqual({
-      hour: '2026-11-15T23:00:00.000Z',
-      totalEnergyKwh: 626.9,
-      priceEurMwh: 87.54,
-      priceLevel: 'MEDIUM',
+  it('returns the last 7 days of the data when no range is given', async () => {
+    const hourlyReadings = await getHourlyReadings('');
+
+    expect(hourlyReadings.period).toEqual({
+      start: '2026-11-15T23:00:00.000Z',
+      end: '2026-11-22T22:00:00.000Z',
     });
-    expect(hourlyReadings.hours[1]?.hour).toBe('2026-11-16T00:00:00.000Z');
-    expect(hourlyReadings.hours[167]?.hour).toBe('2026-11-22T22:00:00.000Z');
-  });
-
-  it('returns the summary of the whole dataset', () => {
     expect(hourlyReadings.summary.totalEnergyMwh).toBeCloseTo(382.0192, 4);
     expect(hourlyReadings.summary.averagePricePaidEurMwh).toBeCloseTo(102.488, 3);
     expect(hourlyReadings.summary.highPriceEnergyShare).toBeCloseTo(0.22607, 5);
+  });
+
+  it('returns the summary of the 7 days before as previousSummary', async () => {
+    const hourlyReadings = await getHourlyReadings('?range=7d');
+
+    expect(hourlyReadings.previousSummary?.totalEnergyMwh).toBeCloseTo(393.2569, 4);
+    expect(hourlyReadings.previousSummary?.averagePricePaidEurMwh).toBeCloseTo(97.53, 3);
+    expect(hourlyReadings.previousSummary?.highPriceEnergyShare).toBeCloseTo(0.21693, 5);
+  });
+
+  it('returns one entry per weekday and hour, Monday 0:00 first', async () => {
+    const hourlyReadings = await getHourlyReadings('?range=7d');
+
+    expect(hourlyReadings.weekdayHours).toHaveLength(168);
+    expect(hourlyReadings.weekdayHours[0]).toEqual({
+      weekday: 1,
+      hourOfDay: 0,
+      averageEnergyKwh: 626.9,
+      averagePriceEurMwh: 87.54,
+      priceLevel: 'MEDIUM',
+    });
+    expect(hourlyReadings.weekdayHours[167]).toMatchObject({ weekday: 7, hourOfDay: 23 });
+  });
+
+  it('returns the last 28 days with averages per weekday and hour for range=28d', async () => {
+    const hourlyReadings = await getHourlyReadings('?range=28d');
+    // Monday 18:00 of the four weeks: 4111.1, 3843.8, 4087.2 and 3988.2 kWh, HIGH every time.
+    const mondayEvening = hourlyReadings.weekdayHours[18]!;
+
+    expect(hourlyReadings.period.start).toBe('2026-10-25T23:00:00.000Z');
+    expect(hourlyReadings.summary.totalEnergyMwh).toBeCloseTo(1544.1919, 4);
+    expect(hourlyReadings.previousSummary?.totalEnergyMwh).toBeCloseTo(1519.0483, 4);
+    expect(hourlyReadings.weekdayHours).toHaveLength(168);
+    expect(mondayEvening.averageEnergyKwh).toBeCloseTo(4007.575, 3);
+    expect(mondayEvening.averagePriceEurMwh).toBeCloseTo(155.3475, 4);
+    expect(mondayEvening.priceLevel).toBe('HIGH');
+  });
+
+  it('returns all the data and no previousSummary for range=all', async () => {
+    const hourlyReadings = await getHourlyReadings('?range=all');
+
+    expect(hourlyReadings.period).toEqual({
+      start: '2026-09-27T22:00:00.000Z',
+      end: '2026-11-22T22:00:00.000Z',
+    });
+    expect(hourlyReadings.summary.totalEnergyMwh).toBeCloseTo(3063.8912, 4);
+    expect(hourlyReadings.weekdayHours).toHaveLength(168);
+    expect(hourlyReadings.previousSummary).toBeNull();
+  });
+
+  it('answers an unknown range with a neutral 400', async () => {
+    const response = await app.inject({ method: 'GET', url: '/api/readings/hourly?range=24h' });
+
+    expect(response.statusCode).toBe(400);
+    expect(response.json()).toEqual({ message: 'Invalid request parameters' });
+  });
+});
+
+describe('GET /api/readings/by-asset', () => {
+  let connection: DatabaseConnection;
+  let app: FastifyInstance;
+  let assets: AssetEnergyShareJson[];
+
+  async function getAssets(queryString: string): Promise<AssetEnergyShareJson[]> {
+    const response = await app.inject({
+      method: 'GET',
+      url: `/api/readings/by-asset${queryString}`,
+    });
+    expect(response.statusCode).toBe(200);
+    return response.json<AssetEnergyShareJson[]>();
+  }
+
+  beforeAll(async () => {
+    connection = await connectToTestDatabase();
+    await deleteAllReadings(connection);
+    await loadReadings(connection.database, REAL_CSV);
+    app = buildApp({ database: connection.database, logger: false });
+    await app.ready();
+
+    assets = await getAssets('');
+  });
+
+  afterAll(async () => {
+    await app.close();
+    await deleteAllReadings(connection);
+    await connection.pool.end();
+  });
+
+  it('returns one entry per asset for the last 7 days, the largest consumer first', () => {
+    expect(assets).toHaveLength(8);
+    for (let index = 1; index < assets.length; index += 1) {
+      expect(assets[index - 1]!.totalEnergyKwh).toBeGreaterThanOrEqual(
+        assets[index]!.totalEnergyKwh,
+      );
+    }
+  });
+
+  it('returns the total energy and the share of every asset', () => {
+    let totalEnergyKwh = 0;
+    let totalShare = 0;
+    for (const asset of assets) {
+      totalEnergyKwh += asset.totalEnergyKwh;
+      totalShare += asset.energyShare;
+    }
+
+    expect(totalEnergyKwh).toBeCloseTo(382019.2, 1);
+    expect(totalShare).toBeCloseTo(1, 10);
+    expect(Object.keys(assets[0]!).sort()).toEqual([
+      'asset',
+      'assetType',
+      'energyShare',
+      'highPriceEnergyKwh',
+      'highPriceEnergyShare',
+      'totalEnergyKwh',
+    ]);
+  });
+
+  it('returns for every asset how much of its energy was used in HIGH price hours', () => {
+    let totalEnergyKwh = 0;
+    let highPriceEnergyKwh = 0;
+    for (const asset of assets) {
+      totalEnergyKwh += asset.totalEnergyKwh;
+      highPriceEnergyKwh += asset.highPriceEnergyKwh;
+      expect(asset.highPriceEnergyShare).toBeCloseTo(
+        asset.highPriceEnergyKwh / asset.totalEnergyKwh,
+        10,
+      );
+    }
+
+    // Over all assets this is the same share the hourly summary reports.
+    expect(highPriceEnergyKwh / totalEnergyKwh).toBeCloseTo(0.22607, 5);
+  });
+
+  it.each([
+    ['7d', 382019.2],
+    ['28d', 1544191.9],
+    ['all', 3063891.2],
+  ])('adds up only the energy of the range %s', async (range, expectedTotalEnergyKwh) => {
+    const assetsOfRange = await getAssets(`?range=${range}`);
+
+    let totalEnergyKwh = 0;
+    for (const asset of assetsOfRange) {
+      totalEnergyKwh += asset.totalEnergyKwh;
+    }
+    expect(totalEnergyKwh).toBeCloseTo(expectedTotalEnergyKwh, 1);
+  });
+
+  it('answers an unknown range with a neutral 400', async () => {
+    const response = await app.inject({ method: 'GET', url: '/api/readings/by-asset?range=24h' });
+
+    expect(response.statusCode).toBe(400);
+    expect(response.json()).toEqual({ message: 'Invalid request parameters' });
   });
 });

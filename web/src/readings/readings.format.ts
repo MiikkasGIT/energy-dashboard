@@ -3,18 +3,7 @@
 const LOCALE = 'en-GB';
 
 const timeFormat = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'medium', timeStyle: 'short' });
-const dayFormat = new Intl.DateTimeFormat(LOCALE, {
-  weekday: 'short',
-  day: 'numeric',
-  month: 'short',
-});
-const dayAndHourFormat = new Intl.DateTimeFormat(LOCALE, {
-  weekday: 'short',
-  day: 'numeric',
-  month: 'short',
-  hour: '2-digit',
-  minute: '2-digit',
-});
+const dateFormat = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'medium' });
 const countFormat = new Intl.NumberFormat(LOCALE);
 const oneDecimalFormat = new Intl.NumberFormat(LOCALE, {
   minimumFractionDigits: 1,
@@ -34,12 +23,14 @@ export function formatTime(time: Date): string {
   return timeFormat.format(time);
 }
 
-export function formatDay(time: Date): string {
-  return dayFormat.format(time);
+/** "16–22 Nov 2026", the parts both days share are written once. */
+export function formatDateRange(start: Date, end: Date): string {
+  return dateFormat.formatRange(start, end);
 }
 
-export function formatDayAndHour(time: Date): string {
-  return dayAndHourFormat.format(time);
+/** 6 becomes "06:00". */
+export function formatHourOfDay(hourOfDay: number): string {
+  return `${String(hourOfDay).padStart(2, '0')}:00`;
 }
 
 /** "process_heat" becomes "Process heat". */
@@ -65,4 +56,14 @@ export function formatPrice(price: number): string {
 
 export function formatShare(share: number): string {
   return percentFormat.format(share);
+}
+
+/** The digits before the decimal point of a formatted number, shown in the primary text colour. */
+export function integerPart(formattedValue: string): string {
+  return formattedValue.slice(0, formattedValue.indexOf('.'));
+}
+
+/** The decimal point and everything after it, shown in the secondary text colour. */
+export function decimalPart(formattedValue: string): string {
+  return formattedValue.slice(formattedValue.indexOf('.'));
 }

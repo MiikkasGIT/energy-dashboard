@@ -77,6 +77,6 @@ describe('loadReadings', () => {
   it('imports the full data file in batches', async () => {
     const insertedCount = await loadReadings(connection.database, REAL_CSV);
 
-    expect(insertedCount).toBe(1104);
+    expect(insertedCount).toBe(8837);
   });
 });

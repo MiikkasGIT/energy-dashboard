@@ -1,8 +1,18 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fetchHourlyReadings, fetchReadings } from '../src/readings/readings.api';
+import {
+  fetchEnergyByAsset,
+  fetchHourlyReadings,
+  fetchReadings,
+} from '../src/readings/readings.api';
 import type { ReadingsQuery } from '../src/readings/readings.types';
 
-const query: ReadingsQuery = { page: 2, size: 10, sortBy: 'energyKwh', direction: 'desc' };
+const query: ReadingsQuery = {
+  range: '28d',
+  page: 2,
+  size: 10,
+  sortBy: 'energyKwh',
+  direction: 'desc',
+};
 
 const pageJson = {
   content: [
@@ -34,13 +44,13 @@ describe('fetchReadings', () => {
     vi.unstubAllGlobals();
   });
 
-  it('sends paging and sorting as query parameters', async () => {
+  it('sends range, paging and sorting as query parameters', async () => {
     const fetchMock = mockFetch(Response.json(pageJson));
 
     await fetchReadings(query);
 
     expect(fetchMock).toHaveBeenCalledWith(
-      '/api/readings?page=2&size=10&sortBy=energyKwh&direction=desc',
+      '/api/readings?range=28d&page=2&size=10&sortBy=energyKwh&direction=desc',
     );
   });
 
@@ -63,15 +73,18 @@ describe('fetchReadings', () => {
 });
 
 const hourlyReadingsJson = {
-  hours: [
+  period: { start: '2026-11-15T23:00:00.000Z', end: '2026-11-22T22:00:00.000Z' },
+  weekdayHours: [
     {
-      hour: '2026-11-15T23:00:00.000Z',
-      totalEnergyKwh: 626.9,
-      priceEurMwh: 87.54,
+      weekday: 1,
+      hourOfDay: 0,
+      averageEnergyKwh: 626.9,
+      averagePriceEurMwh: 87.54,
       priceLevel: 'MEDIUM',
     },
   ],
   summary: { totalEnergyMwh: 0.6269, averagePricePaidEurMwh: 87.54, highPriceEnergyShare: 0 },
+  previousSummary: null,
 };
 
 describe('fetchHourlyReadings', () => {
@@ -79,20 +92,55 @@ describe('fetchHourlyReadings', () => {
     vi.unstubAllGlobals();
   });
 
-  it('returns the hours with the hour as a Date and the summary', async () => {
+  it('asks for the range and returns the period as Dates with the rest unchanged', async () => {
     const fetchMock = mockFetch(Response.json(hourlyReadingsJson));
 
-    const hourlyReadings = await fetchHourlyReadings();
+    const hourlyReadings = await fetchHourlyReadings('7d');
 
-    expect(fetchMock).toHaveBeenCalledWith('/api/readings/hourly');
-    expect(hourlyReadings.hours[0]?.hour).toEqual(new Date('2026-11-15T23:00:00.000Z'));
-    expect(hourlyReadings.hours[0]?.totalEnergyKwh).toBe(626.9);
+    expect(fetchMock).toHaveBeenCalledWith('/api/readings/hourly?range=7d');
+    expect(hourlyReadings.period).toEqual({
+      start: new Date('2026-11-15T23:00:00.000Z'),
+      end: new Date('2026-11-22T22:00:00.000Z'),
+    });
+    expect(hourlyReadings.weekdayHours).toEqual(hourlyReadingsJson.weekdayHours);
     expect(hourlyReadings.summary).toEqual(hourlyReadingsJson.summary);
+    expect(hourlyReadings.previousSummary).toBeNull();
   });
 
   it('throws when the server answers with an error', async () => {
     mockFetch(Response.json({ message: 'Internal server error' }, { status: 500 }));
 
-    await expect(fetchHourlyReadings()).rejects.toThrow('status 500');
+    await expect(fetchHourlyReadings('7d')).rejects.toThrow('status 500');
+  });
+});
+
+describe('fetchEnergyByAsset', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('asks for the range and returns the assets as the server sends them', async () => {
+    const assetsJson = [
+      {
+        asset: 'Paint shop dryer',
+        assetType: 'process_heat',
+        totalEnergyKwh: 68308.3,
+        highPriceEnergyKwh: 0,
+        energyShare: 1,
+        highPriceEnergyShare: 0,
+      },
+    ];
+    const fetchMock = mockFetch(Response.json(assetsJson));
+
+    const assets = await fetchEnergyByAsset('all');
+
+    expect(fetchMock).toHaveBeenCalledWith('/api/readings/by-asset?range=all');
+    expect(assets).toEqual(assetsJson);
+  });
+
+  it('throws when the server answers with an error', async () => {
+    mockFetch(Response.json({ message: 'Internal server error' }, { status: 500 }));
+
+    await expect(fetchEnergyByAsset('all')).rejects.toThrow('status 500');
   });
 });

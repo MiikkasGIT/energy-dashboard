@@ -1,6 +1,7 @@
+import { ref } from 'vue';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fetchHourlyReadings } from '../src/readings/readings.api';
-import type { HourlyReadings } from '../src/readings/readings.types';
+import type { HourlyReadings, ReadingsRange } from '../src/readings/readings.types';
 import { useHourlyReadings } from '../src/readings/useHourlyReadings';
 
 vi.mock('../src/readings/readings.api');
@@ -8,8 +9,13 @@ vi.mock('../src/readings/readings.api');
 const fetchHourlyReadingsMock = vi.mocked(fetchHourlyReadings);
 
 const hourlyReadings: HourlyReadings = {
-  hours: [],
+  period: {
+    start: new Date('2026-11-15T23:00:00.000Z'),
+    end: new Date('2026-11-22T22:00:00.000Z'),
+  },
+  weekdayHours: [],
   summary: { totalEnergyMwh: 382, averagePricePaidEurMwh: 102.49, highPriceEnergyShare: 0.226 },
+  previousSummary: null,
 };
 
 describe('useHourlyReadings', () => {
@@ -20,18 +26,31 @@ describe('useHourlyReadings', () => {
 
   it('holds the hourly readings once they are loaded', async () => {
     fetchHourlyReadingsMock.mockResolvedValue(hourlyReadings);
-    const state = useHourlyReadings();
+    const range = ref<ReadingsRange>('7d');
+    const state = useHourlyReadings(range);
 
     expect(state.hourlyReadings.value).toBeNull();
     await state.loadHourlyReadings();
 
+    expect(fetchHourlyReadingsMock).toHaveBeenLastCalledWith('7d');
     expect(state.hourlyReadings.value).toEqual(hourlyReadings);
     expect(state.hasError.value).toBe(false);
   });
 
+  it('loads the range that is selected at the time of loading', async () => {
+    fetchHourlyReadingsMock.mockResolvedValue(hourlyReadings);
+    const range = ref<ReadingsRange>('7d');
+    const state = useHourlyReadings(range);
+
+    range.value = 'all';
+    await state.loadHourlyReadings();
+
+    expect(fetchHourlyReadingsMock).toHaveBeenLastCalledWith('all');
+  });
+
   it('reports an error when loading fails', async () => {
     fetchHourlyReadingsMock.mockRejectedValue(new Error('status 500'));
-    const state = useHourlyReadings();
+    const state = useHourlyReadings(ref<ReadingsRange>('7d'));
 
     await state.loadHourlyReadings();
 
