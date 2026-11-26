@@ -1,24 +1,31 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
+import AssetFilterSelect from './readings/AssetFilterSelect.vue';
 import EnergyByAsset from './readings/EnergyByAsset.vue';
 import RangeSelector from './readings/RangeSelector.vue';
-import ReadingsHeatmap from './readings/ReadingsHeatmap.vue';
 import ReadingsKpiRow from './readings/ReadingsKpiRow.vue';
 import ReadingsTable from './readings/ReadingsTable.vue';
-import {
-  buildEnergyHeatmap,
-  buildPriceHeatmap,
-  type HeatmapDay,
-} from './readings/readings.heatmap';
+import WorkdayProfile from './readings/WorkdayProfile.vue';
 import { formatDateRange } from './readings/readings.format';
-import type { ReadingsRange, ReadingsSummary } from './readings/readings.types';
+import type {
+  AssetFilter,
+  ReadingsRange,
+  ReadingsSummary,
+  WorkdayHour,
+} from './readings/readings.types';
 import { useEnergyByAsset } from './readings/useEnergyByAsset';
 import { useHourlyReadings } from './readings/useHourlyReadings';
 import { useReadingsTable } from './readings/useReadingsTable';
 
 const range = ref<ReadingsRange>('7d');
+/** Drives the KPIs, the load profile and the table. "Consumption by asset" always shows all assets. */
+const selectedAsset = ref<AssetFilter>(null);
 
-const { hourlyReadings, hasError: hasHourlyError, loadHourlyReadings } = useHourlyReadings(range);
+const {
+  hourlyReadings,
+  hasError: hasHourlyError,
+  loadHourlyReadings,
+} = useHourlyReadings(range, selectedAsset);
 const { assets, hasError: hasAssetsError, loadEnergyByAsset } = useEnergyByAsset(range);
 const {
   readingsPage,
@@ -30,7 +37,7 @@ const {
   sortByColumn,
   goToPreviousPage,
   goToNextPage,
-} = useReadingsTable(range);
+} = useReadingsTable(range, selectedAsset);
 
 const summary = computed((): ReadingsSummary | null => {
   if (hourlyReadings.value === null) {
@@ -46,6 +53,14 @@ const previousSummary = computed((): ReadingsSummary | null => {
   return hourlyReadings.value.previousSummary;
 });
 
+/** The range "all" has no period before it and shows no comparison. */
+const comparison = computed((): string => {
+  if (range.value === '28d') {
+    return 'vs. prior 28 days';
+  }
+  return 'vs. prior 7 days';
+});
+
 /** The dates of the loaded range, empty while it is still loading. */
 const period = computed((): string => {
   if (hourlyReadings.value === null) {
@@ -54,39 +69,53 @@ const period = computed((): string => {
   return formatDateRange(hourlyReadings.value.period.start, hourlyReadings.value.period.end);
 });
 
-const energyHeatmap = computed((): HeatmapDay[] => {
+const workdayProfile = computed((): WorkdayHour[] => {
   if (hourlyReadings.value === null) {
     return [];
   }
-  return buildEnergyHeatmap(hourlyReadings.value.weekdayHours);
+  return hourlyReadings.value.workdayProfile;
 });
 
-const priceHeatmap = computed((): HeatmapDay[] => {
-  if (hourlyReadings.value === null) {
-    return [];
+const assetLabel = computed((): string => {
+  if (selectedAsset.value === null) {
+    return 'All assets';
   }
-  return buildPriceHeatmap(hourlyReadings.value.weekdayHours);
+  return selectedAsset.value;
 });
 
-// One week shows every hour as it was, longer ranges show the average of each weekday and hour.
-const energyHeatmapSubtitle = computed((): string => {
-  if (range.value === '7d') {
-    return 'Total kWh per hour';
+/** The options of the asset filter, in the order of "Consumption by asset". */
+const assetNames = computed((): string[] => {
+  const names: string[] = [];
+  for (const assetShare of assets.value) {
+    names.push(assetShare.asset);
   }
-  return 'Average kWh per hour';
+  return names;
 });
 
-const priceHeatmapSubtitle = computed((): string => {
-  if (range.value === '7d') {
-    return 'Day-ahead price per hour';
-  }
-  return 'Average day-ahead price per hour';
-});
+/** Everything that follows the asset filter. The table goes back to its first page. */
+function loadFilteredData(): void {
+  void loadHourlyReadings();
+  void loadFirstPage();
+}
 
 function loadEverything(): void {
-  void loadHourlyReadings();
+  loadFilteredData();
   void loadEnergyByAsset();
-  void loadFirstPage();
+}
+
+/** Clicking the selected asset again clears the filter. */
+function toggleAsset(asset: string): void {
+  if (selectedAsset.value === asset) {
+    selectedAsset.value = null;
+  } else {
+    selectedAsset.value = asset;
+  }
+  loadFilteredData();
+}
+
+function selectAsset(asset: AssetFilter): void {
+  selectedAsset.value = asset;
+  loadFilteredData();
 }
 
 function selectRange(newRange: ReadingsRange): void {
@@ -101,35 +130,38 @@ onMounted(loadEverything);
   <main class="mx-auto flex max-w-[1120px] flex-col gap-4 px-4 py-8 sm:py-12">
     <header class="mb-4 flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
       <div>
-        <h1 class="text-[32px] font-medium tracking-[-0.04em]">
-          Energy <span class="font-serif text-[1.03em] italic">Readings</span>
-        </h1>
-        <p v-if="period === ''" class="text-white/60">Energy dashboard · synthetic data</p>
-        <p v-else class="text-white/60">Energy dashboard · {{ period }} · synthetic data</p>
+        <h1 class="text-[32px] font-medium tracking-[-0.04em]">Energy dashboard</h1>
+        <p v-if="period === ''" class="text-white/60">Energy consumption and day-ahead prices</p>
+        <p v-else class="text-white/60">Energy consumption and day-ahead prices · {{ period }}</p>
       </div>
-      <RangeSelector :range="range" @select="selectRange" />
+      <div class="flex flex-wrap items-center gap-1">
+        <AssetFilterSelect
+          :asset-names="assetNames"
+          :selected-asset="selectedAsset"
+          @select="selectAsset"
+        />
+        <RangeSelector :range="range" @select="selectRange" />
+      </div>
     </header>
 
     <p v-if="hasHourlyError" role="alert" class="rounded-xl bg-bad/15 px-4 py-3 text-sm text-bad">
-      The summary and the heatmaps could not be loaded. Please try again later.
+      Data could not be loaded. Try again.
     </p>
 
-    <ReadingsKpiRow :summary="summary" :previous-summary="previousSummary" />
-    <div class="grid gap-4 lg:grid-cols-2">
-      <ReadingsHeatmap
-        title="When the plant uses power"
-        :subtitle="energyHeatmapSubtitle"
-        :days="energyHeatmap"
-        tone="brand"
-      />
-      <ReadingsHeatmap
-        title="When power is expensive"
-        :subtitle="priceHeatmapSubtitle"
-        :days="priceHeatmap"
-        tone="bad"
-      />
-    </div>
-    <EnergyByAsset :assets="assets" :period="period" :has-error="hasAssetsError" />
+    <ReadingsKpiRow
+      :summary="summary"
+      :previous-summary="previousSummary"
+      :comparison="comparison"
+      :asset-label="assetLabel"
+    />
+    <WorkdayProfile :workday-profile="workdayProfile" />
+    <EnergyByAsset
+      :assets="assets"
+      :period="period"
+      :has-error="hasAssetsError"
+      :selected-asset="selectedAsset"
+      @select="toggleAsset"
+    />
     <ReadingsTable
       :readings-page="readingsPage"
       :sort-by="sortBy"

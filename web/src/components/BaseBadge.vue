@@ -9,12 +9,12 @@ const props = defineProps<Props>();
 
 function toneClass(): string {
   if (props.tone === 'good') {
-    return 'bg-good/15 text-good';
+    return 'bg-good/25 text-good';
   }
   if (props.tone === 'neutral') {
-    return 'bg-neutral/15 text-neutral';
+    return 'bg-neutral/25 text-neutral';
   }
-  return 'bg-bad/15 text-bad';
+  return 'bg-bad/25 text-bad';
 }
 </script>
 

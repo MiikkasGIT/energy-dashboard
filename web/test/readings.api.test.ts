@@ -8,6 +8,7 @@ import type { ReadingsQuery } from '../src/readings/readings.types';
 
 const query: ReadingsQuery = {
   range: '28d',
+  asset: null,
   page: 2,
   size: 10,
   sortBy: 'energyKwh',
@@ -54,6 +55,16 @@ describe('fetchReadings', () => {
     );
   });
 
+  it('adds the asset to the query parameters when one is selected', async () => {
+    const fetchMock = mockFetch(Response.json(pageJson));
+
+    await fetchReadings({ ...query, asset: 'Paint shop dryer' });
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/readings?range=28d&page=2&size=10&sortBy=energyKwh&direction=desc&asset=Paint+shop+dryer',
+    );
+  });
+
   it('returns the page with the time as a Date', async () => {
     mockFetch(Response.json(pageJson));
 
@@ -74,16 +85,20 @@ describe('fetchReadings', () => {
 
 const hourlyReadingsJson = {
   period: { start: '2026-11-15T23:00:00.000Z', end: '2026-11-22T22:00:00.000Z' },
-  weekdayHours: [
+  workdayProfile: [
     {
-      weekday: 1,
       hourOfDay: 0,
       averageEnergyKwh: 626.9,
       averagePriceEurMwh: 87.54,
       priceLevel: 'MEDIUM',
     },
   ],
-  summary: { totalEnergyMwh: 0.6269, averagePricePaidEurMwh: 87.54, highPriceEnergyShare: 0 },
+  summary: {
+    totalEnergyMwh: 0.6269,
+    averagePricePaidEurMwh: 87.54,
+    highPriceEnergyShare: 0,
+    highPriceCostShare: 0,
+  },
   previousSummary: null,
 };
 
@@ -95,22 +110,30 @@ describe('fetchHourlyReadings', () => {
   it('asks for the range and returns the period as Dates with the rest unchanged', async () => {
     const fetchMock = mockFetch(Response.json(hourlyReadingsJson));
 
-    const hourlyReadings = await fetchHourlyReadings('7d');
+    const hourlyReadings = await fetchHourlyReadings('7d', null);
 
     expect(fetchMock).toHaveBeenCalledWith('/api/readings/hourly?range=7d');
     expect(hourlyReadings.period).toEqual({
       start: new Date('2026-11-15T23:00:00.000Z'),
       end: new Date('2026-11-22T22:00:00.000Z'),
     });
-    expect(hourlyReadings.weekdayHours).toEqual(hourlyReadingsJson.weekdayHours);
+    expect(hourlyReadings.workdayProfile).toEqual(hourlyReadingsJson.workdayProfile);
     expect(hourlyReadings.summary).toEqual(hourlyReadingsJson.summary);
     expect(hourlyReadings.previousSummary).toBeNull();
+  });
+
+  it('asks for the selected asset only', async () => {
+    const fetchMock = mockFetch(Response.json(hourlyReadingsJson));
+
+    await fetchHourlyReadings('7d', 'Paint shop dryer');
+
+    expect(fetchMock).toHaveBeenCalledWith('/api/readings/hourly?range=7d&asset=Paint+shop+dryer');
   });
 
   it('throws when the server answers with an error', async () => {
     mockFetch(Response.json({ message: 'Internal server error' }, { status: 500 }));
 
-    await expect(fetchHourlyReadings('7d')).rejects.toThrow('status 500');
+    await expect(fetchHourlyReadings('7d', null)).rejects.toThrow('status 500');
   });
 });
 
@@ -125,9 +148,8 @@ describe('fetchEnergyByAsset', () => {
         asset: 'Paint shop dryer',
         assetType: 'process_heat',
         totalEnergyKwh: 68308.3,
-        highPriceEnergyKwh: 0,
+        highPriceCostEur: 0,
         energyShare: 1,
-        highPriceEnergyShare: 0,
       },
     ];
     const fetchMock = mockFetch(Response.json(assetsJson));

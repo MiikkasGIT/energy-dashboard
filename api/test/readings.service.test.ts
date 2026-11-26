@@ -3,13 +3,14 @@ import type { EnergyReading } from '../src/db/schema';
 import type { ReadingsRepository } from '../src/readings/readings.repository';
 import type {
   AssetEnergy,
+  AssetFilter,
   HourlyReading,
   ReadingsQuery,
   TimeWindow,
 } from '../src/readings/readings.schemas';
 import {
   addEnergyShares,
-  averageByWeekdayAndHour,
+  averageWorkdayProfile,
   calculatePreviousWindow,
   calculateWindow,
   getEnergyByAsset,
@@ -55,9 +56,9 @@ const assets: AssetEnergy[] = [
     asset: 'Induction furnace 1',
     assetType: 'furnace',
     totalEnergyKwh: 1500,
-    highPriceEnergyKwh: 300,
+    highPriceCostEur: 45,
   },
-  { asset: 'Forklift charging', assetType: 'charging', totalEnergyKwh: 500, highPriceEnergyKwh: 0 },
+  { asset: 'Forklift charging', assetType: 'charging', totalEnergyKwh: 500, highPriceCostEur: 0 },
 ];
 
 // Eight weeks of data, Mon 28 Sep 0:00 to Sun 22 Nov 23:00 in the local time of the plant.
@@ -88,31 +89,44 @@ const previousHours: HourlyReading[] = [
 interface FakeRepository extends ReadingsRepository {
   /** Every window the service asked for, in the order of the calls. */
   requestedWindows: TimeWindow[];
+  /** The asset filter of every call, in the same order. */
+  requestedAssets: AssetFilter[];
 }
 
 function createFakeRepository(content: EnergyReading[], total: number): FakeRepository {
   const requestedWindows: TimeWindow[] = [];
+  const requestedAssets: AssetFilter[] = [];
 
   return {
     requestedWindows,
+    requestedAssets,
     findDataPeriod: async (): Promise<TimeWindow> => dataPeriod,
-    findPage: async (query: ReadingsQuery, window: TimeWindow): Promise<EnergyReading[]> => {
+    findAssetNames: async (): Promise<string[]> => ['Induction furnace 1', 'Forklift charging'],
+    findPage: async (
+      query: ReadingsQuery,
+      window: TimeWindow,
+      asset: AssetFilter,
+    ): Promise<EnergyReading[]> => {
       requestedWindows.push(window);
+      requestedAssets.push(asset);
       return content;
     },
-    count: async (window: TimeWindow): Promise<number> => {
+    count: async (window: TimeWindow, asset: AssetFilter): Promise<number> => {
       requestedWindows.push(window);
+      requestedAssets.push(asset);
       return total;
     },
-    findHours: async (window: TimeWindow): Promise<HourlyReading[]> => {
+    findHours: async (window: TimeWindow, asset: AssetFilter): Promise<HourlyReading[]> => {
       requestedWindows.push(window);
+      requestedAssets.push(asset);
       if (window.end.getTime() === dataPeriod.end.getTime()) {
         return hours;
       }
       return previousHours;
     },
-    findAssets: async (window: TimeWindow): Promise<AssetEnergy[]> => {
+    findAssets: async (window: TimeWindow, asset: AssetFilter): Promise<AssetEnergy[]> => {
       requestedWindows.push(window);
+      requestedAssets.push(asset);
       return assets;
     },
   };
@@ -163,7 +177,7 @@ describe('getReadingsPage', () => {
   it('returns the content together with the paging information', async () => {
     const repository = createFakeRepository([reading], 21);
 
-    const result = await getReadingsPage(repository, createQuery(2, 10));
+    const result = await getReadingsPage(repository, createQuery(2, 10), undefined);
 
     expect(result).toEqual({
       content: [reading],
@@ -177,7 +191,7 @@ describe('getReadingsPage', () => {
   it('does not add an extra page when the total is an exact multiple of the size', async () => {
     const repository = createFakeRepository([reading], 20);
 
-    const result = await getReadingsPage(repository, createQuery(0, 10));
+    const result = await getReadingsPage(repository, createQuery(0, 10), undefined);
 
     expect(result.totalPages).toBe(2);
   });
@@ -185,7 +199,7 @@ describe('getReadingsPage', () => {
   it('reports zero pages for an empty table', async () => {
     const repository = createFakeRepository([], 0);
 
-    const result = await getReadingsPage(repository, createQuery(0, 10));
+    const result = await getReadingsPage(repository, createQuery(0, 10), undefined);
 
     expect(result.totalPages).toBe(0);
     expect(result.content).toEqual([]);
@@ -194,9 +208,44 @@ describe('getReadingsPage', () => {
   it('reads and counts only the readings inside the window of the range', async () => {
     const repository = createFakeRepository([reading], 21);
 
-    await getReadingsPage(repository, createQuery(0, 10));
+    await getReadingsPage(repository, createQuery(0, 10), undefined);
 
     expect(repository.requestedWindows).toEqual([lastWeek, lastWeek]);
+  });
+});
+
+describe('the asset filter', () => {
+  it('reads and counts the page of all assets when no asset is given', async () => {
+    const repository = createFakeRepository([reading], 21);
+
+    await getReadingsPage(repository, createQuery(0, 10), undefined);
+
+    expect(repository.requestedAssets).toEqual([undefined, undefined]);
+  });
+
+  it('reads and counts only the page of the given asset', async () => {
+    const repository = createFakeRepository([reading], 21);
+
+    await getReadingsPage(repository, createQuery(0, 10), 'Induction furnace 1');
+
+    expect(repository.requestedAssets).toEqual(['Induction furnace 1', 'Induction furnace 1']);
+  });
+
+  it('reads the hours of the given asset for the summary and for the previous summary', async () => {
+    const repository = createFakeRepository([], 0);
+
+    await getHourlyReadings(repository, '7d', 'Induction furnace 1');
+
+    expect(repository.requestedWindows).toEqual([lastWeek, weekBeforeLast]);
+    expect(repository.requestedAssets).toEqual(['Induction furnace 1', 'Induction furnace 1']);
+  });
+
+  it('reads the energy of the given asset only', async () => {
+    const repository = createFakeRepository([], 0);
+
+    await getEnergyByAsset(repository, '7d', 'Forklift charging');
+
+    expect(repository.requestedAssets).toEqual(['Forklift charging']);
   });
 });
 
@@ -214,50 +263,22 @@ describe('summarizeHours', () => {
     expect(summarizeHours(hours).highPriceEnergyShare).toBe(0.2);
   });
 
+  it('reports the share of the cost that fell on HIGH price hours', () => {
+    // 60 EUR of the 164 EUR were spent in the HIGH price hour.
+    expect(summarizeHours(hours).highPriceCostShare).toBeCloseTo(60 / 164, 10);
+  });
+
   it('reports a share of zero when no hour has a HIGH price', () => {
     const hoursWithoutHighPrice = hours.slice(0, 2);
 
     expect(summarizeHours(hoursWithoutHighPrice).highPriceEnergyShare).toBe(0);
+    expect(summarizeHours(hoursWithoutHighPrice).highPriceCostShare).toBe(0);
   });
 });
 
-describe('averageByWeekdayAndHour', () => {
-  it('counts weekday and hour of the day in the local time of the plant, Monday 0:00 first', () => {
-    const weekdayHours = averageByWeekdayAndHour([
-      {
-        hour: new Date('2026-11-22T22:00:00.000Z'),
-        totalEnergyKwh: 500,
-        priceEurMwh: 60,
-        priceLevel: 'MEDIUM',
-      },
-      {
-        hour: new Date('2026-11-15T23:00:00.000Z'),
-        totalEnergyKwh: 600,
-        priceEurMwh: 40,
-        priceLevel: 'LOW',
-      },
-    ]);
-
-    expect(weekdayHours).toEqual([
-      {
-        weekday: 1,
-        hourOfDay: 0,
-        averageEnergyKwh: 600,
-        averagePriceEurMwh: 40,
-        priceLevel: 'LOW',
-      },
-      {
-        weekday: 7,
-        hourOfDay: 23,
-        averageEnergyKwh: 500,
-        averagePriceEurMwh: 60,
-        priceLevel: 'MEDIUM',
-      },
-    ]);
-  });
-
-  it('averages energy and price of the same weekday and hour over several weeks', () => {
-    const weekdayHours = averageByWeekdayAndHour([
+describe('averageWorkdayProfile', () => {
+  it('averages energy and price of the same hour of the day, 0:00 first', () => {
+    const workdayProfile = averageWorkdayProfile([
       {
         hour: new Date('2026-11-09T18:00:00+01:00'),
         totalEnergyKwh: 3000,
@@ -265,10 +286,16 @@ describe('averageByWeekdayAndHour', () => {
         priceLevel: 'HIGH',
       },
       {
-        hour: new Date('2026-11-16T18:00:00+01:00'),
+        hour: new Date('2026-11-10T18:00:00+01:00'),
         totalEnergyKwh: 3400,
         priceEurMwh: 170,
         priceLevel: 'HIGH',
+      },
+      {
+        hour: new Date('2026-11-10T03:00:00+01:00'),
+        totalEnergyKwh: 600,
+        priceEurMwh: 40,
+        priceLevel: 'LOW',
       },
       // Summer time: 18:00 local time is two hours ahead of UTC here.
       {
@@ -279,14 +306,45 @@ describe('averageByWeekdayAndHour', () => {
       },
     ]);
 
-    expect(weekdayHours).toEqual([
+    expect(workdayProfile).toEqual([
+      { hourOfDay: 3, averageEnergyKwh: 600, averagePriceEurMwh: 40, priceLevel: 'LOW' },
+      { hourOfDay: 18, averageEnergyKwh: 3200, averagePriceEurMwh: 140, priceLevel: 'HIGH' },
+    ]);
+  });
+
+  it('leaves out Saturday and Sunday, counted in the local time of the plant', () => {
+    const workdayProfile = averageWorkdayProfile([
+      // Friday 23:00 and Monday 0:00 in the plant, both still on the weekend in UTC or the other way round.
       {
-        weekday: 1,
-        hourOfDay: 18,
-        averageEnergyKwh: 3200,
-        averagePriceEurMwh: 140,
+        hour: new Date('2026-11-20T22:00:00.000Z'),
+        totalEnergyKwh: 500,
+        priceEurMwh: 60,
+        priceLevel: 'MEDIUM',
+      },
+      {
+        hour: new Date('2026-11-15T23:00:00.000Z'),
+        totalEnergyKwh: 600,
+        priceEurMwh: 40,
+        priceLevel: 'LOW',
+      },
+      // Saturday 0:00 and Sunday 23:00 in the plant.
+      {
+        hour: new Date('2026-11-20T23:00:00.000Z'),
+        totalEnergyKwh: 9000,
+        priceEurMwh: 900,
         priceLevel: 'HIGH',
       },
+      {
+        hour: new Date('2026-11-22T22:00:00.000Z'),
+        totalEnergyKwh: 9000,
+        priceEurMwh: 900,
+        priceLevel: 'HIGH',
+      },
+    ]);
+
+    expect(workdayProfile).toEqual([
+      { hourOfDay: 0, averageEnergyKwh: 600, averagePriceEurMwh: 40, priceLevel: 'LOW' },
+      { hourOfDay: 23, averageEnergyKwh: 500, averagePriceEurMwh: 60, priceLevel: 'MEDIUM' },
     ]);
   });
 
@@ -296,9 +354,9 @@ describe('averageByWeekdayAndHour', () => {
     [['LOW', 'LOW', 'LOW', 'HIGH'], 'LOW'],
     [['LOW', 'LOW', 'MEDIUM', 'MEDIUM'], 'MEDIUM'],
   ] as const)('gives %j the price level %s', (priceLevels, expectedPriceLevel) => {
-    const sameHourInFourWeeks: HourlyReading[] = [];
+    const sameHourOnFourMondays: HourlyReading[] = [];
     for (let week = 0; week < priceLevels.length; week += 1) {
-      sameHourInFourWeeks.push({
+      sameHourOnFourMondays.push({
         hour: new Date(Date.UTC(2026, 10, 2 + week * 7, 12)),
         totalEnergyKwh: 1000,
         priceEurMwh: 100,
@@ -306,38 +364,39 @@ describe('averageByWeekdayAndHour', () => {
       });
     }
 
-    expect(averageByWeekdayAndHour(sameHourInFourWeeks)[0]!.priceLevel).toBe(expectedPriceLevel);
+    expect(averageWorkdayProfile(sameHourOnFourMondays)[0]!.priceLevel).toBe(expectedPriceLevel);
   });
 });
 
 describe('getHourlyReadings', () => {
-  it('returns the period, the weekday hours and the summary of the range', async () => {
+  it('returns the period, the workday profile and the summary of the range', async () => {
     const repository = createFakeRepository([], 0);
 
-    const result = await getHourlyReadings(repository, '7d');
+    const result = await getHourlyReadings(repository, '7d', undefined);
 
     expect(result.period).toEqual(lastWeek);
-    expect(result.weekdayHours).toEqual(averageByWeekdayAndHour(hours));
+    expect(result.workdayProfile).toEqual(averageWorkdayProfile(hours));
     expect(result.summary).toEqual(summarizeHours(hours));
   });
 
   it('returns the summary of the period right before as previousSummary', async () => {
     const repository = createFakeRepository([], 0);
 
-    const result = await getHourlyReadings(repository, '7d');
+    const result = await getHourlyReadings(repository, '7d', undefined);
 
     expect(repository.requestedWindows).toEqual([lastWeek, weekBeforeLast]);
     expect(result.previousSummary).toEqual({
       totalEnergyMwh: 4,
       averagePricePaidEurMwh: 50,
       highPriceEnergyShare: 0,
+      highPriceCostShare: 0,
     });
   });
 
   it('returns no previousSummary for the range "all"', async () => {
     const repository = createFakeRepository([], 0);
 
-    const result = await getHourlyReadings(repository, 'all');
+    const result = await getHourlyReadings(repository, 'all', undefined);
 
     expect(repository.requestedWindows).toEqual([dataPeriod]);
     expect(result.previousSummary).toBeNull();
@@ -352,11 +411,11 @@ describe('addEnergyShares', () => {
     expect(assetsWithShare[1]).toMatchObject({ asset: 'Forklift charging', energyShare: 0.25 });
   });
 
-  it("adds the share of each asset's own energy that was used in HIGH price hours", () => {
+  it('keeps the cost in HIGH price hours of every asset', () => {
     const assetsWithShare = addEnergyShares(assets);
 
-    expect(assetsWithShare[0]!.highPriceEnergyShare).toBe(0.2);
-    expect(assetsWithShare[1]!.highPriceEnergyShare).toBe(0);
+    expect(assetsWithShare[0]!.highPriceCostEur).toBe(45);
+    expect(assetsWithShare[1]!.highPriceCostEur).toBe(0);
   });
 });
 
@@ -364,7 +423,7 @@ describe('getEnergyByAsset', () => {
   it('returns the assets of the range with their shares', async () => {
     const repository = createFakeRepository([], 0);
 
-    const result = await getEnergyByAsset(repository, '28d');
+    const result = await getEnergyByAsset(repository, '28d', undefined);
 
     expect(result).toEqual(addEnergyShares(assets));
     expect(repository.requestedWindows).toEqual([calculateWindow('28d', dataPeriod)]);

@@ -8,17 +8,15 @@ const assets: AssetEnergyShare[] = [
     asset: 'Paint shop dryer',
     assetType: 'process_heat',
     totalEnergyKwh: 68308.3,
-    highPriceEnergyKwh: 16462.3,
+    highPriceCostEur: 2417.6,
     energyShare: 0.6,
-    highPriceEnergyShare: 0.241,
   },
   {
     asset: 'Hall ventilation and HVAC',
     assetType: 'hvac',
     totalEnergyKwh: 22769.4,
-    highPriceEnergyKwh: 0,
+    highPriceCostEur: 0,
     energyShare: 0.15,
-    highPriceEnergyShare: 0,
   },
 ];
 
@@ -33,51 +31,50 @@ function cellTexts(row: ReturnType<ReturnType<typeof mount>['find']>): string[] 
 describe('EnergyByAsset', () => {
   it('shows the title, the period and the column headers', () => {
     const wrapper = mount(EnergyByAsset, {
-      props: { assets, period: '16–22 Nov 2026', hasError: false },
+      props: { assets, period: '16–22 Nov 2026', hasError: false, selectedAsset: null },
     });
 
-    expect(wrapper.find('h2').text()).toBe('Energy by asset');
-    expect(wrapper.find('header p').text()).toBe('16–22 Nov 2026, all hours');
+    expect(wrapper.find('h2').text()).toBe('Consumption by asset');
+    expect(wrapper.find('header p').text()).toBe('16–22 Nov 2026');
 
     const headers: string[] = [];
     for (const header of wrapper.findAll('th')) {
       headers.push(header.text());
     }
-    expect(headers).toEqual(['Asset', '', 'Energy (kWh)', 'Share', 'In HIGH hours']);
+    expect(headers).toEqual(['Asset', '', 'Consumption (MWh)', 'Share', 'High-price cost (€)']);
   });
 
-  it('shows one row per asset with icon, name, type, energy and both shares', () => {
+  it('shows one row per asset with name, type, energy, share and high-price cost', () => {
     const wrapper = mount(EnergyByAsset, {
-      props: { assets, period: '16–22 Nov 2026', hasError: false },
+      props: { assets, period: '16–22 Nov 2026', hasError: false, selectedAsset: null },
     });
 
     const rows = wrapper.findAll('tbody tr');
     expect(rows).toHaveLength(2);
-    expect(rows[0]!.find('svg').exists()).toBe(true);
     expect(cellTexts(rows[0]!)).toEqual([
       'Paint shop dryerProcess heat',
       '',
-      '68,308.3',
+      '68.3',
       '60.0%',
-      '24.1%',
+      '2,418',
     ]);
     expect(cellTexts(rows[1]!)[0]).toBe('Hall ventilation and HVACHVAC');
-    expect(cellTexts(rows[1]!)[4]).toBe('0.0%');
+    expect(cellTexts(rows[1]!)[4]).toBe('0');
   });
 
   it('shows the decimals in the secondary colour', () => {
     const wrapper = mount(EnergyByAsset, {
-      props: { assets, period: '16–22 Nov 2026', hasError: false },
+      props: { assets, period: '16–22 Nov 2026', hasError: false, selectedAsset: null },
     });
 
     const cells = wrapper.findAll('tbody tr')[0]!.findAll('td');
     expect(cells[2]!.find('span').text()).toBe('.3');
-    expect(cells[4]!.find('span').text()).toBe('.1%');
+    expect(cells[4]!.find('span').text()).toBe(',418');
   });
 
   it('draws the bars relative to the largest asset', () => {
     const wrapper = mount(EnergyByAsset, {
-      props: { assets, period: '16–22 Nov 2026', hasError: false },
+      props: { assets, period: '16–22 Nov 2026', hasError: false, selectedAsset: null },
     });
 
     const bars = wrapper.findAll('.bg-brand');
@@ -85,8 +82,48 @@ describe('EnergyByAsset', () => {
     expect(bars[1]!.attributes('style')).toContain('width: 25%');
   });
 
+  it('emits the asset of the clicked row', async () => {
+    const wrapper = mount(EnergyByAsset, {
+      props: { assets, period: '16–22 Nov 2026', hasError: false, selectedAsset: null },
+    });
+
+    await wrapper.findAll('tbody button')[1]!.trigger('click');
+
+    expect(wrapper.emitted('select')).toEqual([['Hall ventilation and HVAC']]);
+  });
+
+  it('does not dim or mark any row when no asset is selected', () => {
+    const wrapper = mount(EnergyByAsset, {
+      props: { assets, period: '16–22 Nov 2026', hasError: false, selectedAsset: null },
+    });
+
+    for (const row of wrapper.findAll('tbody tr')) {
+      expect(row.classes()).not.toContain('opacity-50');
+      expect(row.find('button').attributes('aria-pressed')).toBe('false');
+    }
+  });
+
+  it('marks the selected asset and dims the others', () => {
+    const wrapper = mount(EnergyByAsset, {
+      props: {
+        assets,
+        period: '16–22 Nov 2026',
+        hasError: false,
+        selectedAsset: 'Hall ventilation and HVAC',
+      },
+    });
+
+    const rows = wrapper.findAll('tbody tr');
+    expect(rows[0]!.classes()).toContain('opacity-50');
+    expect(rows[1]!.classes()).not.toContain('opacity-50');
+    expect(rows[1]!.classes()).toContain('bg-white/8');
+    expect(rows[1]!.find('button').attributes('aria-pressed')).toBe('true');
+  });
+
   it('shows an error message and no table when loading failed', () => {
-    const wrapper = mount(EnergyByAsset, { props: { assets: [], period: '', hasError: true } });
+    const wrapper = mount(EnergyByAsset, {
+      props: { assets: [], period: '', hasError: true, selectedAsset: null },
+    });
 
     expect(wrapper.find('[role="alert"]').text()).toContain('could not be loaded');
     expect(wrapper.find('table').exists()).toBe(false);

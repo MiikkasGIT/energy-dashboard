@@ -1,5 +1,6 @@
 import type {
   AssetEnergyShare,
+  AssetFilter,
   HourlyReadings,
   Period,
   Reading,
@@ -22,6 +23,9 @@ function buildReadingsUrl(query: ReadingsQuery): string {
     sortBy: query.sortBy,
     direction: query.direction,
   });
+  if (query.asset !== null) {
+    parameters.set('asset', query.asset);
+  }
   return `/api/readings?${parameters.toString()}`;
 }
 
@@ -46,8 +50,19 @@ function parsePeriod(periodJson: PeriodJson): Period {
   return { start: new Date(periodJson.start), end: new Date(periodJson.end) };
 }
 
-export async function fetchHourlyReadings(range: ReadingsRange): Promise<HourlyReadings> {
-  const response = await fetch(`/api/readings/hourly?range=${range}`);
+function buildHourlyReadingsUrl(range: ReadingsRange, asset: AssetFilter): string {
+  const parameters = new URLSearchParams({ range });
+  if (asset !== null) {
+    parameters.set('asset', asset);
+  }
+  return `/api/readings/hourly?${parameters.toString()}`;
+}
+
+export async function fetchHourlyReadings(
+  range: ReadingsRange,
+  asset: AssetFilter,
+): Promise<HourlyReadings> {
+  const response = await fetch(buildHourlyReadingsUrl(range, asset));
   if (!response.ok) {
     throw new Error(`Loading hourly readings failed with status ${response.status}`);
   }

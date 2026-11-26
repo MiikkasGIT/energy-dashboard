@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Clock, Euro, Zap } from '@lucide/vue';
+import SystemIcon from '../components/SystemIcon.vue';
 import KpiChange from './KpiChange.vue';
 import {
   decimalPart,
@@ -15,21 +15,28 @@ interface Props {
   summary: ReadingsSummary | null;
   /** null while loading and for the range "all", which has no period before it. */
   previousSummary: ReadingsSummary | null;
+  /** What the figures are compared with, like "vs. prior 7 days". */
+  comparison: string;
+  /** Whose consumption the figures are: "All assets" or the name of the selected asset. */
+  assetLabel: string;
 }
 
 defineProps<Props>();
 </script>
 
 <template>
-  <div class="grid gap-px overflow-hidden rounded-[20px] bg-white/10 sm:grid-cols-3 sm:rounded-3xl">
-    <section class="group bg-module px-[18px] py-4">
-      <p class="flex items-center gap-1.5 text-[13px] text-white/60">
-        <Zap
+  <div
+    class="grid gap-px overflow-hidden rounded-[20px] bg-white/10 min-[480px]:grid-cols-2 min-[900px]:grid-cols-4 sm:rounded-3xl"
+  >
+    <section class="group flex flex-col bg-module px-[18px] py-4">
+      <p class="mb-auto flex items-center gap-1.5 text-[13px] text-white/60">
+        <SystemIcon
+          name="thunder"
           :size="16"
           aria-hidden="true"
-          class="text-white/40 transition-colors duration-150 ease-out motion-reduce:transition-none group-hover:text-brand"
+          class="shrink-0 text-white/40 transition-colors duration-150 ease-out motion-reduce:transition-none group-hover:text-warn"
         />
-        Total energy
+        Consumption
       </p>
       <p class="mt-1 text-[28px] tracking-[-0.03em] whitespace-nowrap">
         <span v-if="summary === null" class="text-white/60">–</span>
@@ -44,17 +51,20 @@ defineProps<Props>();
         v-if="summary !== null && previousSummary !== null"
         :current="summary.totalEnergyMwh"
         :previous="previousSummary.totalEnergyMwh"
+        unit="percent"
+        :comparison="comparison"
       />
-      <p v-else class="text-xs text-white/60">All assets</p>
+      <p v-else class="text-xs text-white/60">{{ assetLabel }}</p>
     </section>
-    <section class="group bg-module px-[18px] py-4">
-      <p class="flex items-center gap-1.5 text-[13px] text-white/60">
-        <Euro
+    <section class="group flex flex-col bg-module px-[18px] py-4">
+      <p class="mb-auto flex items-center gap-1.5 text-[13px] text-white/60">
+        <SystemIcon
+          name="coins"
           :size="16"
           aria-hidden="true"
-          class="text-white/40 transition-colors duration-150 ease-out motion-reduce:transition-none group-hover:text-white"
+          class="shrink-0 text-white/40 transition-colors duration-150 ease-out motion-reduce:transition-none group-hover:text-good"
         />
-        Average price paid
+        Weighted avg. price
       </p>
       <p class="mt-1 text-[28px] tracking-[-0.03em] whitespace-nowrap">
         <span v-if="summary === null" class="text-white/60">–</span>
@@ -69,17 +79,20 @@ defineProps<Props>();
         v-if="summary !== null && previousSummary !== null"
         :current="summary.averagePricePaidEurMwh"
         :previous="previousSummary.averagePricePaidEurMwh"
+        unit="percent"
+        :comparison="comparison"
       />
-      <p v-else class="text-xs text-white/60">Weighted by energy</p>
+      <p v-else class="text-xs text-white/60">Weighted by consumption</p>
     </section>
-    <section class="group bg-module px-[18px] py-4">
-      <p class="flex items-center gap-1.5 text-[13px] text-white/60">
-        <Clock
+    <section class="group flex flex-col bg-module px-[18px] py-4">
+      <p class="mb-auto flex items-center gap-1.5 text-[13px] text-white/60">
+        <SystemIcon
+          name="clock"
           :size="16"
           aria-hidden="true"
-          class="text-white/40 transition-colors duration-150 ease-out motion-reduce:transition-none group-hover:text-bad"
+          class="shrink-0 text-white/40 transition-colors duration-150 ease-out motion-reduce:transition-none group-hover:text-brand"
         />
-        Energy in HIGH price hours
+        Consumption in high-price hours
       </p>
       <p class="mt-1 text-[28px] tracking-[-0.03em] whitespace-nowrap">
         <span v-if="summary === null" class="text-white/60">–</span>
@@ -94,8 +107,38 @@ defineProps<Props>();
         v-if="summary !== null && previousSummary !== null"
         :current="summary.highPriceEnergyShare"
         :previous="previousSummary.highPriceEnergyShare"
+        unit="percentagePoints"
+        :comparison="comparison"
       />
-      <p v-else class="text-xs text-white/60">Share of total energy</p>
+      <p v-else class="text-xs text-white/60">Share of total consumption</p>
+    </section>
+    <section class="group flex flex-col bg-module px-[18px] py-4">
+      <p class="mb-auto flex items-center gap-1.5 text-[13px] text-white/60">
+        <SystemIcon
+          name="receipt"
+          :size="16"
+          aria-hidden="true"
+          class="shrink-0 text-white/40 transition-colors duration-150 ease-out motion-reduce:transition-none group-hover:text-bad"
+        />
+        Cost in high-price hours
+      </p>
+      <p class="mt-1 text-[28px] tracking-[-0.03em] whitespace-nowrap">
+        <span v-if="summary === null" class="text-white/60">–</span>
+        <template v-else>
+          {{ integerPart(formatShare(summary.highPriceCostShare))
+          }}<span class="text-white/60">{{
+            decimalPart(formatShare(summary.highPriceCostShare))
+          }}</span>
+        </template>
+      </p>
+      <KpiChange
+        v-if="summary !== null && previousSummary !== null"
+        :current="summary.highPriceCostShare"
+        :previous="previousSummary.highPriceCostShare"
+        unit="percentagePoints"
+        :comparison="comparison"
+      />
+      <p v-else class="text-xs text-white/60">Share of energy cost</p>
     </section>
   </div>
 </template>

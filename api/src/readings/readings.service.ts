@@ -2,6 +2,7 @@ import type { ReadingsRepository } from './readings.repository';
 import type {
   AssetEnergy,
   AssetEnergyShare,
+  AssetFilter,
   HourlyReading,
   HourlyReadings,
   ReadingsPage,
@@ -9,7 +10,7 @@ import type {
   ReadingsRange,
   ReadingsSummary,
   TimeWindow,
-  WeekdayHour,
+  WorkdayHour,
 } from './readings.schemas';
 
 const KWH_PER_MWH = 1000;
@@ -19,6 +20,7 @@ const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 // Weekdays and hours of the day are counted in the local time of the plant, not of the server.
 const PLANT_TIME_ZONE = 'Europe/Berlin';
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const WORKDAYS_PER_WEEK = 5;
 const plantTimeFormat = new Intl.DateTimeFormat('en-GB', {
   timeZone: PLANT_TIME_ZONE,
   weekday: 'short',
@@ -26,9 +28,13 @@ const plantTimeFormat = new Intl.DateTimeFormat('en-GB', {
   hourCycle: 'h23',
 });
 
-interface WeekdayHourTotals {
+interface PlantTime {
+  /** 1 for Monday to 7 for Sunday. */
   weekday: number;
   hourOfDay: number;
+}
+
+interface WorkdayHourTotals {
   hourCount: number;
   totalEnergyKwh: number;
   totalPriceEurMwh: number;
@@ -83,10 +89,11 @@ async function getWindow(
 export async function getReadingsPage(
   repository: ReadingsRepository,
   query: ReadingsQuery,
+  asset: AssetFilter,
 ): Promise<ReadingsPage> {
   const window = await getWindow(repository, query.range);
-  const content = await repository.findPage(query, window);
-  const totalElements = await repository.count(window);
+  const content = await repository.findPage(query, window, asset);
+  const totalElements = await repository.count(window, asset);
   const totalPages = Math.ceil(totalElements / query.size);
 
   return {
@@ -98,16 +105,23 @@ export async function getReadingsPage(
   };
 }
 
+/** What the energy of one hour cost at the day-ahead price of that hour. */
+function calculateCostEur(hour: HourlyReading): number {
+  return (hour.totalEnergyKwh / KWH_PER_MWH) * hour.priceEurMwh;
+}
+
 export function summarizeHours(hours: HourlyReading[]): ReadingsSummary {
   let totalEnergyKwh = 0;
   let highPriceEnergyKwh = 0;
   let totalCostEur = 0;
+  let highPriceCostEur = 0;
 
   for (const hour of hours) {
     totalEnergyKwh += hour.totalEnergyKwh;
-    totalCostEur += (hour.totalEnergyKwh / KWH_PER_MWH) * hour.priceEurMwh;
+    totalCostEur += calculateCostEur(hour);
     if (hour.priceLevel === 'HIGH') {
       highPriceEnergyKwh += hour.totalEnergyKwh;
+      highPriceCostEur += calculateCostEur(hour);
     }
   }
 
@@ -117,32 +131,35 @@ export function summarizeHours(hours: HourlyReading[]): ReadingsSummary {
     totalEnergyMwh,
     averagePricePaidEurMwh: totalCostEur / totalEnergyMwh,
     highPriceEnergyShare: highPriceEnergyKwh / totalEnergyKwh,
+    highPriceCostShare: highPriceCostEur / totalCostEur,
   };
 }
 
-function createWeekdayHourTotals(time: Date): WeekdayHourTotals {
-  const totals: WeekdayHourTotals = {
-    weekday: 0,
-    hourOfDay: 0,
+function toPlantTime(time: Date): PlantTime {
+  const plantTime: PlantTime = { weekday: 0, hourOfDay: 0 };
+  for (const part of plantTimeFormat.formatToParts(time)) {
+    if (part.type === 'weekday') {
+      plantTime.weekday = WEEKDAYS.indexOf(part.value) + 1;
+    }
+    if (part.type === 'hour') {
+      plantTime.hourOfDay = Number(part.value);
+    }
+  }
+  return plantTime;
+}
+
+function createWorkdayHourTotals(): WorkdayHourTotals {
+  return {
     hourCount: 0,
     totalEnergyKwh: 0,
     totalPriceEurMwh: 0,
     lowPriceHourCount: 0,
     highPriceHourCount: 0,
   };
-  for (const part of plantTimeFormat.formatToParts(time)) {
-    if (part.type === 'weekday') {
-      totals.weekday = WEEKDAYS.indexOf(part.value) + 1;
-    }
-    if (part.type === 'hour') {
-      totals.hourOfDay = Number(part.value);
-    }
-  }
-  return totals;
 }
 
 /** The price level that more than half of the added hours had, MEDIUM when there is no such level. */
-function mostFrequentPriceLevel(totals: WeekdayHourTotals): WeekdayHour['priceLevel'] {
+function mostFrequentPriceLevel(totals: WorkdayHourTotals): WorkdayHour['priceLevel'] {
   if (totals.highPriceHourCount * 2 > totals.hourCount) {
     return 'HIGH';
   }
@@ -152,7 +169,7 @@ function mostFrequentPriceLevel(totals: WeekdayHourTotals): WeekdayHour['priceLe
   return 'MEDIUM';
 }
 
-function addHourToTotals(totals: WeekdayHourTotals, hour: HourlyReading): void {
+function addHourToTotals(totals: WorkdayHourTotals, hour: HourlyReading): void {
   totals.hourCount += 1;
   totals.totalEnergyKwh += hour.totalEnergyKwh;
   totals.totalPriceEurMwh += hour.priceEurMwh;
@@ -164,64 +181,65 @@ function addHourToTotals(totals: WeekdayHourTotals, hour: HourlyReading): void {
   }
 }
 
-/**
- * Averages the hours that fall on the same weekday and hour of the day, Monday 0:00 first.
- * For one week every average is simply the value of that hour.
- */
-export function averageByWeekdayAndHour(hours: HourlyReading[]): WeekdayHour[] {
-  const totalsByPosition = new Map<number, WeekdayHourTotals>();
+function addWorkdayHours(totalsByHourOfDay: WorkdayHourTotals[], hours: HourlyReading[]): void {
   for (const hour of hours) {
-    const newTotals = createWeekdayHourTotals(hour.hour);
-    const position = (newTotals.weekday - 1) * HOURS_PER_DAY + newTotals.hourOfDay;
-    let totals = totalsByPosition.get(position);
-    if (totals === undefined) {
-      totals = newTotals;
-      totalsByPosition.set(position, totals);
+    const plantTime = toPlantTime(hour.hour);
+    if (plantTime.weekday <= WORKDAYS_PER_WEEK) {
+      addHourToTotals(totalsByHourOfDay[plantTime.hourOfDay]!, hour);
     }
-    addHourToTotals(totals, hour);
   }
+}
 
-  const weekdayHours: WeekdayHour[] = [];
-  for (let position = 0; position < WEEKDAYS.length * HOURS_PER_DAY; position += 1) {
-    const totals = totalsByPosition.get(position);
-    if (totals !== undefined) {
-      weekdayHours.push({
-        weekday: totals.weekday,
-        hourOfDay: totals.hourOfDay,
+/** Averages the hours of Monday to Friday that fall on the same hour of the day, 0:00 first. */
+export function averageWorkdayProfile(hours: HourlyReading[]): WorkdayHour[] {
+  const totalsByHourOfDay: WorkdayHourTotals[] = [];
+  for (let hourOfDay = 0; hourOfDay < HOURS_PER_DAY; hourOfDay += 1) {
+    totalsByHourOfDay.push(createWorkdayHourTotals());
+  }
+  addWorkdayHours(totalsByHourOfDay, hours);
+
+  const workdayProfile: WorkdayHour[] = [];
+  for (let hourOfDay = 0; hourOfDay < HOURS_PER_DAY; hourOfDay += 1) {
+    const totals = totalsByHourOfDay[hourOfDay]!;
+    if (totals.hourCount > 0) {
+      workdayProfile.push({
+        hourOfDay,
         averageEnergyKwh: totals.totalEnergyKwh / totals.hourCount,
         averagePriceEurMwh: totals.totalPriceEurMwh / totals.hourCount,
         priceLevel: mostFrequentPriceLevel(totals),
       });
     }
   }
-  return weekdayHours;
+  return workdayProfile;
 }
 
 async function getPreviousSummary(
   repository: ReadingsRepository,
   range: ReadingsRange,
   window: TimeWindow,
+  asset: AssetFilter,
 ): Promise<ReadingsSummary | null> {
   const previousWindow = calculatePreviousWindow(range, window);
   if (previousWindow === null) {
     return null;
   }
-  const previousHours = await repository.findHours(previousWindow);
+  const previousHours = await repository.findHours(previousWindow, asset);
   return summarizeHours(previousHours);
 }
 
 export async function getHourlyReadings(
   repository: ReadingsRepository,
   range: ReadingsRange,
+  asset: AssetFilter,
 ): Promise<HourlyReadings> {
   const window = await getWindow(repository, range);
-  const hours = await repository.findHours(window);
+  const hours = await repository.findHours(window, asset);
 
   return {
     period: window,
-    weekdayHours: averageByWeekdayAndHour(hours),
+    workdayProfile: averageWorkdayProfile(hours),
     summary: summarizeHours(hours),
-    previousSummary: await getPreviousSummary(repository, range, window),
+    previousSummary: await getPreviousSummary(repository, range, window, asset),
   };
 }
 
@@ -236,7 +254,6 @@ export function addEnergyShares(assets: AssetEnergy[]): AssetEnergyShare[] {
     assetsWithShare.push({
       ...asset,
       energyShare: asset.totalEnergyKwh / totalEnergyKwh,
-      highPriceEnergyShare: asset.highPriceEnergyKwh / asset.totalEnergyKwh,
     });
   }
   return assetsWithShare;
@@ -245,8 +262,9 @@ export function addEnergyShares(assets: AssetEnergy[]): AssetEnergyShare[] {
 export async function getEnergyByAsset(
   repository: ReadingsRepository,
   range: ReadingsRange,
+  asset: AssetFilter,
 ): Promise<AssetEnergyShare[]> {
   const window = await getWindow(repository, range);
-  const assets = await repository.findAssets(window);
+  const assets = await repository.findAssets(window, asset);
   return addEnergyShares(assets);
 }

@@ -72,15 +72,15 @@ describe('ReadingsTable', () => {
     expect(cells[0]!.text()).toBe('Compressed air station');
     expect(cells[1]!.text()).toBe('Compressor');
     expect(cells[0]!.find('svg').exists()).toBe(true);
-    expect(cells[0]!.find('.bg-neutral').exists()).toBe(true);
-    expect(rows[1]!.find('.bg-bad').exists()).toBe(true);
+    expect(cells[0]!.find('.bg-neutral').exists()).toBe(false);
     expect(cells[3]!.find('span').text()).toBe('.0');
-    expect(cells[2]!.text()).toContain('2026');
+    expect(cells[2]!.text()).toContain('Nov, ');
+    expect(cells[2]!.text()).not.toContain('2026');
     expect(cells[3]!.text()).toBe('169.0');
     expect(cells[4]!.text()).toBe('87.50');
     expect(cells[5]!.find('span').text()).toBe('MEDIUM');
-    expect(cells[5]!.find('span').classes()).toContain('bg-neutral/15');
-    expect(rows[1]!.findAll('td')[5]!.find('span').classes()).toContain('bg-bad/15');
+    expect(cells[5]!.find('span').classes()).toContain('bg-neutral/25');
+    expect(rows[1]!.findAll('td')[5]!.find('span').classes()).toContain('bg-bad/25');
   });
 
   it('marks the sorted column', () => {
@@ -98,7 +98,7 @@ describe('ReadingsTable', () => {
   it('emits the field of the clicked column header', async () => {
     const wrapper = mount(ReadingsTable, { props: loadedProps });
 
-    await findButton(wrapper, 'Energy (kWh)').trigger('click');
+    await findButton(wrapper, 'Consumption (kWh)').trigger('click');
 
     expect(wrapper.emitted('sort')).toEqual([['energyKwh']]);
   });

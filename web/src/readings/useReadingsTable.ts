@@ -1,6 +1,7 @@
 import { ref, type Ref } from 'vue';
 import { fetchReadings } from './readings.api';
 import type {
+  AssetFilter,
   ReadingsPage,
   ReadingsQuery,
   ReadingsRange,
@@ -23,18 +24,22 @@ export interface ReadingsTableState {
   goToNextPage: () => Promise<void>;
 }
 
-/** Holds the sorting and paging of the readings table and loads the matching page of the selected range. */
-export function useReadingsTable(range: Ref<ReadingsRange>): ReadingsTableState {
+/** Holds the sorting and paging of the readings table and loads the matching page of the selected range and asset. */
+export function useReadingsTable(
+  range: Ref<ReadingsRange>,
+  asset: Ref<AssetFilter>,
+): ReadingsTableState {
   const readingsPage = ref<ReadingsPage | null>(null);
   const isLoading = ref(false);
   const hasError = ref(false);
   const pageNumber = ref(0);
   const sortBy = ref<SortField>('measuredAt');
-  const direction = ref<SortDirection>('asc');
+  const direction = ref<SortDirection>('desc');
 
   async function loadReadings(): Promise<void> {
     const query: ReadingsQuery = {
       range: range.value,
+      asset: asset.value,
       page: pageNumber.value,
       size: PAGE_SIZE,
       sortBy: sortBy.value,

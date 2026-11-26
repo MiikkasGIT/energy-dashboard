@@ -13,9 +13,8 @@ const assets: AssetEnergyShare[] = [
     asset: 'Induction furnace 1',
     assetType: 'furnace',
     totalEnergyKwh: 1500,
-    highPriceEnergyKwh: 0,
+    highPriceCostEur: 0,
     energyShare: 1,
-    highPriceEnergyShare: 0,
   },
 ];
 

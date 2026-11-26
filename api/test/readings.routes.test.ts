@@ -23,12 +23,12 @@ interface ReadingsSummaryJson {
   totalEnergyMwh: number;
   averagePricePaidEurMwh: number;
   highPriceEnergyShare: number;
+  highPriceCostShare: number;
 }
 
 interface HourlyReadingsJson {
   period: { start: string; end: string };
-  weekdayHours: {
-    weekday: number;
+  workdayProfile: {
     hourOfDay: number;
     averageEnergyKwh: number;
     averagePriceEurMwh: number;
@@ -42,9 +42,8 @@ interface AssetEnergyShareJson {
   asset: string;
   assetType: string;
   totalEnergyKwh: number;
-  highPriceEnergyKwh: number;
+  highPriceCostEur: number;
   energyShare: number;
-  highPriceEnergyShare: number;
 }
 
 interface ReadingsPageJson {
@@ -108,6 +107,18 @@ describe('GET /api/readings', () => {
     expect(page.totalElements).toBe(totalElements);
     expect(page.content[0]?.measuredAt).toBe(firstTime);
     expect(lastPage.content[0]?.measuredAt).toBe('2026-11-22T22:00:00.000Z');
+  });
+
+  it('returns only the readings of the given asset', async () => {
+    const page = await getPage('?asset=Induction%20furnace%201&size=100');
+
+    // The furnace only runs during the day.
+    expect(page.totalElements).toBe(88);
+    expect(page.totalPages).toBe(1);
+    expect(page.content).toHaveLength(88);
+    for (const reading of page.content) {
+      expect(reading.asset).toBe('Induction furnace 1');
+    }
   });
 
   it('returns real JSON types for one reading', async () => {
@@ -194,6 +205,8 @@ describe('GET /api/readings', () => {
     '?direction=up',
     '?range=24h',
     '?range=',
+    '?asset=Unknown',
+    '?asset=',
   ])('answers %s with a neutral 400', async (queryString) => {
     const response = await app.inject({ method: 'GET', url: `/api/readings${queryString}` });
 
@@ -226,14 +239,14 @@ describe('GET /api/readings/hourly', () => {
     await connection.pool.end();
   });
 
-  it('returns period, weekday hours and both summaries directly', async () => {
+  it('returns period, workday profile and both summaries directly', async () => {
     const hourlyReadings = await getHourlyReadings('');
 
     expect(Object.keys(hourlyReadings).sort()).toEqual([
       'period',
       'previousSummary',
       'summary',
-      'weekdayHours',
+      'workdayProfile',
     ]);
   });
 
@@ -247,6 +260,8 @@ describe('GET /api/readings/hourly', () => {
     expect(hourlyReadings.summary.totalEnergyMwh).toBeCloseTo(382.0192, 4);
     expect(hourlyReadings.summary.averagePricePaidEurMwh).toBeCloseTo(102.488, 3);
     expect(hourlyReadings.summary.highPriceEnergyShare).toBeCloseTo(0.22607, 5);
+    // The HIGH hours are a larger part of the cost than of the energy.
+    expect(hourlyReadings.summary.highPriceCostShare).toBeCloseTo(0.3239, 4);
   });
 
   it('returns the summary of the 7 days before as previousSummary', async () => {
@@ -255,34 +270,36 @@ describe('GET /api/readings/hourly', () => {
     expect(hourlyReadings.previousSummary?.totalEnergyMwh).toBeCloseTo(393.2569, 4);
     expect(hourlyReadings.previousSummary?.averagePricePaidEurMwh).toBeCloseTo(97.53, 3);
     expect(hourlyReadings.previousSummary?.highPriceEnergyShare).toBeCloseTo(0.21693, 5);
+    expect(hourlyReadings.previousSummary?.highPriceCostShare).toBeCloseTo(0.31397, 5);
   });
 
-  it('returns one entry per weekday and hour, Monday 0:00 first', async () => {
+  it('returns one entry per hour of the day averaged over Monday to Friday', async () => {
     const hourlyReadings = await getHourlyReadings('?range=7d');
+    const midnight = hourlyReadings.workdayProfile[0]!;
+    const evening = hourlyReadings.workdayProfile[18]!;
 
-    expect(hourlyReadings.weekdayHours).toHaveLength(168);
-    expect(hourlyReadings.weekdayHours[0]).toEqual({
-      weekday: 1,
-      hourOfDay: 0,
-      averageEnergyKwh: 626.9,
-      averagePriceEurMwh: 87.54,
-      priceLevel: 'MEDIUM',
-    });
-    expect(hourlyReadings.weekdayHours[167]).toMatchObject({ weekday: 7, hourOfDay: 23 });
+    expect(hourlyReadings.workdayProfile).toHaveLength(24);
+    expect(midnight.hourOfDay).toBe(0);
+    expect(midnight.averageEnergyKwh).toBeCloseTo(614.56, 3);
+    expect(midnight.priceLevel).toBe('MEDIUM');
+    expect(evening.hourOfDay).toBe(18);
+    expect(evening.averageEnergyKwh).toBeCloseTo(3928.72, 3);
+    expect(evening.averagePriceEurMwh).toBeCloseTo(166.074, 3);
+    expect(evening.priceLevel).toBe('HIGH');
   });
 
-  it('returns the last 28 days with averages per weekday and hour for range=28d', async () => {
+  it('returns the last 28 days with the workday profile of four weeks for range=28d', async () => {
     const hourlyReadings = await getHourlyReadings('?range=28d');
-    // Monday 18:00 of the four weeks: 4111.1, 3843.8, 4087.2 and 3988.2 kWh, HIGH every time.
-    const mondayEvening = hourlyReadings.weekdayHours[18]!;
+    // 8:00 is a HIGH price hour on most of the 20 workdays, in the last week alone it is not.
+    const morning = hourlyReadings.workdayProfile[8]!;
 
     expect(hourlyReadings.period.start).toBe('2026-10-25T23:00:00.000Z');
     expect(hourlyReadings.summary.totalEnergyMwh).toBeCloseTo(1544.1919, 4);
     expect(hourlyReadings.previousSummary?.totalEnergyMwh).toBeCloseTo(1519.0483, 4);
-    expect(hourlyReadings.weekdayHours).toHaveLength(168);
-    expect(mondayEvening.averageEnergyKwh).toBeCloseTo(4007.575, 3);
-    expect(mondayEvening.averagePriceEurMwh).toBeCloseTo(155.3475, 4);
-    expect(mondayEvening.priceLevel).toBe('HIGH');
+    expect(hourlyReadings.workdayProfile).toHaveLength(24);
+    expect(morning.averageEnergyKwh).toBeCloseTo(3855.98, 3);
+    expect(morning.averagePriceEurMwh).toBeCloseTo(133.499, 3);
+    expect(morning.priceLevel).toBe('HIGH');
   });
 
   it('returns all the data and no previousSummary for range=all', async () => {
@@ -293,16 +310,37 @@ describe('GET /api/readings/hourly', () => {
       end: '2026-11-22T22:00:00.000Z',
     });
     expect(hourlyReadings.summary.totalEnergyMwh).toBeCloseTo(3063.8912, 4);
-    expect(hourlyReadings.weekdayHours).toHaveLength(168);
+    expect(hourlyReadings.workdayProfile).toHaveLength(24);
     expect(hourlyReadings.previousSummary).toBeNull();
   });
 
-  it('answers an unknown range with a neutral 400', async () => {
-    const response = await app.inject({ method: 'GET', url: '/api/readings/hourly?range=24h' });
+  it('returns the profile and both summaries of the given asset only', async () => {
+    const hourlyReadings = await getHourlyReadings('?asset=Induction%20furnace%201');
+    const allAssets = await getHourlyReadings('');
 
-    expect(response.statusCode).toBe(400);
-    expect(response.json()).toEqual({ message: 'Invalid request parameters' });
+    expect(hourlyReadings.period).toEqual(allAssets.period);
+    expect(hourlyReadings.summary.totalEnergyMwh).toBeCloseTo(131.8117, 4);
+    // The furnace runs from 6:00 to 21:00, the other hours of the day have no readings.
+    expect(hourlyReadings.workdayProfile).toHaveLength(16);
+    expect(hourlyReadings.workdayProfile[0]!.hourOfDay).toBe(6);
+    expect(hourlyReadings.workdayProfile[0]!.averageEnergyKwh).toBeCloseTo(1444.22, 2);
+    expect(hourlyReadings.previousSummary?.totalEnergyMwh).toBeLessThan(
+      allAssets.previousSummary!.totalEnergyMwh,
+    );
   });
+
+  it.each(['?range=24h', '?asset=Unknown'])(
+    'answers %s with a neutral 400',
+    async (queryString) => {
+      const response = await app.inject({
+        method: 'GET',
+        url: `/api/readings/hourly${queryString}`,
+      });
+
+      expect(response.statusCode).toBe(400);
+      expect(response.json()).toEqual({ message: 'Invalid request parameters' });
+    },
+  );
 });
 
 describe('GET /api/readings/by-asset', () => {
@@ -358,26 +396,23 @@ describe('GET /api/readings/by-asset', () => {
       'asset',
       'assetType',
       'energyShare',
-      'highPriceEnergyKwh',
-      'highPriceEnergyShare',
+      'highPriceCostEur',
       'totalEnergyKwh',
     ]);
   });
 
-  it('returns for every asset how much of its energy was used in HIGH price hours', () => {
-    let totalEnergyKwh = 0;
-    let highPriceEnergyKwh = 0;
+  it('returns for every asset what its energy in HIGH price hours cost', async () => {
+    let highPriceCostEur = 0;
     for (const asset of assets) {
-      totalEnergyKwh += asset.totalEnergyKwh;
-      highPriceEnergyKwh += asset.highPriceEnergyKwh;
-      expect(asset.highPriceEnergyShare).toBeCloseTo(
-        asset.highPriceEnergyKwh / asset.totalEnergyKwh,
-        10,
-      );
+      highPriceCostEur += asset.highPriceCostEur;
     }
 
-    // Over all assets this is the same share the hourly summary reports.
-    expect(highPriceEnergyKwh / totalEnergyKwh).toBeCloseTo(0.22607, 5);
+    const response = await app.inject({ method: 'GET', url: '/api/readings/hourly' });
+    const summary = response.json<HourlyReadingsJson>().summary;
+    const totalCostEur = summary.totalEnergyMwh * summary.averagePricePaidEurMwh;
+
+    // Over all assets this is the same share of the cost the hourly summary reports.
+    expect(highPriceCostEur / totalCostEur).toBeCloseTo(summary.highPriceCostShare, 10);
   });
 
   it.each([
@@ -394,10 +429,25 @@ describe('GET /api/readings/by-asset', () => {
     expect(totalEnergyKwh).toBeCloseTo(expectedTotalEnergyKwh, 1);
   });
 
-  it('answers an unknown range with a neutral 400', async () => {
-    const response = await app.inject({ method: 'GET', url: '/api/readings/by-asset?range=24h' });
+  it('returns only the given asset, which then is all of the energy', async () => {
+    const assetsOfFilter = await getAssets('?asset=Induction%20furnace%201');
 
-    expect(response.statusCode).toBe(400);
-    expect(response.json()).toEqual({ message: 'Invalid request parameters' });
+    expect(assetsOfFilter).toHaveLength(1);
+    expect(assetsOfFilter[0]!.asset).toBe('Induction furnace 1');
+    expect(assetsOfFilter[0]!.totalEnergyKwh).toBeCloseTo(131811.7, 1);
+    expect(assetsOfFilter[0]!.energyShare).toBe(1);
   });
+
+  it.each(['?range=24h', '?asset=Unknown'])(
+    'answers %s with a neutral 400',
+    async (queryString) => {
+      const response = await app.inject({
+        method: 'GET',
+        url: `/api/readings/by-asset${queryString}`,
+      });
+
+      expect(response.statusCode).toBe(400);
+      expect(response.json()).toEqual({ message: 'Invalid request parameters' });
+    },
+  );
 });

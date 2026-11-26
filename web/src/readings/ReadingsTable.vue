@@ -44,7 +44,7 @@ const columns: Column[] = [
   { field: 'asset', label: 'Asset', isNumeric: false, widthClass: 'w-[26%]' },
   { field: 'assetType', label: 'Type', isNumeric: false, widthClass: 'w-[14%]' },
   { field: 'measuredAt', label: 'Time', isNumeric: false, widthClass: 'w-[18%]' },
-  { field: 'energyKwh', label: 'Energy (kWh)', isNumeric: true, widthClass: 'w-[14%]' },
+  { field: 'energyKwh', label: 'Consumption (kWh)', isNumeric: true, widthClass: 'w-[14%]' },
   { field: 'priceEurMwh', label: 'Price (€/MWh)', isNumeric: true, widthClass: 'w-[14%]' },
   { field: 'priceLevel', label: 'Price level', isNumeric: false, widthClass: 'w-[14%]' },
 ];
@@ -92,13 +92,13 @@ function priceLevelTone(priceLevel: PriceLevel): BadgeTone {
 </script>
 
 <template>
-  <BaseCard title="Readings" is-flush>
+  <BaseCard title="Hourly readings" is-flush>
     <p
       v-if="hasError"
       role="alert"
       class="mx-4 mb-4 rounded-xl bg-bad/15 px-4 py-3 text-sm text-bad sm:mx-6"
     >
-      The readings could not be loaded. Please try again later.
+      Data could not be loaded. Try again.
     </p>
 
     <p
@@ -159,7 +159,7 @@ function priceLevelTone(priceLevel: PriceLevel): BadgeTone {
           >
             <td class="h-14 ps-4 pe-4 sm:ps-6">
               <div class="flex items-center gap-3">
-                <AssetTypeIcon :asset-type="reading.assetType" :price-level="reading.priceLevel" />
+                <AssetTypeIcon :asset-type="reading.assetType" />
                 {{ reading.asset }}
               </div>
             </td>

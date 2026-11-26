@@ -1,11 +1,17 @@
 <script setup lang="ts">
 interface Props {
   title?: string;
+  /** A secondary line below the title. */
+  subtitle?: string;
   /** Content that brings its own padding, like a table, reaches the card border. */
   isFlush?: boolean;
 }
 
-const props = withDefaults(defineProps<Props>(), { title: undefined, isFlush: false });
+const props = withDefaults(defineProps<Props>(), {
+  title: undefined,
+  subtitle: undefined,
+  isFlush: false,
+});
 
 function bodyClass(): string {
   if (props.isFlush) {
@@ -24,7 +30,10 @@ function bodyClass(): string {
       v-if="title !== undefined"
       class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 pt-4 pb-4 sm:px-6 sm:pt-6"
     >
-      <h2 class="text-[17px] font-semibold tracking-[-0.01em]">{{ title }}</h2>
+      <div>
+        <h2 class="text-[17px] font-semibold tracking-[-0.01em]">{{ title }}</h2>
+        <p v-if="subtitle !== undefined" class="text-[13px] text-white/60">{{ subtitle }}</p>
+      </div>
       <slot name="aside" />
     </header>
     <div :class="bodyClass()">
