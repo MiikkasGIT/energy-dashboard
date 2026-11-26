@@ -1,0 +1,1105 @@
+readingId,asset,assetType,timestamp,energyKwh,priceEurMwh,priceLevel
+R00002,Compressed air station,compressor,2026-11-16T00:00:00+01:00,169.1,87.54,MEDIUM
+R00003,Chiller with cold storage,cooling,2026-11-16T00:00:00+01:00,241.3,87.54,MEDIUM
+R00005,Paint shop dryer,process_heat,2026-11-16T00:00:00+01:00,62.6,87.54,MEDIUM
+R00007,Hall ventilation and HVAC,hvac,2026-11-16T00:00:00+01:00,104.8,87.54,MEDIUM
+R00008,Wastewater treatment,utility,2026-11-16T00:00:00+01:00,49.1,87.54,MEDIUM
+R00010,Compressed air station,compressor,2026-11-16T01:00:00+01:00,172.9,84.89,MEDIUM
+R00011,Chiller with cold storage,cooling,2026-11-16T01:00:00+01:00,223.3,84.89,MEDIUM
+R00013,Paint shop dryer,process_heat,2026-11-16T01:00:00+01:00,61.9,84.89,MEDIUM
+R00015,Hall ventilation and HVAC,hvac,2026-11-16T01:00:00+01:00,101.6,84.89,MEDIUM
+R00016,Wastewater treatment,utility,2026-11-16T01:00:00+01:00,55.5,84.89,MEDIUM
+R00018,Compressed air station,compressor,2026-11-16T02:00:00+01:00,163.1,72.34,LOW
+R00019,Chiller with cold storage,cooling,2026-11-16T02:00:00+01:00,241.0,72.34,LOW
+R00021,Paint shop dryer,process_heat,2026-11-16T02:00:00+01:00,62.2,72.34,LOW
+R00023,Hall ventilation and HVAC,hvac,2026-11-16T02:00:00+01:00,102.5,72.34,LOW
+R00024,Wastewater treatment,utility,2026-11-16T02:00:00+01:00,53.7,72.34,LOW
+R00026,Compressed air station,compressor,2026-11-16T03:00:00+01:00,169.2,68.11,LOW
+R00027,Chiller with cold storage,cooling,2026-11-16T03:00:00+01:00,196.2,68.11,LOW
+R00029,Paint shop dryer,process_heat,2026-11-16T03:00:00+01:00,61.5,68.11,LOW
+R00031,Hall ventilation and HVAC,hvac,2026-11-16T03:00:00+01:00,97.8,68.11,LOW
+R00032,Wastewater treatment,utility,2026-11-16T03:00:00+01:00,49.2,68.11,LOW
+R00034,Compressed air station,compressor,2026-11-16T04:00:00+01:00,169.9,68.18,LOW
+R00035,Chiller with cold storage,cooling,2026-11-16T04:00:00+01:00,212.7,68.18,LOW
+R00037,Paint shop dryer,process_heat,2026-11-16T04:00:00+01:00,60.0,68.18,LOW
+R00039,Hall ventilation and HVAC,hvac,2026-11-16T04:00:00+01:00,105.1,68.18,LOW
+R00040,Wastewater treatment,utility,2026-11-16T04:00:00+01:00,55.6,68.18,LOW
+R00042,Compressed air station,compressor,2026-11-16T05:00:00+01:00,175.3,81.58,MEDIUM
+R00043,Chiller with cold storage,cooling,2026-11-16T05:00:00+01:00,201.0,81.58,MEDIUM
+R00045,Paint shop dryer,process_heat,2026-11-16T05:00:00+01:00,55.3,81.58,MEDIUM
+R00047,Hall ventilation and HVAC,hvac,2026-11-16T05:00:00+01:00,101.6,81.58,MEDIUM
+R00048,Wastewater treatment,utility,2026-11-16T05:00:00+01:00,51.0,81.58,MEDIUM
+R00049,Induction furnace 1,furnace,2026-11-16T06:00:00+01:00,1473.2,103.08,MEDIUM
+R00050,Compressed air station,compressor,2026-11-16T06:00:00+01:00,304.9,103.08,MEDIUM
+R00051,Chiller with cold storage,cooling,2026-11-16T06:00:00+01:00,360.1,103.08,MEDIUM
+R00052,Forklift charging,charging,2026-11-16T06:00:00+01:00,172.7,103.08,MEDIUM
+R00053,Paint shop dryer,process_heat,2026-11-16T06:00:00+01:00,752.7,103.08,MEDIUM
+R00054,CNC machining line,production,2026-11-16T06:00:00+01:00,455.6,103.08,MEDIUM
+R00055,Hall ventilation and HVAC,hvac,2026-11-16T06:00:00+01:00,206.9,103.08,MEDIUM
+R00056,Wastewater treatment,utility,2026-11-16T06:00:00+01:00,94.3,103.08,MEDIUM
+R00057,Induction furnace 1,furnace,2026-11-16T07:00:00+01:00,1547.5,119.28,MEDIUM
+R00058,Compressed air station,compressor,2026-11-16T07:00:00+01:00,312.2,119.28,MEDIUM
+R00059,Chiller with cold storage,cooling,2026-11-16T07:00:00+01:00,332.2,119.28,MEDIUM
+R00060,Forklift charging,charging,2026-11-16T07:00:00+01:00,180.9,119.28,MEDIUM
+R00061,Paint shop dryer,process_heat,2026-11-16T07:00:00+01:00,761.0,119.28,MEDIUM
+R00062,CNC machining line,production,2026-11-16T07:00:00+01:00,425.5,119.28,MEDIUM
+R00063,Hall ventilation and HVAC,hvac,2026-11-16T07:00:00+01:00,177.5,119.28,MEDIUM
+R00064,Wastewater treatment,utility,2026-11-16T07:00:00+01:00,93.5,119.28,MEDIUM
+R00065,Induction furnace 1,furnace,2026-11-16T08:00:00+01:00,1476.7,135.59,HIGH
+R00066,Compressed air station,compressor,2026-11-16T08:00:00+01:00,309.8,135.59,HIGH
+R00067,Chiller with cold storage,cooling,2026-11-16T08:00:00+01:00,329.1,135.59,HIGH
+R00068,Forklift charging,charging,2026-11-16T08:00:00+01:00,175.6,135.59,HIGH
+R00069,Paint shop dryer,process_heat,2026-11-16T08:00:00+01:00,719.7,135.59,HIGH
+R00070,CNC machining line,production,2026-11-16T08:00:00+01:00,444.3,135.59,HIGH
+R00071,Hall ventilation and HVAC,hvac,2026-11-16T08:00:00+01:00,196.1,135.59,HIGH
+R00072,Wastewater treatment,utility,2026-11-16T08:00:00+01:00,100.0,135.59,HIGH
+R00073,Induction furnace 1,furnace,2026-11-16T09:00:00+01:00,1446.4,119.0,MEDIUM
+R00074,Compressed air station,compressor,2026-11-16T09:00:00+01:00,312.5,119.0,MEDIUM
+R00075,Chiller with cold storage,cooling,2026-11-16T09:00:00+01:00,342.3,119.0,MEDIUM
+R00076,Forklift charging,charging,2026-11-16T09:00:00+01:00,191.6,119.0,MEDIUM
+R00077,Paint shop dryer,process_heat,2026-11-16T09:00:00+01:00,700.7,119.0,MEDIUM
+R00078,CNC machining line,production,2026-11-16T09:00:00+01:00,445.1,119.0,MEDIUM
+R00079,Hall ventilation and HVAC,hvac,2026-11-16T09:00:00+01:00,180.8,119.0,MEDIUM
+R00080,Wastewater treatment,utility,2026-11-16T09:00:00+01:00,90.9,119.0,MEDIUM
+R00081,Induction furnace 1,furnace,2026-11-16T10:00:00+01:00,1336.2,100.02,MEDIUM
+R00082,Compressed air station,compressor,2026-11-16T10:00:00+01:00,312.8,100.02,MEDIUM
+R00083,Chiller with cold storage,cooling,2026-11-16T10:00:00+01:00,308.9,100.02,MEDIUM
+R00084,Forklift charging,charging,2026-11-16T10:00:00+01:00,179.9,100.02,MEDIUM
+R00085,Paint shop dryer,process_heat,2026-11-16T10:00:00+01:00,714.5,100.02,MEDIUM
+R00086,CNC machining line,production,2026-11-16T10:00:00+01:00,429.5,100.02,MEDIUM
+R00087,Hall ventilation and HVAC,hvac,2026-11-16T10:00:00+01:00,190.9,100.02,MEDIUM
+R00088,Wastewater treatment,utility,2026-11-16T10:00:00+01:00,95.9,100.02,MEDIUM
+R00089,Induction furnace 1,furnace,2026-11-16T11:00:00+01:00,1553.9,84.02,MEDIUM
+R00090,Compressed air station,compressor,2026-11-16T11:00:00+01:00,300.5,84.02,MEDIUM
+R00091,Chiller with cold storage,cooling,2026-11-16T11:00:00+01:00,337.7,84.02,MEDIUM
+R00092,Forklift charging,charging,2026-11-16T11:00:00+01:00,187.2,84.02,MEDIUM
+R00093,Paint shop dryer,process_heat,2026-11-16T11:00:00+01:00,714.3,84.02,MEDIUM
+R00094,CNC machining line,production,2026-11-16T11:00:00+01:00,408.3,84.02,MEDIUM
+R00095,Hall ventilation and HVAC,hvac,2026-11-16T11:00:00+01:00,191.2,84.02,MEDIUM
+R00096,Wastewater treatment,utility,2026-11-16T11:00:00+01:00,99.1,84.02,MEDIUM
+R00097,Induction furnace 1,furnace,2026-11-16T12:00:00+01:00,1354.5,60.67,LOW
+R00098,Compressed air station,compressor,2026-11-16T12:00:00+01:00,292.8,60.67,LOW
+R00099,Chiller with cold storage,cooling,2026-11-16T12:00:00+01:00,353.4,60.67,LOW
+R00100,Forklift charging,charging,2026-11-16T12:00:00+01:00,185.7,60.67,LOW
+R00101,Paint shop dryer,process_heat,2026-11-16T12:00:00+01:00,720.2,60.67,LOW
+R00102,CNC machining line,production,2026-11-16T12:00:00+01:00,443.9,60.67,LOW
+R00103,Hall ventilation and HVAC,hvac,2026-11-16T12:00:00+01:00,196.8,60.67,LOW
+R00104,Wastewater treatment,utility,2026-11-16T12:00:00+01:00,90.5,60.67,LOW
+R00105,Induction furnace 1,furnace,2026-11-16T13:00:00+01:00,1359.3,70.14,LOW
+R00106,Compressed air station,compressor,2026-11-16T13:00:00+01:00,292.3,70.14,LOW
+R00107,Chiller with cold storage,cooling,2026-11-16T13:00:00+01:00,364.5,70.14,LOW
+R00108,Forklift charging,charging,2026-11-16T13:00:00+01:00,228.7,70.14,LOW
+R00109,Paint shop dryer,process_heat,2026-11-16T13:00:00+01:00,694.0,70.14,LOW
+R00110,CNC machining line,production,2026-11-16T13:00:00+01:00,416.7,70.14,LOW
+R00111,Hall ventilation and HVAC,hvac,2026-11-16T13:00:00+01:00,183.5,70.14,LOW
+R00112,Wastewater treatment,utility,2026-11-16T13:00:00+01:00,94.6,70.14,LOW
+R00113,Induction furnace 1,furnace,2026-11-16T14:00:00+01:00,1381.6,73.77,LOW
+R00114,Compressed air station,compressor,2026-11-16T14:00:00+01:00,304.4,73.77,LOW
+R00115,Chiller with cold storage,cooling,2026-11-16T14:00:00+01:00,330.8,73.77,LOW
+R00116,Forklift charging,charging,2026-11-16T14:00:00+01:00,237.1,73.77,LOW
+R00117,Paint shop dryer,process_heat,2026-11-16T14:00:00+01:00,701.5,73.77,LOW
+R00118,CNC machining line,production,2026-11-16T14:00:00+01:00,396.6,73.77,LOW
+R00119,Hall ventilation and HVAC,hvac,2026-11-16T14:00:00+01:00,201.2,73.77,LOW
+R00120,Wastewater treatment,utility,2026-11-16T14:00:00+01:00,94.0,73.77,LOW
+R00121,Induction furnace 1,furnace,2026-11-16T15:00:00+01:00,1320.7,86.46,MEDIUM
+R00122,Compressed air station,compressor,2026-11-16T15:00:00+01:00,289.5,86.46,MEDIUM
+R00123,Chiller with cold storage,cooling,2026-11-16T15:00:00+01:00,384.4,86.46,MEDIUM
+R00124,Forklift charging,charging,2026-11-16T15:00:00+01:00,176.7,86.46,MEDIUM
+R00125,Paint shop dryer,process_heat,2026-11-16T15:00:00+01:00,742.5,86.46,MEDIUM
+R00126,CNC machining line,production,2026-11-16T15:00:00+01:00,442.9,86.46,MEDIUM
+R00127,Hall ventilation and HVAC,hvac,2026-11-16T15:00:00+01:00,200.7,86.46,MEDIUM
+R00128,Wastewater treatment,utility,2026-11-16T15:00:00+01:00,96.2,86.46,MEDIUM
+R00129,Induction furnace 1,furnace,2026-11-16T16:00:00+01:00,1527.4,90.35,MEDIUM
+R00130,Compressed air station,compressor,2026-11-16T16:00:00+01:00,307.9,90.35,MEDIUM
+R00131,Chiller with cold storage,cooling,2026-11-16T16:00:00+01:00,401.9,90.35,MEDIUM
+R00132,Forklift charging,charging,2026-11-16T16:00:00+01:00,165.0,90.35,MEDIUM
+R00133,Paint shop dryer,process_heat,2026-11-16T16:00:00+01:00,745.8,90.35,MEDIUM
+R00134,CNC machining line,production,2026-11-16T16:00:00+01:00,452.5,90.35,MEDIUM
+R00135,Hall ventilation and HVAC,hvac,2026-11-16T16:00:00+01:00,193.2,90.35,MEDIUM
+R00136,Wastewater treatment,utility,2026-11-16T16:00:00+01:00,93.2,90.35,MEDIUM
+R00137,Induction furnace 1,furnace,2026-11-16T17:00:00+01:00,1718.8,118.39,MEDIUM
+R00138,Compressed air station,compressor,2026-11-16T17:00:00+01:00,278.9,118.39,MEDIUM
+R00139,Chiller with cold storage,cooling,2026-11-16T17:00:00+01:00,416.2,118.39,MEDIUM
+R00140,Forklift charging,charging,2026-11-16T17:00:00+01:00,197.5,118.39,MEDIUM
+R00141,Paint shop dryer,process_heat,2026-11-16T17:00:00+01:00,693.3,118.39,MEDIUM
+R00142,CNC machining line,production,2026-11-16T17:00:00+01:00,441.9,118.39,MEDIUM
+R00143,Hall ventilation and HVAC,hvac,2026-11-16T17:00:00+01:00,210.3,118.39,MEDIUM
+R00144,Wastewater treatment,utility,2026-11-16T17:00:00+01:00,94.5,118.39,MEDIUM
+R00145,Induction furnace 1,furnace,2026-11-16T18:00:00+01:00,1630.8,154.29,HIGH
+R00146,Compressed air station,compressor,2026-11-16T18:00:00+01:00,310.8,154.29,HIGH
+R00147,Chiller with cold storage,cooling,2026-11-16T18:00:00+01:00,405.1,154.29,HIGH
+R00148,Forklift charging,charging,2026-11-16T18:00:00+01:00,179.4,154.29,HIGH
+R00149,Paint shop dryer,process_heat,2026-11-16T18:00:00+01:00,728.4,154.29,HIGH
+R00150,CNC machining line,production,2026-11-16T18:00:00+01:00,444.2,154.29,HIGH
+R00151,Hall ventilation and HVAC,hvac,2026-11-16T18:00:00+01:00,195.2,154.29,HIGH
+R00152,Wastewater treatment,utility,2026-11-16T18:00:00+01:00,94.3,154.29,HIGH
+R00153,Induction furnace 1,furnace,2026-11-16T19:00:00+01:00,1530.2,156.98,HIGH
+R00154,Compressed air station,compressor,2026-11-16T19:00:00+01:00,295.7,156.98,HIGH
+R00155,Chiller with cold storage,cooling,2026-11-16T19:00:00+01:00,444.7,156.98,HIGH
+R00156,Forklift charging,charging,2026-11-16T19:00:00+01:00,180.7,156.98,HIGH
+R00157,Paint shop dryer,process_heat,2026-11-16T19:00:00+01:00,695.4,156.98,HIGH
+R00158,CNC machining line,production,2026-11-16T19:00:00+01:00,415.5,156.98,HIGH
+R00159,Hall ventilation and HVAC,hvac,2026-11-16T19:00:00+01:00,216.4,156.98,HIGH
+R00160,Wastewater treatment,utility,2026-11-16T19:00:00+01:00,99.3,156.98,HIGH
+R00161,Induction furnace 1,furnace,2026-11-16T20:00:00+01:00,1487.0,131.79,HIGH
+R00162,Compressed air station,compressor,2026-11-16T20:00:00+01:00,268.9,131.79,HIGH
+R00163,Chiller with cold storage,cooling,2026-11-16T20:00:00+01:00,445.9,131.79,HIGH
+R00164,Forklift charging,charging,2026-11-16T20:00:00+01:00,183.5,131.79,HIGH
+R00165,Paint shop dryer,process_heat,2026-11-16T20:00:00+01:00,768.5,131.79,HIGH
+R00166,CNC machining line,production,2026-11-16T20:00:00+01:00,437.4,131.79,HIGH
+R00167,Hall ventilation and HVAC,hvac,2026-11-16T20:00:00+01:00,195.0,131.79,HIGH
+R00168,Wastewater treatment,utility,2026-11-16T20:00:00+01:00,97.0,131.79,HIGH
+R00169,Induction furnace 1,furnace,2026-11-16T21:00:00+01:00,1337.2,104.89,MEDIUM
+R00170,Compressed air station,compressor,2026-11-16T21:00:00+01:00,312.4,104.89,MEDIUM
+R00171,Chiller with cold storage,cooling,2026-11-16T21:00:00+01:00,442.7,104.89,MEDIUM
+R00172,Forklift charging,charging,2026-11-16T21:00:00+01:00,227.4,104.89,MEDIUM
+R00173,Paint shop dryer,process_heat,2026-11-16T21:00:00+01:00,758.2,104.89,MEDIUM
+R00174,CNC machining line,production,2026-11-16T21:00:00+01:00,461.1,104.89,MEDIUM
+R00175,Hall ventilation and HVAC,hvac,2026-11-16T21:00:00+01:00,184.5,104.89,MEDIUM
+R00176,Wastewater treatment,utility,2026-11-16T21:00:00+01:00,92.5,104.89,MEDIUM
+R00178,Compressed air station,compressor,2026-11-16T22:00:00+01:00,166.2,99.72,MEDIUM
+R00179,Chiller with cold storage,cooling,2026-11-16T22:00:00+01:00,235.5,99.72,MEDIUM
+R00181,Paint shop dryer,process_heat,2026-11-16T22:00:00+01:00,65.1,99.72,MEDIUM
+R00183,Hall ventilation and HVAC,hvac,2026-11-16T22:00:00+01:00,97.1,99.72,MEDIUM
+R00184,Wastewater treatment,utility,2026-11-16T22:00:00+01:00,49.4,99.72,MEDIUM
+R00186,Compressed air station,compressor,2026-11-16T23:00:00+01:00,171.5,91.28,MEDIUM
+R00187,Chiller with cold storage,cooling,2026-11-16T23:00:00+01:00,253.4,91.28,MEDIUM
+R00189,Paint shop dryer,process_heat,2026-11-16T23:00:00+01:00,57.9,91.28,MEDIUM
+R00191,Hall ventilation and HVAC,hvac,2026-11-16T23:00:00+01:00,93.2,91.28,MEDIUM
+R00192,Wastewater treatment,utility,2026-11-16T23:00:00+01:00,50.7,91.28,MEDIUM
+R00194,Compressed air station,compressor,2026-11-17T00:00:00+01:00,168.5,90.93,MEDIUM
+R00195,Chiller with cold storage,cooling,2026-11-17T00:00:00+01:00,224.4,90.93,MEDIUM
+R00197,Paint shop dryer,process_heat,2026-11-17T00:00:00+01:00,61.1,90.93,MEDIUM
+R00199,Hall ventilation and HVAC,hvac,2026-11-17T00:00:00+01:00,104.6,90.93,MEDIUM
+R00200,Wastewater treatment,utility,2026-11-17T00:00:00+01:00,52.7,90.93,MEDIUM
+R00202,Compressed air station,compressor,2026-11-17T01:00:00+01:00,170.2,84.18,MEDIUM
+R00203,Chiller with cold storage,cooling,2026-11-17T01:00:00+01:00,225.1,84.18,MEDIUM
+R00205,Paint shop dryer,process_heat,2026-11-17T01:00:00+01:00,58.5,84.18,MEDIUM
+R00207,Hall ventilation and HVAC,hvac,2026-11-17T01:00:00+01:00,101.6,84.18,MEDIUM
+R00208,Wastewater treatment,utility,2026-11-17T01:00:00+01:00,52.6,84.18,MEDIUM
+R00210,Compressed air station,compressor,2026-11-17T02:00:00+01:00,166.2,69.73,LOW
+R00211,Chiller with cold storage,cooling,2026-11-17T02:00:00+01:00,215.9,69.73,LOW
+R00213,Paint shop dryer,process_heat,2026-11-17T02:00:00+01:00,61.0,69.73,LOW
+R00215,Hall ventilation and HVAC,hvac,2026-11-17T02:00:00+01:00,103.8,69.73,LOW
+R00216,Wastewater treatment,utility,2026-11-17T02:00:00+01:00,51.9,69.73,LOW
+R00218,Compressed air station,compressor,2026-11-17T03:00:00+01:00,158.6,80.31,LOW
+R00219,Chiller with cold storage,cooling,2026-11-17T03:00:00+01:00,193.1,80.31,LOW
+R00221,Paint shop dryer,process_heat,2026-11-17T03:00:00+01:00,57.8,80.31,LOW
+R00223,Hall ventilation and HVAC,hvac,2026-11-17T03:00:00+01:00,97.6,80.31,LOW
+R00224,Wastewater treatment,utility,2026-11-17T03:00:00+01:00,46.8,80.31,LOW
+R00226,Compressed air station,compressor,2026-11-17T04:00:00+01:00,175.4,77.1,LOW
+R00227,Chiller with cold storage,cooling,2026-11-17T04:00:00+01:00,197.8,77.1,LOW
+R00229,Paint shop dryer,process_heat,2026-11-17T04:00:00+01:00,58.2,77.1,LOW
+R00231,Hall ventilation and HVAC,hvac,2026-11-17T04:00:00+01:00,104.0,77.1,LOW
+R00232,Wastewater treatment,utility,2026-11-17T04:00:00+01:00,52.6,77.1,LOW
+R00234,Compressed air station,compressor,2026-11-17T05:00:00+01:00,169.7,90.04,MEDIUM
+R00235,Chiller with cold storage,cooling,2026-11-17T05:00:00+01:00,193.2,90.04,MEDIUM
+R00237,Paint shop dryer,process_heat,2026-11-17T05:00:00+01:00,64.0,90.04,MEDIUM
+R00239,Hall ventilation and HVAC,hvac,2026-11-17T05:00:00+01:00,106.2,90.04,MEDIUM
+R00240,Wastewater treatment,utility,2026-11-17T05:00:00+01:00,50.0,90.04,MEDIUM
+R00241,Induction furnace 1,furnace,2026-11-17T06:00:00+01:00,1441.4,92.69,MEDIUM
+R00242,Compressed air station,compressor,2026-11-17T06:00:00+01:00,308.8,92.69,MEDIUM
+R00243,Chiller with cold storage,cooling,2026-11-17T06:00:00+01:00,335.7,92.69,MEDIUM
+R00244,Forklift charging,charging,2026-11-17T06:00:00+01:00,187.7,92.69,MEDIUM
+R00245,Paint shop dryer,process_heat,2026-11-17T06:00:00+01:00,737.2,92.69,MEDIUM
+R00246,CNC machining line,production,2026-11-17T06:00:00+01:00,445.6,92.69,MEDIUM
+R00247,Hall ventilation and HVAC,hvac,2026-11-17T06:00:00+01:00,193.8,92.69,MEDIUM
+R00248,Wastewater treatment,utility,2026-11-17T06:00:00+01:00,104.7,92.69,MEDIUM
+R00249,Induction furnace 1,furnace,2026-11-17T07:00:00+01:00,1674.1,112.29,MEDIUM
+R00250,Compressed air station,compressor,2026-11-17T07:00:00+01:00,297.4,112.29,MEDIUM
+R00251,Chiller with cold storage,cooling,2026-11-17T07:00:00+01:00,331.8,112.29,MEDIUM
+R00252,Forklift charging,charging,2026-11-17T07:00:00+01:00,198.7,112.29,MEDIUM
+R00253,Paint shop dryer,process_heat,2026-11-17T07:00:00+01:00,710.1,112.29,MEDIUM
+R00254,CNC machining line,production,2026-11-17T07:00:00+01:00,445.0,112.29,MEDIUM
+R00255,Hall ventilation and HVAC,hvac,2026-11-17T07:00:00+01:00,203.2,112.29,MEDIUM
+R00256,Wastewater treatment,utility,2026-11-17T07:00:00+01:00,95.0,112.29,MEDIUM
+R00257,Induction furnace 1,furnace,2026-11-17T08:00:00+01:00,1520.5,127.31,MEDIUM
+R00258,Compressed air station,compressor,2026-11-17T08:00:00+01:00,302.3,127.31,MEDIUM
+R00259,Chiller with cold storage,cooling,2026-11-17T08:00:00+01:00,329.6,127.31,MEDIUM
+R00260,Forklift charging,charging,2026-11-17T08:00:00+01:00,188.1,127.31,MEDIUM
+R00261,Paint shop dryer,process_heat,2026-11-17T08:00:00+01:00,742.5,127.31,MEDIUM
+R00262,CNC machining line,production,2026-11-17T08:00:00+01:00,430.4,127.31,MEDIUM
+R00263,Hall ventilation and HVAC,hvac,2026-11-17T08:00:00+01:00,202.2,127.31,MEDIUM
+R00264,Wastewater treatment,utility,2026-11-17T08:00:00+01:00,97.1,127.31,MEDIUM
+R00265,Induction furnace 1,furnace,2026-11-17T09:00:00+01:00,1462.0,116.86,MEDIUM
+R00266,Compressed air station,compressor,2026-11-17T09:00:00+01:00,300.7,116.86,MEDIUM
+R00267,Chiller with cold storage,cooling,2026-11-17T09:00:00+01:00,319.9,116.86,MEDIUM
+R00268,Forklift charging,charging,2026-11-17T09:00:00+01:00,184.9,116.86,MEDIUM
+R00269,Paint shop dryer,process_heat,2026-11-17T09:00:00+01:00,689.6,116.86,MEDIUM
+R00270,CNC machining line,production,2026-11-17T09:00:00+01:00,419.2,116.86,MEDIUM
+R00271,Hall ventilation and HVAC,hvac,2026-11-17T09:00:00+01:00,195.5,116.86,MEDIUM
+R00272,Wastewater treatment,utility,2026-11-17T09:00:00+01:00,89.4,116.86,MEDIUM
+R00273,Induction furnace 1,furnace,2026-11-17T10:00:00+01:00,1424.7,101.45,MEDIUM
+R00274,Compressed air station,compressor,2026-11-17T10:00:00+01:00,275.9,101.45,MEDIUM
+R00275,Chiller with cold storage,cooling,2026-11-17T10:00:00+01:00,316.1,101.45,MEDIUM
+R00276,Forklift charging,charging,2026-11-17T10:00:00+01:00,184.1,101.45,MEDIUM
+R00277,Paint shop dryer,process_heat,2026-11-17T10:00:00+01:00,736.3,101.45,MEDIUM
+R00278,CNC machining line,production,2026-11-17T10:00:00+01:00,429.1,101.45,MEDIUM
+R00279,Hall ventilation and HVAC,hvac,2026-11-17T10:00:00+01:00,193.7,101.45,MEDIUM
+R00280,Wastewater treatment,utility,2026-11-17T10:00:00+01:00,89.6,101.45,MEDIUM
+R00281,Induction furnace 1,furnace,2026-11-17T11:00:00+01:00,1556.0,84.4,MEDIUM
+R00282,Compressed air station,compressor,2026-11-17T11:00:00+01:00,306.2,84.4,MEDIUM
+R00283,Chiller with cold storage,cooling,2026-11-17T11:00:00+01:00,345.1,84.4,MEDIUM
+R00284,Forklift charging,charging,2026-11-17T11:00:00+01:00,173.6,84.4,MEDIUM
+R00285,Paint shop dryer,process_heat,2026-11-17T11:00:00+01:00,714.7,84.4,MEDIUM
+R00286,CNC machining line,production,2026-11-17T11:00:00+01:00,398.7,84.4,MEDIUM
+R00287,Hall ventilation and HVAC,hvac,2026-11-17T11:00:00+01:00,201.6,84.4,MEDIUM
+R00288,Wastewater treatment,utility,2026-11-17T11:00:00+01:00,98.6,84.4,MEDIUM
+R00289,Induction furnace 1,furnace,2026-11-17T12:00:00+01:00,1340.0,67.98,LOW
+R00290,Compressed air station,compressor,2026-11-17T12:00:00+01:00,299.4,67.98,LOW
+R00291,Chiller with cold storage,cooling,2026-11-17T12:00:00+01:00,348.3,67.98,LOW
+R00292,Forklift charging,charging,2026-11-17T12:00:00+01:00,167.3,67.98,LOW
+R00293,Paint shop dryer,process_heat,2026-11-17T12:00:00+01:00,667.4,67.98,LOW
+R00294,CNC machining line,production,2026-11-17T12:00:00+01:00,411.7,67.98,LOW
+R00295,Hall ventilation and HVAC,hvac,2026-11-17T12:00:00+01:00,190.6,67.98,LOW
+R00296,Wastewater treatment,utility,2026-11-17T12:00:00+01:00,89.7,67.98,LOW
+R00297,Induction furnace 1,furnace,2026-11-17T13:00:00+01:00,1451.8,59.27,LOW
+R00298,Compressed air station,compressor,2026-11-17T13:00:00+01:00,303.0,59.27,LOW
+R00299,Chiller with cold storage,cooling,2026-11-17T13:00:00+01:00,360.4,59.27,LOW
+R00300,Forklift charging,charging,2026-11-17T13:00:00+01:00,240,59.27,LOW
+R00301,Paint shop dryer,process_heat,2026-11-17T13:00:00+01:00,763.3,59.27,LOW
+R00302,CNC machining line,production,2026-11-17T13:00:00+01:00,450.0,59.27,LOW
+R00303,Hall ventilation and HVAC,hvac,2026-11-17T13:00:00+01:00,185.2,59.27,LOW
+R00304,Wastewater treatment,utility,2026-11-17T13:00:00+01:00,93.1,59.27,LOW
+R00305,Induction furnace 1,furnace,2026-11-17T14:00:00+01:00,1388.5,67.61,LOW
+R00306,Compressed air station,compressor,2026-11-17T14:00:00+01:00,287.1,67.61,LOW
+R00307,Chiller with cold storage,cooling,2026-11-17T14:00:00+01:00,364.1,67.61,LOW
+R00308,Forklift charging,charging,2026-11-17T14:00:00+01:00,234.1,67.61,LOW
+R00309,Paint shop dryer,process_heat,2026-11-17T14:00:00+01:00,734.1,67.61,LOW
+R00310,CNC machining line,production,2026-11-17T14:00:00+01:00,402.7,67.61,LOW
+R00311,Hall ventilation and HVAC,hvac,2026-11-17T14:00:00+01:00,185.8,67.61,LOW
+R00312,Wastewater treatment,utility,2026-11-17T14:00:00+01:00,94.9,67.61,LOW
+R00313,Induction furnace 1,furnace,2026-11-17T15:00:00+01:00,1438.4,90.79,MEDIUM
+R00314,Compressed air station,compressor,2026-11-17T15:00:00+01:00,296.3,90.79,MEDIUM
+R00315,Chiller with cold storage,cooling,2026-11-17T15:00:00+01:00,379.0,90.79,MEDIUM
+R00316,Forklift charging,charging,2026-11-17T15:00:00+01:00,174.5,90.79,MEDIUM
+R00317,Paint shop dryer,process_heat,2026-11-17T15:00:00+01:00,740.2,90.79,MEDIUM
+R00318,CNC machining line,production,2026-11-17T15:00:00+01:00,436.1,90.79,MEDIUM
+R00319,Hall ventilation and HVAC,hvac,2026-11-17T15:00:00+01:00,194.8,90.79,MEDIUM
+R00320,Wastewater treatment,utility,2026-11-17T15:00:00+01:00,92.4,90.79,MEDIUM
+R00321,Induction furnace 1,furnace,2026-11-17T16:00:00+01:00,1439.9,95.65,MEDIUM
+R00322,Compressed air station,compressor,2026-11-17T16:00:00+01:00,267.3,95.65,MEDIUM
+R00323,Chiller with cold storage,cooling,2026-11-17T16:00:00+01:00,379.3,95.65,MEDIUM
+R00324,Forklift charging,charging,2026-11-17T16:00:00+01:00,180.3,95.65,MEDIUM
+R00325,Paint shop dryer,process_heat,2026-11-17T16:00:00+01:00,676.7,95.65,MEDIUM
+R00326,CNC machining line,production,2026-11-17T16:00:00+01:00,433.4,95.65,MEDIUM
+R00327,Hall ventilation and HVAC,hvac,2026-11-17T16:00:00+01:00,196.7,95.65,MEDIUM
+R00328,Wastewater treatment,utility,2026-11-17T16:00:00+01:00,89.8,95.65,MEDIUM
+R00329,Induction furnace 1,furnace,2026-11-17T17:00:00+01:00,1579.0,130.32,HIGH
+R00330,Compressed air station,compressor,2026-11-17T17:00:00+01:00,296.2,130.32,HIGH
+R00331,Chiller with cold storage,cooling,2026-11-17T17:00:00+01:00,416.0,130.32,HIGH
+R00332,Forklift charging,charging,2026-11-17T17:00:00+01:00,184.4,130.32,HIGH
+R00333,Paint shop dryer,process_heat,2026-11-17T17:00:00+01:00,719.0,130.32,HIGH
+R00334,CNC machining line,production,2026-11-17T17:00:00+01:00,415.4,130.32,HIGH
+R00335,Hall ventilation and HVAC,hvac,2026-11-17T17:00:00+01:00,194.4,130.32,HIGH
+R00336,Wastewater treatment,utility,2026-11-17T17:00:00+01:00,94.8,130.32,HIGH
+R00337,Induction furnace 1,furnace,2026-11-17T18:00:00+01:00,1641.9,162.19,HIGH
+R00338,Compressed air station,compressor,2026-11-17T18:00:00+01:00,303.5,162.19,HIGH
+R00339,Chiller with cold storage,cooling,2026-11-17T18:00:00+01:00,408.2,162.19,HIGH
+R00340,Forklift charging,charging,2026-11-17T18:00:00+01:00,170.2,162.19,HIGH
+R00341,Paint shop dryer,process_heat,2026-11-17T18:00:00+01:00,709.3,162.19,HIGH
+R00342,CNC machining line,production,2026-11-17T18:00:00+01:00,417.3,162.19,HIGH
+R00343,Hall ventilation and HVAC,hvac,2026-11-17T18:00:00+01:00,186.8,162.19,HIGH
+R00344,Wastewater treatment,utility,2026-11-17T18:00:00+01:00,94.6,162.19,HIGH
+R00345,Induction furnace 1,furnace,2026-11-17T19:00:00+01:00,1563.7,150.85,HIGH
+R00346,Compressed air station,compressor,2026-11-17T19:00:00+01:00,301.3,150.85,HIGH
+R00347,Chiller with cold storage,cooling,2026-11-17T19:00:00+01:00,438.4,150.85,HIGH
+R00348,Forklift charging,charging,2026-11-17T19:00:00+01:00,177.0,150.85,HIGH
+R00349,Paint shop dryer,process_heat,2026-11-17T19:00:00+01:00,786.9,150.85,HIGH
+R00350,CNC machining line,production,2026-11-17T19:00:00+01:00,424.5,150.85,HIGH
+R00351,Hall ventilation and HVAC,hvac,2026-11-17T19:00:00+01:00,204.1,150.85,HIGH
+R00352,Wastewater treatment,utility,2026-11-17T19:00:00+01:00,95.5,150.85,HIGH
+R00353,Induction furnace 1,furnace,2026-11-17T20:00:00+01:00,1514.7,130.24,HIGH
+R00354,Compressed air station,compressor,2026-11-17T20:00:00+01:00,271.5,130.24,HIGH
+R00355,Chiller with cold storage,cooling,2026-11-17T20:00:00+01:00,422.0,130.24,HIGH
+R00356,Forklift charging,charging,2026-11-17T20:00:00+01:00,181.8,130.24,HIGH
+R00357,Paint shop dryer,process_heat,2026-11-17T20:00:00+01:00,737.4,130.24,HIGH
+R00358,CNC machining line,production,2026-11-17T20:00:00+01:00,470.2,130.24,HIGH
+R00359,Hall ventilation and HVAC,hvac,2026-11-17T20:00:00+01:00,198.0,130.24,HIGH
+R00360,Wastewater treatment,utility,2026-11-17T20:00:00+01:00,99.9,130.24,HIGH
+R00361,Induction furnace 1,furnace,2026-11-17T21:00:00+01:00,1494.5,113.01,MEDIUM
+R00362,Compressed air station,compressor,2026-11-17T21:00:00+01:00,311.4,113.01,MEDIUM
+R00363,Chiller with cold storage,cooling,2026-11-17T21:00:00+01:00,445.9,113.01,MEDIUM
+R00364,Forklift charging,charging,2026-11-17T21:00:00+01:00,232.5,113.01,MEDIUM
+R00365,Paint shop dryer,process_heat,2026-11-17T21:00:00+01:00,734.7,113.01,MEDIUM
+R00366,CNC machining line,production,2026-11-17T21:00:00+01:00,411.5,113.01,MEDIUM
+R00367,Hall ventilation and HVAC,hvac,2026-11-17T21:00:00+01:00,204.7,113.01,MEDIUM
+R00368,Wastewater treatment,utility,2026-11-17T21:00:00+01:00,91.1,113.01,MEDIUM
+R00370,Compressed air station,compressor,2026-11-17T22:00:00+01:00,179.0,84.51,MEDIUM
+R00371,Chiller with cold storage,cooling,2026-11-17T22:00:00+01:00,237.1,84.51,MEDIUM
+R00373,Paint shop dryer,process_heat,2026-11-17T22:00:00+01:00,62.8,84.51,MEDIUM
+R00375,Hall ventilation and HVAC,hvac,2026-11-17T22:00:00+01:00,98.7,84.51,MEDIUM
+R00376,Wastewater treatment,utility,2026-11-17T22:00:00+01:00,52.8,84.51,MEDIUM
+R00378,Compressed air station,compressor,2026-11-17T23:00:00+01:00,169.7,93.21,MEDIUM
+R00379,Chiller with cold storage,cooling,2026-11-17T23:00:00+01:00,228.9,93.21,MEDIUM
+R00381,Paint shop dryer,process_heat,2026-11-17T23:00:00+01:00,64.0,93.21,MEDIUM
+R00383,Hall ventilation and HVAC,hvac,2026-11-17T23:00:00+01:00,103.1,93.21,MEDIUM
+R00384,Wastewater treatment,utility,2026-11-17T23:00:00+01:00,51.4,93.21,MEDIUM
+R00386,Compressed air station,compressor,2026-11-18T00:00:00+01:00,160.3,88.44,MEDIUM
+R00387,Chiller with cold storage,cooling,2026-11-18T00:00:00+01:00,237.4,88.44,MEDIUM
+R00389,Paint shop dryer,process_heat,2026-11-18T00:00:00+01:00,58.3,88.44,MEDIUM
+R00391,Hall ventilation and HVAC,hvac,2026-11-18T00:00:00+01:00,107.4,88.44,MEDIUM
+R00392,Wastewater treatment,utility,2026-11-18T00:00:00+01:00,52.2,88.44,MEDIUM
+R00394,Compressed air station,compressor,2026-11-18T01:00:00+01:00,170.4,76.91,MEDIUM
+R00395,Chiller with cold storage,cooling,2026-11-18T01:00:00+01:00,224.2,76.91,MEDIUM
+R00397,Paint shop dryer,process_heat,2026-11-18T01:00:00+01:00,63.7,76.91,MEDIUM
+R00399,Hall ventilation and HVAC,hvac,2026-11-18T01:00:00+01:00,99.9,76.91,MEDIUM
+R00400,Wastewater treatment,utility,2026-11-18T01:00:00+01:00,57.0,76.91,MEDIUM
+R00402,Compressed air station,compressor,2026-11-18T02:00:00+01:00,170.2,76.68,MEDIUM
+R00403,Chiller with cold storage,cooling,2026-11-18T02:00:00+01:00,211.5,76.68,MEDIUM
+R00405,Paint shop dryer,process_heat,2026-11-18T02:00:00+01:00,55.8,76.68,MEDIUM
+R00407,Hall ventilation and HVAC,hvac,2026-11-18T02:00:00+01:00,107.6,76.68,MEDIUM
+R00408,Wastewater treatment,utility,2026-11-18T02:00:00+01:00,49.7,76.68,MEDIUM
+R00410,Compressed air station,compressor,2026-11-18T03:00:00+01:00,154.3,69.63,LOW
+R00411,Chiller with cold storage,cooling,2026-11-18T03:00:00+01:00,218.8,69.63,LOW
+R00413,Paint shop dryer,process_heat,2026-11-18T03:00:00+01:00,59.9,69.63,LOW
+R00415,Hall ventilation and HVAC,hvac,2026-11-18T03:00:00+01:00,101.5,69.63,LOW
+R00416,Wastewater treatment,utility,2026-11-18T03:00:00+01:00,50.0,69.63,LOW
+R00418,Compressed air station,compressor,2026-11-18T04:00:00+01:00,155.5,64.98,LOW
+R00419,Chiller with cold storage,cooling,2026-11-18T04:00:00+01:00,200.3,64.98,LOW
+R00421,Paint shop dryer,process_heat,2026-11-18T04:00:00+01:00,61.1,64.98,LOW
+R00423,Hall ventilation and HVAC,hvac,2026-11-18T04:00:00+01:00,98.3,64.98,LOW
+R00424,Wastewater treatment,utility,2026-11-18T04:00:00+01:00,52.6,64.98,LOW
+R00426,Compressed air station,compressor,2026-11-18T05:00:00+01:00,175.3,87.83,MEDIUM
+R00427,Chiller with cold storage,cooling,2026-11-18T05:00:00+01:00,199.3,87.83,MEDIUM
+R00429,Paint shop dryer,process_heat,2026-11-18T05:00:00+01:00,58.9,87.83,MEDIUM
+R00431,Hall ventilation and HVAC,hvac,2026-11-18T05:00:00+01:00,98.2,87.83,MEDIUM
+R00432,Wastewater treatment,utility,2026-11-18T05:00:00+01:00,51.5,87.83,MEDIUM
+R00433,Induction furnace 1,furnace,2026-11-18T06:00:00+01:00,1467.1,100.43,MEDIUM
+R00434,Compressed air station,compressor,2026-11-18T06:00:00+01:00,306.2,100.43,MEDIUM
+R00435,Chiller with cold storage,cooling,2026-11-18T06:00:00+01:00,347.4,100.43,MEDIUM
+R00436,Forklift charging,charging,2026-11-18T06:00:00+01:00,195.1,100.43,MEDIUM
+R00437,Paint shop dryer,process_heat,2026-11-18T06:00:00+01:00,699.7,100.43,MEDIUM
+R00438,CNC machining line,production,2026-11-18T06:00:00+01:00,430.2,100.43,MEDIUM
+R00439,Hall ventilation and HVAC,hvac,2026-11-18T06:00:00+01:00,217.4,100.43,MEDIUM
+R00440,Wastewater treatment,utility,2026-11-18T06:00:00+01:00,87.9,100.43,MEDIUM
+R00441,Induction furnace 1,furnace,2026-11-18T07:00:00+01:00,1561.7,122.41,MEDIUM
+R00442,Compressed air station,compressor,2026-11-18T07:00:00+01:00,302.0,122.41,MEDIUM
+R00443,Chiller with cold storage,cooling,2026-11-18T07:00:00+01:00,332.7,122.41,MEDIUM
+R00444,Forklift charging,charging,2026-11-18T07:00:00+01:00,182.9,122.41,MEDIUM
+R00445,Paint shop dryer,process_heat,2026-11-18T07:00:00+01:00,713.1,122.41,MEDIUM
+R00446,CNC machining line,production,2026-11-18T07:00:00+01:00,436.3,122.41,MEDIUM
+R00447,Hall ventilation and HVAC,hvac,2026-11-18T07:00:00+01:00,195.9,122.41,MEDIUM
+R00448,Wastewater treatment,utility,2026-11-18T07:00:00+01:00,97.9,122.41,MEDIUM
+R00449,Induction furnace 1,furnace,2026-11-18T08:00:00+01:00,1474.3,138.01,HIGH
+R00450,Compressed air station,compressor,2026-11-18T08:00:00+01:00,289.4,138.01,HIGH
+R00451,Chiller with cold storage,cooling,2026-11-18T08:00:00+01:00,324.9,138.01,HIGH
+R00452,Forklift charging,charging,2026-11-18T08:00:00+01:00,172.6,138.01,HIGH
+R00453,Paint shop dryer,process_heat,2026-11-18T08:00:00+01:00,689.9,138.01,HIGH
+R00454,CNC machining line,production,2026-11-18T08:00:00+01:00,440.8,138.01,HIGH
+R00455,Hall ventilation and HVAC,hvac,2026-11-18T08:00:00+01:00,190.4,138.01,HIGH
+R00456,Wastewater treatment,utility,2026-11-18T08:00:00+01:00,97.4,138.01,HIGH
+R00457,Induction furnace 1,furnace,2026-11-18T09:00:00+01:00,1493.3,119.68,MEDIUM
+R00458,Compressed air station,compressor,2026-11-18T09:00:00+01:00,303.7,119.68,MEDIUM
+R00459,Chiller with cold storage,cooling,2026-11-18T09:00:00+01:00,329.6,119.68,MEDIUM
+R00460,Forklift charging,charging,2026-11-18T09:00:00+01:00,179.2,119.68,MEDIUM
+R00461,Paint shop dryer,process_heat,2026-11-18T09:00:00+01:00,679.4,119.68,MEDIUM
+R00462,CNC machining line,production,2026-11-18T09:00:00+01:00,429.5,119.68,MEDIUM
+R00463,Hall ventilation and HVAC,hvac,2026-11-18T09:00:00+01:00,199.1,119.68,MEDIUM
+R00464,Wastewater treatment,utility,2026-11-18T09:00:00+01:00,93.0,119.68,MEDIUM
+R00465,Induction furnace 1,furnace,2026-11-18T10:00:00+01:00,1444.2,98.37,MEDIUM
+R00466,Compressed air station,compressor,2026-11-18T10:00:00+01:00,309.0,98.37,MEDIUM
+R00467,Chiller with cold storage,cooling,2026-11-18T10:00:00+01:00,313.5,98.37,MEDIUM
+R00468,Forklift charging,charging,2026-11-18T10:00:00+01:00,184.6,98.37,MEDIUM
+R00469,Paint shop dryer,process_heat,2026-11-18T10:00:00+01:00,773.6,98.37,MEDIUM
+R00470,CNC machining line,production,2026-11-18T10:00:00+01:00,420.5,98.37,MEDIUM
+R00471,Hall ventilation and HVAC,hvac,2026-11-18T10:00:00+01:00,196.6,98.37,MEDIUM
+R00472,Wastewater treatment,utility,2026-11-18T10:00:00+01:00,94.4,98.37,MEDIUM
+R00473,Induction furnace 1,furnace,2026-11-18T11:00:00+01:00,1539.3,75.12,LOW
+R00474,Compressed air station,compressor,2026-11-18T11:00:00+01:00,303.8,75.12,LOW
+R00475,Chiller with cold storage,cooling,2026-11-18T11:00:00+01:00,342.5,75.12,LOW
+R00476,Forklift charging,charging,2026-11-18T11:00:00+01:00,175.0,75.12,LOW
+R00477,Paint shop dryer,process_heat,2026-11-18T11:00:00+01:00,719.5,75.12,LOW
+R00478,CNC machining line,production,2026-11-18T11:00:00+01:00,429.8,75.12,LOW
+R00479,Hall ventilation and HVAC,hvac,2026-11-18T11:00:00+01:00,181.6,75.12,LOW
+R00480,Wastewater treatment,utility,2026-11-18T11:00:00+01:00,100.5,75.12,LOW
+R00481,Induction furnace 1,furnace,2026-11-18T12:00:00+01:00,1502.2,74.36,LOW
+R00482,Compressed air station,compressor,2026-11-18T12:00:00+01:00,279.0,74.36,LOW
+R00483,Chiller with cold storage,cooling,2026-11-18T12:00:00+01:00,349.8,74.36,LOW
+R00484,Forklift charging,charging,2026-11-18T12:00:00+01:00,179.1,74.36,LOW
+R00485,Paint shop dryer,process_heat,2026-11-18T12:00:00+01:00,732.9,74.36,LOW
+R00486,CNC machining line,production,2026-11-18T12:00:00+01:00,436.3,74.36,LOW
+R00487,Hall ventilation and HVAC,hvac,2026-11-18T12:00:00+01:00,183.8,74.36,LOW
+R00488,Wastewater treatment,utility,2026-11-18T12:00:00+01:00,94.2,74.36,LOW
+R00489,Induction furnace 1,furnace,2026-11-18T13:00:00+01:00,1536.6,61.34,LOW
+R00490,Compressed air station,compressor,2026-11-18T13:00:00+01:00,293.1,61.34,LOW
+R00491,Chiller with cold storage,cooling,2026-11-18T13:00:00+01:00,337.1,61.34,LOW
+R00492,Forklift charging,charging,2026-11-18T13:00:00+01:00,221.3,61.34,LOW
+R00493,Paint shop dryer,process_heat,2026-11-18T13:00:00+01:00,684.8,61.34,LOW
+R00494,CNC machining line,production,2026-11-18T13:00:00+01:00,435.8,61.34,LOW
+R00495,Hall ventilation and HVAC,hvac,2026-11-18T13:00:00+01:00,208.7,61.34,LOW
+R00496,Wastewater treatment,utility,2026-11-18T13:00:00+01:00,96.6,61.34,LOW
+R00497,Induction furnace 1,furnace,2026-11-18T14:00:00+01:00,1464.2,68.02,LOW
+R00498,Compressed air station,compressor,2026-11-18T14:00:00+01:00,326.8,68.02,LOW
+R00499,Chiller with cold storage,cooling,2026-11-18T14:00:00+01:00,357.7,68.02,LOW
+R00500,Forklift charging,charging,2026-11-18T14:00:00+01:00,227.7,68.02,LOW
+R00501,Paint shop dryer,process_heat,2026-11-18T14:00:00+01:00,735.2,68.02,LOW
+R00502,CNC machining line,production,2026-11-18T14:00:00+01:00,439.4,68.02,LOW
+R00503,Hall ventilation and HVAC,hvac,2026-11-18T14:00:00+01:00,187.6,68.02,LOW
+R00504,Wastewater treatment,utility,2026-11-18T14:00:00+01:00,90.6,68.02,LOW
+R00505,Induction furnace 1,furnace,2026-11-18T15:00:00+01:00,1466.9,75.88,MEDIUM
+R00506,Compressed air station,compressor,2026-11-18T15:00:00+01:00,303.0,75.88,MEDIUM
+R00507,Chiller with cold storage,cooling,2026-11-18T15:00:00+01:00,360.1,75.88,MEDIUM
+R00508,Forklift charging,charging,2026-11-18T15:00:00+01:00,178.5,75.88,MEDIUM
+R00509,Paint shop dryer,process_heat,2026-11-18T15:00:00+01:00,704.4,75.88,MEDIUM
+R00510,CNC machining line,production,2026-11-18T15:00:00+01:00,437.9,75.88,MEDIUM
+R00511,Hall ventilation and HVAC,hvac,2026-11-18T15:00:00+01:00,194.6,75.88,MEDIUM
+R00512,Wastewater treatment,utility,2026-11-18T15:00:00+01:00,94.7,75.88,MEDIUM
+R00513,Induction furnace 1,furnace,2026-11-18T16:00:00+01:00,1429.5,94.69,MEDIUM
+R00514,Compressed air station,compressor,2026-11-18T16:00:00+01:00,312.6,94.69,MEDIUM
+R00515,Chiller with cold storage,cooling,2026-11-18T16:00:00+01:00,416.7,94.69,MEDIUM
+R00516,Forklift charging,charging,2026-11-18T16:00:00+01:00,177.4,94.69,MEDIUM
+R00517,Paint shop dryer,process_heat,2026-11-18T16:00:00+01:00,744.4,94.69,MEDIUM
+R00518,CNC machining line,production,2026-11-18T16:00:00+01:00,417.0,94.69,MEDIUM
+R00519,Hall ventilation and HVAC,hvac,2026-11-18T16:00:00+01:00,196.1,94.69,MEDIUM
+R00520,Wastewater treatment,utility,2026-11-18T16:00:00+01:00,97.8,94.69,MEDIUM
+R00521,Induction furnace 1,furnace,2026-11-18T17:00:00+01:00,1691.6,125.67,HIGH
+R00522,Compressed air station,compressor,2026-11-18T17:00:00+01:00,295.4,125.67,HIGH
+R00523,Chiller with cold storage,cooling,2026-11-18T17:00:00+01:00,407.3,125.67,HIGH
+R00524,Forklift charging,charging,2026-11-18T17:00:00+01:00,181.4,125.67,HIGH
+R00525,Paint shop dryer,process_heat,2026-11-18T17:00:00+01:00,676.9,125.67,HIGH
+R00526,CNC machining line,production,2026-11-18T17:00:00+01:00,430.3,125.67,HIGH
+R00527,Hall ventilation and HVAC,hvac,2026-11-18T17:00:00+01:00,190.2,125.67,HIGH
+R00528,Wastewater treatment,utility,2026-11-18T17:00:00+01:00,96.4,125.67,HIGH
+R00529,Induction furnace 1,furnace,2026-11-18T18:00:00+01:00,1522.9,167.36,HIGH
+R00530,Compressed air station,compressor,2026-11-18T18:00:00+01:00,276.3,167.36,HIGH
+R00531,Chiller with cold storage,cooling,2026-11-18T18:00:00+01:00,420.9,167.36,HIGH
+R00532,Forklift charging,charging,2026-11-18T18:00:00+01:00,181.9,167.36,HIGH
+R00533,Paint shop dryer,process_heat,2026-11-18T18:00:00+01:00,704.2,167.36,HIGH
+R00534,CNC machining line,production,2026-11-18T18:00:00+01:00,445.3,167.36,HIGH
+R00535,Hall ventilation and HVAC,hvac,2026-11-18T18:00:00+01:00,193.4,167.36,HIGH
+R00536,Wastewater treatment,utility,2026-11-18T18:00:00+01:00,92.7,167.36,HIGH
+R00537,Induction furnace 1,furnace,2026-11-18T19:00:00+01:00,1625.5,147.59,HIGH
+R00538,Compressed air station,compressor,2026-11-18T19:00:00+01:00,281.2,147.59,HIGH
+R00539,Chiller with cold storage,cooling,2026-11-18T19:00:00+01:00,417.7,147.59,HIGH
+R00540,Forklift charging,charging,2026-11-18T19:00:00+01:00,179.9,147.59,HIGH
+R00541,Paint shop dryer,process_heat,2026-11-18T19:00:00+01:00,744.4,147.59,HIGH
+R00542,CNC machining line,production,2026-11-18T19:00:00+01:00,427.2,147.59,HIGH
+R00543,Hall ventilation and HVAC,hvac,2026-11-18T19:00:00+01:00,197.9,147.59,HIGH
+R00544,Wastewater treatment,utility,2026-11-18T19:00:00+01:00,92.5,147.59,HIGH
+R00545,Induction furnace 1,furnace,2026-11-18T20:00:00+01:00,1467.5,121.21,MEDIUM
+R00546,Compressed air station,compressor,2026-11-18T20:00:00+01:00,320.0,121.21,MEDIUM
+R00547,Chiller with cold storage,cooling,2026-11-18T20:00:00+01:00,423.1,121.21,MEDIUM
+R00548,Forklift charging,charging,2026-11-18T20:00:00+01:00,197.0,121.21,MEDIUM
+R00549,Paint shop dryer,process_heat,2026-11-18T20:00:00+01:00,701.5,121.21,MEDIUM
+R00550,CNC machining line,production,2026-11-18T20:00:00+01:00,430.3,121.21,MEDIUM
+R00551,Hall ventilation and HVAC,hvac,2026-11-18T20:00:00+01:00,196.9,121.21,MEDIUM
+R00552,Wastewater treatment,utility,2026-11-18T20:00:00+01:00,98.9,121.21,MEDIUM
+R00553,Induction furnace 1,furnace,2026-11-18T21:00:00+01:00,1378.3,106.61,MEDIUM
+R00554,Compressed air station,compressor,2026-11-18T21:00:00+01:00,274.8,106.61,MEDIUM
+R00555,Chiller with cold storage,cooling,2026-11-18T21:00:00+01:00,447.6,106.61,MEDIUM
+R00556,Forklift charging,charging,2026-11-18T21:00:00+01:00,240,106.61,MEDIUM
+R00557,Paint shop dryer,process_heat,2026-11-18T21:00:00+01:00,738.0,106.61,MEDIUM
+R00558,CNC machining line,production,2026-11-18T21:00:00+01:00,475.2,106.61,MEDIUM
+R00559,Hall ventilation and HVAC,hvac,2026-11-18T21:00:00+01:00,197.1,106.61,MEDIUM
+R00560,Wastewater treatment,utility,2026-11-18T21:00:00+01:00,96.0,106.61,MEDIUM
+R00562,Compressed air station,compressor,2026-11-18T22:00:00+01:00,167.4,105.26,MEDIUM
+R00563,Chiller with cold storage,cooling,2026-11-18T22:00:00+01:00,255.2,105.26,MEDIUM
+R00565,Paint shop dryer,process_heat,2026-11-18T22:00:00+01:00,59.1,105.26,MEDIUM
+R00567,Hall ventilation and HVAC,hvac,2026-11-18T22:00:00+01:00,105.3,105.26,MEDIUM
+R00568,Wastewater treatment,utility,2026-11-18T22:00:00+01:00,51.5,105.26,MEDIUM
+R00570,Compressed air station,compressor,2026-11-18T23:00:00+01:00,179.2,98.61,MEDIUM
+R00571,Chiller with cold storage,cooling,2026-11-18T23:00:00+01:00,236.1,98.61,MEDIUM
+R00573,Paint shop dryer,process_heat,2026-11-18T23:00:00+01:00,58.8,98.61,MEDIUM
+R00575,Hall ventilation and HVAC,hvac,2026-11-18T23:00:00+01:00,99.4,98.61,MEDIUM
+R00576,Wastewater treatment,utility,2026-11-18T23:00:00+01:00,53.6,98.61,MEDIUM
+R00578,Compressed air station,compressor,2026-11-19T00:00:00+01:00,165.4,77.68,MEDIUM
+R00579,Chiller with cold storage,cooling,2026-11-19T00:00:00+01:00,229.6,77.68,MEDIUM
+R00581,Paint shop dryer,process_heat,2026-11-19T00:00:00+01:00,61.2,77.68,MEDIUM
+R00583,Hall ventilation and HVAC,hvac,2026-11-19T00:00:00+01:00,104.7,77.68,MEDIUM
+R00584,Wastewater treatment,utility,2026-11-19T00:00:00+01:00,51.9,77.68,MEDIUM
+R00586,Compressed air station,compressor,2026-11-19T01:00:00+01:00,174.6,66.71,LOW
+R00587,Chiller with cold storage,cooling,2026-11-19T01:00:00+01:00,228.9,66.71,LOW
+R00589,Paint shop dryer,process_heat,2026-11-19T01:00:00+01:00,62.6,66.71,LOW
+R00591,Hall ventilation and HVAC,hvac,2026-11-19T01:00:00+01:00,95.6,66.71,LOW
+R00592,Wastewater treatment,utility,2026-11-19T01:00:00+01:00,55.6,66.71,LOW
+R00594,Compressed air station,compressor,2026-11-19T02:00:00+01:00,170.9,75.84,MEDIUM
+R00595,Chiller with cold storage,cooling,2026-11-19T02:00:00+01:00,218.8,75.84,MEDIUM
+R00597,Paint shop dryer,process_heat,2026-11-19T02:00:00+01:00,56.3,75.84,MEDIUM
+R00599,Hall ventilation and HVAC,hvac,2026-11-19T02:00:00+01:00,102.1,75.84,MEDIUM
+R00600,Wastewater treatment,utility,2026-11-19T02:00:00+01:00,51.7,75.84,MEDIUM
+R00602,Compressed air station,compressor,2026-11-19T03:00:00+01:00,165.5,65.58,LOW
+R00603,Chiller with cold storage,cooling,2026-11-19T03:00:00+01:00,214.6,65.58,LOW
+R00605,Paint shop dryer,process_heat,2026-11-19T03:00:00+01:00,59.9,65.58,LOW
+R00607,Hall ventilation and HVAC,hvac,2026-11-19T03:00:00+01:00,100.3,65.58,LOW
+R00608,Wastewater treatment,utility,2026-11-19T03:00:00+01:00,53.7,65.58,LOW
+R00610,Compressed air station,compressor,2026-11-19T04:00:00+01:00,162.6,67.05,LOW
+R00611,Chiller with cold storage,cooling,2026-11-19T04:00:00+01:00,199.9,67.05,LOW
+R00613,Paint shop dryer,process_heat,2026-11-19T04:00:00+01:00,59.2,67.05,LOW
+R00615,Hall ventilation and HVAC,hvac,2026-11-19T04:00:00+01:00,108.8,67.05,LOW
+R00616,Wastewater treatment,utility,2026-11-19T04:00:00+01:00,52.3,67.05,LOW
+R00618,Compressed air station,compressor,2026-11-19T05:00:00+01:00,160.3,88.72,MEDIUM
+R00619,Chiller with cold storage,cooling,2026-11-19T05:00:00+01:00,194.9,88.72,MEDIUM
+R00621,Paint shop dryer,process_heat,2026-11-19T05:00:00+01:00,60.3,88.72,MEDIUM
+R00623,Hall ventilation and HVAC,hvac,2026-11-19T05:00:00+01:00,111.8,88.72,MEDIUM
+R00624,Wastewater treatment,utility,2026-11-19T05:00:00+01:00,50.9,88.72,MEDIUM
+R00625,Induction furnace 1,furnace,2026-11-19T06:00:00+01:00,1416.6,103.02,MEDIUM
+R00626,Compressed air station,compressor,2026-11-19T06:00:00+01:00,306.0,103.02,MEDIUM
+R00627,Chiller with cold storage,cooling,2026-11-19T06:00:00+01:00,325.4,103.02,MEDIUM
+R00628,Forklift charging,charging,2026-11-19T06:00:00+01:00,183.6,103.02,MEDIUM
+R00629,Paint shop dryer,process_heat,2026-11-19T06:00:00+01:00,736.5,103.02,MEDIUM
+R00630,CNC machining line,production,2026-11-19T06:00:00+01:00,425.2,103.02,MEDIUM
+R00631,Hall ventilation and HVAC,hvac,2026-11-19T06:00:00+01:00,199.7,103.02,MEDIUM
+R00632,Wastewater treatment,utility,2026-11-19T06:00:00+01:00,89.1,103.02,MEDIUM
+R00633,Induction furnace 1,furnace,2026-11-19T07:00:00+01:00,1643.5,117.68,MEDIUM
+R00634,Compressed air station,compressor,2026-11-19T07:00:00+01:00,281.5,117.68,MEDIUM
+R00635,Chiller with cold storage,cooling,2026-11-19T07:00:00+01:00,321.4,117.68,MEDIUM
+R00636,Forklift charging,charging,2026-11-19T07:00:00+01:00,176.0,117.68,MEDIUM
+R00637,Paint shop dryer,process_heat,2026-11-19T07:00:00+01:00,708.4,117.68,MEDIUM
+R00638,CNC machining line,production,2026-11-19T07:00:00+01:00,444.8,117.68,MEDIUM
+R00639,Hall ventilation and HVAC,hvac,2026-11-19T07:00:00+01:00,196.1,117.68,MEDIUM
+R00640,Wastewater treatment,utility,2026-11-19T07:00:00+01:00,93.5,117.68,MEDIUM
+R00641,Induction furnace 1,furnace,2026-11-19T08:00:00+01:00,1629.7,130.85,MEDIUM
+R00642,Compressed air station,compressor,2026-11-19T08:00:00+01:00,319.0,130.85,MEDIUM
+R00643,Chiller with cold storage,cooling,2026-11-19T08:00:00+01:00,325.0,130.85,MEDIUM
+R00644,Forklift charging,charging,2026-11-19T08:00:00+01:00,182.6,130.85,MEDIUM
+R00645,Paint shop dryer,process_heat,2026-11-19T08:00:00+01:00,755.7,130.85,MEDIUM
+R00646,CNC machining line,production,2026-11-19T08:00:00+01:00,434.6,130.85,MEDIUM
+R00647,Hall ventilation and HVAC,hvac,2026-11-19T08:00:00+01:00,185.5,130.85,MEDIUM
+R00648,Wastewater treatment,utility,2026-11-19T08:00:00+01:00,104.5,130.85,MEDIUM
+R00649,Induction furnace 1,furnace,2026-11-19T09:00:00+01:00,1578.1,120.11,MEDIUM
+R00650,Compressed air station,compressor,2026-11-19T09:00:00+01:00,276.2,120.11,MEDIUM
+R00651,Chiller with cold storage,cooling,2026-11-19T09:00:00+01:00,322.5,120.11,MEDIUM
+R00652,Forklift charging,charging,2026-11-19T09:00:00+01:00,183.0,120.11,MEDIUM
+R00653,Paint shop dryer,process_heat,2026-11-19T09:00:00+01:00,747.8,120.11,MEDIUM
+R00654,CNC machining line,production,2026-11-19T09:00:00+01:00,441.5,120.11,MEDIUM
+R00655,Hall ventilation and HVAC,hvac,2026-11-19T09:00:00+01:00,193.4,120.11,MEDIUM
+R00656,Wastewater treatment,utility,2026-11-19T09:00:00+01:00,91.0,120.11,MEDIUM
+R00657,Induction furnace 1,furnace,2026-11-19T10:00:00+01:00,1456.0,107.22,MEDIUM
+R00658,Compressed air station,compressor,2026-11-19T10:00:00+01:00,312.4,107.22,MEDIUM
+R00659,Chiller with cold storage,cooling,2026-11-19T10:00:00+01:00,310.8,107.22,MEDIUM
+R00660,Forklift charging,charging,2026-11-19T10:00:00+01:00,172.6,107.22,MEDIUM
+R00661,Paint shop dryer,process_heat,2026-11-19T10:00:00+01:00,719.3,107.22,MEDIUM
+R00662,CNC machining line,production,2026-11-19T10:00:00+01:00,396.7,107.22,MEDIUM
+R00663,Hall ventilation and HVAC,hvac,2026-11-19T10:00:00+01:00,193.5,107.22,MEDIUM
+R00664,Wastewater treatment,utility,2026-11-19T10:00:00+01:00,93.3,107.22,MEDIUM
+R00665,Induction furnace 1,furnace,2026-11-19T11:00:00+01:00,1476.1,86.63,MEDIUM
+R00666,Compressed air station,compressor,2026-11-19T11:00:00+01:00,291.6,86.63,MEDIUM
+R00667,Chiller with cold storage,cooling,2026-11-19T11:00:00+01:00,319.0,86.63,MEDIUM
+R00668,Forklift charging,charging,2026-11-19T11:00:00+01:00,177.2,86.63,MEDIUM
+R00669,Paint shop dryer,process_heat,2026-11-19T11:00:00+01:00,718.6,86.63,MEDIUM
+R00670,CNC machining line,production,2026-11-19T11:00:00+01:00,418.6,86.63,MEDIUM
+R00671,Hall ventilation and HVAC,hvac,2026-11-19T11:00:00+01:00,195.6,86.63,MEDIUM
+R00672,Wastewater treatment,utility,2026-11-19T11:00:00+01:00,97.9,86.63,MEDIUM
+R00673,Induction furnace 1,furnace,2026-11-19T12:00:00+01:00,1518.7,73.78,LOW
+R00674,Compressed air station,compressor,2026-11-19T12:00:00+01:00,320.5,73.78,LOW
+R00675,Chiller with cold storage,cooling,2026-11-19T12:00:00+01:00,329.0,73.78,LOW
+R00676,Forklift charging,charging,2026-11-19T12:00:00+01:00,177.0,73.78,LOW
+R00677,Paint shop dryer,process_heat,2026-11-19T12:00:00+01:00,648.5,73.78,LOW
+R00678,CNC machining line,production,2026-11-19T12:00:00+01:00,462.7,73.78,LOW
+R00679,Hall ventilation and HVAC,hvac,2026-11-19T12:00:00+01:00,189.8,73.78,LOW
+R00680,Wastewater treatment,utility,2026-11-19T12:00:00+01:00,94.9,73.78,LOW
+R00681,Induction furnace 1,furnace,2026-11-19T13:00:00+01:00,1480.3,68.37,LOW
+R00682,Compressed air station,compressor,2026-11-19T13:00:00+01:00,283.7,68.37,LOW
+R00683,Chiller with cold storage,cooling,2026-11-19T13:00:00+01:00,358.0,68.37,LOW
+R00684,Forklift charging,charging,2026-11-19T13:00:00+01:00,233.8,68.37,LOW
+R00685,Paint shop dryer,process_heat,2026-11-19T13:00:00+01:00,667.4,68.37,LOW
+R00686,CNC machining line,production,2026-11-19T13:00:00+01:00,435.0,68.37,LOW
+R00687,Hall ventilation and HVAC,hvac,2026-11-19T13:00:00+01:00,204.8,68.37,LOW
+R00688,Wastewater treatment,utility,2026-11-19T13:00:00+01:00,87.9,68.37,LOW
+R00689,Induction furnace 1,furnace,2026-11-19T14:00:00+01:00,1496.8,62.06,LOW
+R00690,Compressed air station,compressor,2026-11-19T14:00:00+01:00,302.5,62.06,LOW
+R00691,Chiller with cold storage,cooling,2026-11-19T14:00:00+01:00,372.2,62.06,LOW
+R00692,Forklift charging,charging,2026-11-19T14:00:00+01:00,238.1,62.06,LOW
+R00693,Paint shop dryer,process_heat,2026-11-19T14:00:00+01:00,757.6,62.06,LOW
+R00694,CNC machining line,production,2026-11-19T14:00:00+01:00,426.2,62.06,LOW
+R00695,Hall ventilation and HVAC,hvac,2026-11-19T14:00:00+01:00,202.3,62.06,LOW
+R00696,Wastewater treatment,utility,2026-11-19T14:00:00+01:00,93.4,62.06,LOW
+R00697,Induction furnace 1,furnace,2026-11-19T15:00:00+01:00,1492.2,95.37,MEDIUM
+R00698,Compressed air station,compressor,2026-11-19T15:00:00+01:00,290.2,95.37,MEDIUM
+R00699,Chiller with cold storage,cooling,2026-11-19T15:00:00+01:00,378.4,95.37,MEDIUM
+R00700,Forklift charging,charging,2026-11-19T15:00:00+01:00,192.5,95.37,MEDIUM
+R00701,Paint shop dryer,process_heat,2026-11-19T15:00:00+01:00,732.8,95.37,MEDIUM
+R00702,CNC machining line,production,2026-11-19T15:00:00+01:00,427.3,95.37,MEDIUM
+R00703,Hall ventilation and HVAC,hvac,2026-11-19T15:00:00+01:00,186.5,95.37,MEDIUM
+R00704,Wastewater treatment,utility,2026-11-19T15:00:00+01:00,92.0,95.37,MEDIUM
+R00705,Induction furnace 1,furnace,2026-11-19T16:00:00+01:00,1461.2,120.94,MEDIUM
+R00706,Compressed air station,compressor,2026-11-19T16:00:00+01:00,311.3,120.94,MEDIUM
+R00707,Chiller with cold storage,cooling,2026-11-19T16:00:00+01:00,401.5,120.94,MEDIUM
+R00708,Forklift charging,charging,2026-11-19T16:00:00+01:00,183.8,120.94,MEDIUM
+R00709,Paint shop dryer,process_heat,2026-11-19T16:00:00+01:00,718.8,120.94,MEDIUM
+R00710,CNC machining line,production,2026-11-19T16:00:00+01:00,453.3,120.94,MEDIUM
+R00711,Hall ventilation and HVAC,hvac,2026-11-19T16:00:00+01:00,192.4,120.94,MEDIUM
+R00712,Wastewater treatment,utility,2026-11-19T16:00:00+01:00,92.9,120.94,MEDIUM
+R00713,Induction furnace 1,furnace,2026-11-19T17:00:00+01:00,1651.7,163.18,HIGH
+R00714,Compressed air station,compressor,2026-11-19T17:00:00+01:00,300.8,163.18,HIGH
+R00715,Chiller with cold storage,cooling,2026-11-19T17:00:00+01:00,403.9,163.18,HIGH
+R00716,Forklift charging,charging,2026-11-19T17:00:00+01:00,175.9,163.18,HIGH
+R00717,Paint shop dryer,process_heat,2026-11-19T17:00:00+01:00,712.6,163.18,HIGH
+R00718,CNC machining line,production,2026-11-19T17:00:00+01:00,440.7,163.18,HIGH
+R00719,Hall ventilation and HVAC,hvac,2026-11-19T17:00:00+01:00,198.3,163.18,HIGH
+R00720,Wastewater treatment,utility,2026-11-19T17:00:00+01:00,90.4,163.18,HIGH
+R00721,Induction furnace 1,furnace,2026-11-19T18:00:00+01:00,1622.2,187.79,HIGH
+R00722,Compressed air station,compressor,2026-11-19T18:00:00+01:00,302.1,187.79,HIGH
+R00723,Chiller with cold storage,cooling,2026-11-19T18:00:00+01:00,403.5,187.79,HIGH
+R00724,Forklift charging,charging,2026-11-19T18:00:00+01:00,185.6,187.79,HIGH
+R00725,Paint shop dryer,process_heat,2026-11-19T18:00:00+01:00,711.9,187.79,HIGH
+R00726,CNC machining line,production,2026-11-19T18:00:00+01:00,424.2,187.79,HIGH
+R00727,Hall ventilation and HVAC,hvac,2026-11-19T18:00:00+01:00,201.7,187.79,HIGH
+R00728,Wastewater treatment,utility,2026-11-19T18:00:00+01:00,100.0,187.79,HIGH
+R00729,Induction furnace 1,furnace,2026-11-19T19:00:00+01:00,1551.1,187.13,HIGH
+R00730,Compressed air station,compressor,2026-11-19T19:00:00+01:00,305.3,187.13,HIGH
+R00731,Chiller with cold storage,cooling,2026-11-19T19:00:00+01:00,414.3,187.13,HIGH
+R00732,Forklift charging,charging,2026-11-19T19:00:00+01:00,196.7,187.13,HIGH
+R00733,Paint shop dryer,process_heat,2026-11-19T19:00:00+01:00,705.8,187.13,HIGH
+R00734,CNC machining line,production,2026-11-19T19:00:00+01:00,450.6,187.13,HIGH
+R00735,Hall ventilation and HVAC,hvac,2026-11-19T19:00:00+01:00,190.4,187.13,HIGH
+R00736,Wastewater treatment,utility,2026-11-19T19:00:00+01:00,98.1,187.13,HIGH
+R00737,Induction furnace 1,furnace,2026-11-19T20:00:00+01:00,1578.7,149.72,HIGH
+R00738,Compressed air station,compressor,2026-11-19T20:00:00+01:00,269.5,149.72,HIGH
+R00739,Chiller with cold storage,cooling,2026-11-19T20:00:00+01:00,427.5,149.72,HIGH
+R00740,Forklift charging,charging,2026-11-19T20:00:00+01:00,183.6,149.72,HIGH
+R00741,Paint shop dryer,process_heat,2026-11-19T20:00:00+01:00,717.3,149.72,HIGH
+R00742,CNC machining line,production,2026-11-19T20:00:00+01:00,418.5,149.72,HIGH
+R00743,Hall ventilation and HVAC,hvac,2026-11-19T20:00:00+01:00,212.3,149.72,HIGH
+R00744,Wastewater treatment,utility,2026-11-19T20:00:00+01:00,95.3,149.72,HIGH
+R00745,Induction furnace 1,furnace,2026-11-19T21:00:00+01:00,1354.6,98.52,MEDIUM
+R00746,Compressed air station,compressor,2026-11-19T21:00:00+01:00,310.2,98.52,MEDIUM
+R00747,Chiller with cold storage,cooling,2026-11-19T21:00:00+01:00,406.9,98.52,MEDIUM
+R00748,Forklift charging,charging,2026-11-19T21:00:00+01:00,240,98.52,MEDIUM
+R00749,Paint shop dryer,process_heat,2026-11-19T21:00:00+01:00,703.4,98.52,MEDIUM
+R00750,CNC machining line,production,2026-11-19T21:00:00+01:00,432.5,98.52,MEDIUM
+R00751,Hall ventilation and HVAC,hvac,2026-11-19T21:00:00+01:00,205.4,98.52,MEDIUM
+R00752,Wastewater treatment,utility,2026-11-19T21:00:00+01:00,95.4,98.52,MEDIUM
+R00754,Compressed air station,compressor,2026-11-19T22:00:00+01:00,153.8,96.22,MEDIUM
+R00755,Chiller with cold storage,cooling,2026-11-19T22:00:00+01:00,250.6,96.22,MEDIUM
+R00757,Paint shop dryer,process_heat,2026-11-19T22:00:00+01:00,58.0,96.22,MEDIUM
+R00759,Hall ventilation and HVAC,hvac,2026-11-19T22:00:00+01:00,104.0,96.22,MEDIUM
+R00760,Wastewater treatment,utility,2026-11-19T22:00:00+01:00,53.6,96.22,MEDIUM
+R00762,Compressed air station,compressor,2026-11-19T23:00:00+01:00,163.0,101.33,MEDIUM
+R00763,Chiller with cold storage,cooling,2026-11-19T23:00:00+01:00,244.7,101.33,MEDIUM
+R00765,Paint shop dryer,process_heat,2026-11-19T23:00:00+01:00,62.1,101.33,MEDIUM
+R00767,Hall ventilation and HVAC,hvac,2026-11-19T23:00:00+01:00,102.7,101.33,MEDIUM
+R00768,Wastewater treatment,utility,2026-11-19T23:00:00+01:00,53.3,101.33,MEDIUM
+R00770,Compressed air station,compressor,2026-11-20T00:00:00+01:00,158.7,81.21,MEDIUM
+R00771,Chiller with cold storage,cooling,2026-11-20T00:00:00+01:00,228.1,81.21,MEDIUM
+R00773,Paint shop dryer,process_heat,2026-11-20T00:00:00+01:00,62.1,81.21,MEDIUM
+R00775,Hall ventilation and HVAC,hvac,2026-11-20T00:00:00+01:00,106.7,81.21,MEDIUM
+R00776,Wastewater treatment,utility,2026-11-20T00:00:00+01:00,50.6,81.21,MEDIUM
+R00778,Compressed air station,compressor,2026-11-20T01:00:00+01:00,161.5,91.48,MEDIUM
+R00779,Chiller with cold storage,cooling,2026-11-20T01:00:00+01:00,226.1,91.48,MEDIUM
+R00781,Paint shop dryer,process_heat,2026-11-20T01:00:00+01:00,56.2,91.48,MEDIUM
+R00783,Hall ventilation and HVAC,hvac,2026-11-20T01:00:00+01:00,103.2,91.48,MEDIUM
+R00784,Wastewater treatment,utility,2026-11-20T01:00:00+01:00,51.1,91.48,MEDIUM
+R00786,Compressed air station,compressor,2026-11-20T02:00:00+01:00,171.5,77.01,LOW
+R00787,Chiller with cold storage,cooling,2026-11-20T02:00:00+01:00,208.6,77.01,LOW
+R00789,Paint shop dryer,process_heat,2026-11-20T02:00:00+01:00,61.3,77.01,LOW
+R00791,Hall ventilation and HVAC,hvac,2026-11-20T02:00:00+01:00,100.6,77.01,LOW
+R00792,Wastewater treatment,utility,2026-11-20T02:00:00+01:00,47.8,77.01,LOW
+R00794,Compressed air station,compressor,2026-11-20T03:00:00+01:00,167.2,69.1,LOW
+R00795,Chiller with cold storage,cooling,2026-11-20T03:00:00+01:00,209.1,69.1,LOW
+R00797,Paint shop dryer,process_heat,2026-11-20T03:00:00+01:00,60.6,69.1,LOW
+R00799,Hall ventilation and HVAC,hvac,2026-11-20T03:00:00+01:00,97.8,69.1,LOW
+R00800,Wastewater treatment,utility,2026-11-20T03:00:00+01:00,50.7,69.1,LOW
+R00802,Compressed air station,compressor,2026-11-20T04:00:00+01:00,161.0,75.71,LOW
+R00803,Chiller with cold storage,cooling,2026-11-20T04:00:00+01:00,191.6,75.71,LOW
+R00805,Paint shop dryer,process_heat,2026-11-20T04:00:00+01:00,56.9,75.71,LOW
+R00807,Hall ventilation and HVAC,hvac,2026-11-20T04:00:00+01:00,97.9,75.71,LOW
+R00808,Wastewater treatment,utility,2026-11-20T04:00:00+01:00,53.0,75.71,LOW
+R00810,Compressed air station,compressor,2026-11-20T05:00:00+01:00,166.3,86.76,MEDIUM
+R00811,Chiller with cold storage,cooling,2026-11-20T05:00:00+01:00,187.7,86.76,MEDIUM
+R00813,Paint shop dryer,process_heat,2026-11-20T05:00:00+01:00,60.4,86.76,MEDIUM
+R00815,Hall ventilation and HVAC,hvac,2026-11-20T05:00:00+01:00,99.5,86.76,MEDIUM
+R00816,Wastewater treatment,utility,2026-11-20T05:00:00+01:00,52.6,86.76,MEDIUM
+R00817,Induction furnace 1,furnace,2026-11-20T06:00:00+01:00,1422.8,97.13,MEDIUM
+R00818,Compressed air station,compressor,2026-11-20T06:00:00+01:00,301.0,97.13,MEDIUM
+R00819,Chiller with cold storage,cooling,2026-11-20T06:00:00+01:00,349.7,97.13,MEDIUM
+R00820,Forklift charging,charging,2026-11-20T06:00:00+01:00,185.5,97.13,MEDIUM
+R00821,Paint shop dryer,process_heat,2026-11-20T06:00:00+01:00,746.1,97.13,MEDIUM
+R00822,CNC machining line,production,2026-11-20T06:00:00+01:00,440.1,97.13,MEDIUM
+R00823,Hall ventilation and HVAC,hvac,2026-11-20T06:00:00+01:00,193.2,97.13,MEDIUM
+R00824,Wastewater treatment,utility,2026-11-20T06:00:00+01:00,94.9,97.13,MEDIUM
+R00825,Induction furnace 1,furnace,2026-11-20T07:00:00+01:00,1577.7,123.61,MEDIUM
+R00826,Compressed air station,compressor,2026-11-20T07:00:00+01:00,296.2,123.61,MEDIUM
+R00827,Chiller with cold storage,cooling,2026-11-20T07:00:00+01:00,328.3,123.61,MEDIUM
+R00828,Forklift charging,charging,2026-11-20T07:00:00+01:00,167.6,123.61,MEDIUM
+R00829,Paint shop dryer,process_heat,2026-11-20T07:00:00+01:00,710.4,123.61,MEDIUM
+R00830,CNC machining line,production,2026-11-20T07:00:00+01:00,429.6,123.61,MEDIUM
+R00831,Hall ventilation and HVAC,hvac,2026-11-20T07:00:00+01:00,187.9,123.61,MEDIUM
+R00832,Wastewater treatment,utility,2026-11-20T07:00:00+01:00,94.9,123.61,MEDIUM
+R00833,Induction furnace 1,furnace,2026-11-20T08:00:00+01:00,1627.9,125.4,MEDIUM
+R00834,Compressed air station,compressor,2026-11-20T08:00:00+01:00,298.0,125.4,MEDIUM
+R00835,Chiller with cold storage,cooling,2026-11-20T08:00:00+01:00,351.9,125.4,MEDIUM
+R00836,Forklift charging,charging,2026-11-20T08:00:00+01:00,161.2,125.4,MEDIUM
+R00837,Paint shop dryer,process_heat,2026-11-20T08:00:00+01:00,714.1,125.4,MEDIUM
+R00838,CNC machining line,production,2026-11-20T08:00:00+01:00,398.6,125.4,MEDIUM
+R00839,Hall ventilation and HVAC,hvac,2026-11-20T08:00:00+01:00,203.2,125.4,MEDIUM
+R00840,Wastewater treatment,utility,2026-11-20T08:00:00+01:00,105.1,125.4,MEDIUM
+R00841,Induction furnace 1,furnace,2026-11-20T09:00:00+01:00,1304.9,115.01,MEDIUM
+R00842,Compressed air station,compressor,2026-11-20T09:00:00+01:00,301.5,115.01,MEDIUM
+R00843,Chiller with cold storage,cooling,2026-11-20T09:00:00+01:00,329.7,115.01,MEDIUM
+R00844,Forklift charging,charging,2026-11-20T09:00:00+01:00,177.8,115.01,MEDIUM
+R00845,Paint shop dryer,process_heat,2026-11-20T09:00:00+01:00,735.9,115.01,MEDIUM
+R00846,CNC machining line,production,2026-11-20T09:00:00+01:00,391.4,115.01,MEDIUM
+R00847,Hall ventilation and HVAC,hvac,2026-11-20T09:00:00+01:00,202.2,115.01,MEDIUM
+R00848,Wastewater treatment,utility,2026-11-20T09:00:00+01:00,96.4,115.01,MEDIUM
+R00849,Induction furnace 1,furnace,2026-11-20T10:00:00+01:00,1451.3,103.9,MEDIUM
+R00850,Compressed air station,compressor,2026-11-20T10:00:00+01:00,292.9,103.9,MEDIUM
+R00851,Chiller with cold storage,cooling,2026-11-20T10:00:00+01:00,333.2,103.9,MEDIUM
+R00852,Forklift charging,charging,2026-11-20T10:00:00+01:00,176.5,103.9,MEDIUM
+R00853,Paint shop dryer,process_heat,2026-11-20T10:00:00+01:00,726.4,103.9,MEDIUM
+R00854,CNC machining line,production,2026-11-20T10:00:00+01:00,421.2,103.9,MEDIUM
+R00855,Hall ventilation and HVAC,hvac,2026-11-20T10:00:00+01:00,177.9,103.9,MEDIUM
+R00856,Wastewater treatment,utility,2026-11-20T10:00:00+01:00,94.9,103.9,MEDIUM
+R00857,Induction furnace 1,furnace,2026-11-20T11:00:00+01:00,1461.7,83.07,MEDIUM
+R00858,Compressed air station,compressor,2026-11-20T11:00:00+01:00,309.1,83.07,MEDIUM
+R00859,Chiller with cold storage,cooling,2026-11-20T11:00:00+01:00,319.0,83.07,MEDIUM
+R00860,Forklift charging,charging,2026-11-20T11:00:00+01:00,179.8,83.07,MEDIUM
+R00861,Paint shop dryer,process_heat,2026-11-20T11:00:00+01:00,737.8,83.07,MEDIUM
+R00862,CNC machining line,production,2026-11-20T11:00:00+01:00,432.5,83.07,MEDIUM
+R00863,Hall ventilation and HVAC,hvac,2026-11-20T11:00:00+01:00,205.2,83.07,MEDIUM
+R00864,Wastewater treatment,utility,2026-11-20T11:00:00+01:00,102.6,83.07,MEDIUM
+R00865,Induction furnace 1,furnace,2026-11-20T12:00:00+01:00,1397.3,65.38,LOW
+R00866,Compressed air station,compressor,2026-11-20T12:00:00+01:00,276.9,65.38,LOW
+R00867,Chiller with cold storage,cooling,2026-11-20T12:00:00+01:00,351.3,65.38,LOW
+R00868,Forklift charging,charging,2026-11-20T12:00:00+01:00,191.0,65.38,LOW
+R00869,Paint shop dryer,process_heat,2026-11-20T12:00:00+01:00,746.6,65.38,LOW
+R00870,CNC machining line,production,2026-11-20T12:00:00+01:00,444.0,65.38,LOW
+R00871,Hall ventilation and HVAC,hvac,2026-11-20T12:00:00+01:00,190.7,65.38,LOW
+R00872,Wastewater treatment,utility,2026-11-20T12:00:00+01:00,92.3,65.38,LOW
+R00873,Induction furnace 1,furnace,2026-11-20T13:00:00+01:00,1501.5,70.69,LOW
+R00874,Compressed air station,compressor,2026-11-20T13:00:00+01:00,289.1,70.69,LOW
+R00875,Chiller with cold storage,cooling,2026-11-20T13:00:00+01:00,326.0,70.69,LOW
+R00876,Forklift charging,charging,2026-11-20T13:00:00+01:00,224.7,70.69,LOW
+R00877,Paint shop dryer,process_heat,2026-11-20T13:00:00+01:00,791.8,70.69,LOW
+R00878,CNC machining line,production,2026-11-20T13:00:00+01:00,463.1,70.69,LOW
+R00879,Hall ventilation and HVAC,hvac,2026-11-20T13:00:00+01:00,190.1,70.69,LOW
+R00880,Wastewater treatment,utility,2026-11-20T13:00:00+01:00,92.2,70.69,LOW
+R00881,Induction furnace 1,furnace,2026-11-20T14:00:00+01:00,1463.4,79.53,LOW
+R00882,Compressed air station,compressor,2026-11-20T14:00:00+01:00,291.0,79.53,LOW
+R00883,Chiller with cold storage,cooling,2026-11-20T14:00:00+01:00,384.4,79.53,LOW
+R00884,Forklift charging,charging,2026-11-20T14:00:00+01:00,233.3,79.53,LOW
+R00885,Paint shop dryer,process_heat,2026-11-20T14:00:00+01:00,688.7,79.53,LOW
+R00886,CNC machining line,production,2026-11-20T14:00:00+01:00,452.5,79.53,LOW
+R00887,Hall ventilation and HVAC,hvac,2026-11-20T14:00:00+01:00,190.9,79.53,LOW
+R00888,Wastewater treatment,utility,2026-11-20T14:00:00+01:00,95.8,79.53,LOW
+R00889,Induction furnace 1,furnace,2026-11-20T15:00:00+01:00,1449.3,80.8,MEDIUM
+R00890,Compressed air station,compressor,2026-11-20T15:00:00+01:00,296.2,80.8,MEDIUM
+R00891,Chiller with cold storage,cooling,2026-11-20T15:00:00+01:00,384.9,80.8,MEDIUM
+R00892,Forklift charging,charging,2026-11-20T15:00:00+01:00,175.0,80.8,MEDIUM
+R00893,Paint shop dryer,process_heat,2026-11-20T15:00:00+01:00,666.9,80.8,MEDIUM
+R00894,CNC machining line,production,2026-11-20T15:00:00+01:00,392.0,80.8,MEDIUM
+R00895,Hall ventilation and HVAC,hvac,2026-11-20T15:00:00+01:00,185.6,80.8,MEDIUM
+R00896,Wastewater treatment,utility,2026-11-20T15:00:00+01:00,92.1,80.8,MEDIUM
+R00897,Induction furnace 1,furnace,2026-11-20T16:00:00+01:00,1448.7,92.22,MEDIUM
+R00898,Compressed air station,compressor,2026-11-20T16:00:00+01:00,300.7,92.22,MEDIUM
+R00899,Chiller with cold storage,cooling,2026-11-20T16:00:00+01:00,403.5,92.22,MEDIUM
+R00900,Forklift charging,charging,2026-11-20T16:00:00+01:00,180.9,92.22,MEDIUM
+R00901,Paint shop dryer,process_heat,2026-11-20T16:00:00+01:00,697.1,92.22,MEDIUM
+R00902,CNC machining line,production,2026-11-20T16:00:00+01:00,417.8,92.22,MEDIUM
+R00903,Hall ventilation and HVAC,hvac,2026-11-20T16:00:00+01:00,178.9,92.22,MEDIUM
+R00904,Wastewater treatment,utility,2026-11-20T16:00:00+01:00,94.4,92.22,MEDIUM
+R00905,Induction furnace 1,furnace,2026-11-20T17:00:00+01:00,1625.9,128.05,HIGH
+R00906,Compressed air station,compressor,2026-11-20T17:00:00+01:00,306.4,128.05,HIGH
+R00907,Chiller with cold storage,cooling,2026-11-20T17:00:00+01:00,406.5,128.05,HIGH
+R00908,Forklift charging,charging,2026-11-20T17:00:00+01:00,178.7,128.05,HIGH
+R00909,Paint shop dryer,process_heat,2026-11-20T17:00:00+01:00,747.0,128.05,HIGH
+R00910,CNC machining line,production,2026-11-20T17:00:00+01:00,430.3,128.05,HIGH
+R00911,Hall ventilation and HVAC,hvac,2026-11-20T17:00:00+01:00,201.3,128.05,HIGH
+R00912,Wastewater treatment,utility,2026-11-20T17:00:00+01:00,97.2,128.05,HIGH
+R00913,Induction furnace 1,furnace,2026-11-20T18:00:00+01:00,1608.6,158.74,HIGH
+R00914,Compressed air station,compressor,2026-11-20T18:00:00+01:00,315.7,158.74,HIGH
+R00915,Chiller with cold storage,cooling,2026-11-20T18:00:00+01:00,410.7,158.74,HIGH
+R00916,Forklift charging,charging,2026-11-20T18:00:00+01:00,177.4,158.74,HIGH
+R00917,Paint shop dryer,process_heat,2026-11-20T18:00:00+01:00,696.7,158.74,HIGH
+R00918,CNC machining line,production,2026-11-20T18:00:00+01:00,416.3,158.74,HIGH
+R00919,Hall ventilation and HVAC,hvac,2026-11-20T18:00:00+01:00,207.7,158.74,HIGH
+R00920,Wastewater treatment,utility,2026-11-20T18:00:00+01:00,101.7,158.74,HIGH
+R00921,Induction furnace 1,furnace,2026-11-20T19:00:00+01:00,1596.5,158.0,HIGH
+R00922,Compressed air station,compressor,2026-11-20T19:00:00+01:00,306.8,158.0,HIGH
+R00923,Chiller with cold storage,cooling,2026-11-20T19:00:00+01:00,449.5,158.0,HIGH
+R00924,Forklift charging,charging,2026-11-20T19:00:00+01:00,185.8,158.0,HIGH
+R00925,Paint shop dryer,process_heat,2026-11-20T19:00:00+01:00,754.7,158.0,HIGH
+R00926,CNC machining line,production,2026-11-20T19:00:00+01:00,408.3,158.0,HIGH
+R00927,Hall ventilation and HVAC,hvac,2026-11-20T19:00:00+01:00,190.5,158.0,HIGH
+R00928,Wastewater treatment,utility,2026-11-20T19:00:00+01:00,96.7,158.0,HIGH
+R00929,Induction furnace 1,furnace,2026-11-20T20:00:00+01:00,1533.2,138.38,HIGH
+R00930,Compressed air station,compressor,2026-11-20T20:00:00+01:00,301.2,138.38,HIGH
+R00931,Chiller with cold storage,cooling,2026-11-20T20:00:00+01:00,420.1,138.38,HIGH
+R00932,Forklift charging,charging,2026-11-20T20:00:00+01:00,177.4,138.38,HIGH
+R00933,Paint shop dryer,process_heat,2026-11-20T20:00:00+01:00,701.0,138.38,HIGH
+R00934,CNC machining line,production,2026-11-20T20:00:00+01:00,415.2,138.38,HIGH
+R00935,Hall ventilation and HVAC,hvac,2026-11-20T20:00:00+01:00,207.2,138.38,HIGH
+R00936,Wastewater treatment,utility,2026-11-20T20:00:00+01:00,92.6,138.38,HIGH
+R00937,Induction furnace 1,furnace,2026-11-20T21:00:00+01:00,1451.2,99.01,MEDIUM
+R00938,Compressed air station,compressor,2026-11-20T21:00:00+01:00,325.9,99.01,MEDIUM
+R00939,Chiller with cold storage,cooling,2026-11-20T21:00:00+01:00,457.7,99.01,MEDIUM
+R00940,Forklift charging,charging,2026-11-20T21:00:00+01:00,237.1,99.01,MEDIUM
+R00941,Paint shop dryer,process_heat,2026-11-20T21:00:00+01:00,702.4,99.01,MEDIUM
+R00942,CNC machining line,production,2026-11-20T21:00:00+01:00,437.1,99.01,MEDIUM
+R00943,Hall ventilation and HVAC,hvac,2026-11-20T21:00:00+01:00,208.2,99.01,MEDIUM
+R00944,Wastewater treatment,utility,2026-11-20T21:00:00+01:00,97.4,99.01,MEDIUM
+R00946,Compressed air station,compressor,2026-11-20T22:00:00+01:00,165.6,104.16,MEDIUM
+R00947,Chiller with cold storage,cooling,2026-11-20T22:00:00+01:00,244.2,104.16,MEDIUM
+R00949,Paint shop dryer,process_heat,2026-11-20T22:00:00+01:00,61.0,104.16,MEDIUM
+R00951,Hall ventilation and HVAC,hvac,2026-11-20T22:00:00+01:00,96.2,104.16,MEDIUM
+R00952,Wastewater treatment,utility,2026-11-20T22:00:00+01:00,52.1,104.16,MEDIUM
+R00954,Compressed air station,compressor,2026-11-20T23:00:00+01:00,161.2,87.53,MEDIUM
+R00955,Chiller with cold storage,cooling,2026-11-20T23:00:00+01:00,233.2,87.53,MEDIUM
+R00957,Paint shop dryer,process_heat,2026-11-20T23:00:00+01:00,64.8,87.53,MEDIUM
+R00959,Hall ventilation and HVAC,hvac,2026-11-20T23:00:00+01:00,103.3,87.53,MEDIUM
+R00960,Wastewater treatment,utility,2026-11-20T23:00:00+01:00,49.0,87.53,MEDIUM
+R00962,Compressed air station,compressor,2026-11-21T00:00:00+01:00,165.5,59.35,MEDIUM
+R00963,Chiller with cold storage,cooling,2026-11-21T00:00:00+01:00,230.9,59.35,MEDIUM
+R00965,Paint shop dryer,process_heat,2026-11-21T00:00:00+01:00,59.9,59.35,MEDIUM
+R00967,Hall ventilation and HVAC,hvac,2026-11-21T00:00:00+01:00,102.3,59.35,MEDIUM
+R00968,Wastewater treatment,utility,2026-11-21T00:00:00+01:00,53.2,59.35,MEDIUM
+R00970,Compressed air station,compressor,2026-11-21T01:00:00+01:00,166.8,60.61,MEDIUM
+R00971,Chiller with cold storage,cooling,2026-11-21T01:00:00+01:00,217.0,60.61,MEDIUM
+R00973,Paint shop dryer,process_heat,2026-11-21T01:00:00+01:00,58.4,60.61,MEDIUM
+R00975,Hall ventilation and HVAC,hvac,2026-11-21T01:00:00+01:00,101.2,60.61,MEDIUM
+R00976,Wastewater treatment,utility,2026-11-21T01:00:00+01:00,50.7,60.61,MEDIUM
+R00978,Compressed air station,compressor,2026-11-21T02:00:00+01:00,162.7,55.47,LOW
+R00979,Chiller with cold storage,cooling,2026-11-21T02:00:00+01:00,219.6,55.47,LOW
+R00981,Paint shop dryer,process_heat,2026-11-21T02:00:00+01:00,59.7,55.47,LOW
+R00983,Hall ventilation and HVAC,hvac,2026-11-21T02:00:00+01:00,104.8,55.47,LOW
+R00984,Wastewater treatment,utility,2026-11-21T02:00:00+01:00,51.9,55.47,LOW
+R00986,Compressed air station,compressor,2026-11-21T03:00:00+01:00,164.2,50.16,LOW
+R00987,Chiller with cold storage,cooling,2026-11-21T03:00:00+01:00,208.6,50.16,LOW
+R00989,Paint shop dryer,process_heat,2026-11-21T03:00:00+01:00,59.8,50.16,LOW
+R00991,Hall ventilation and HVAC,hvac,2026-11-21T03:00:00+01:00,101.9,50.16,LOW
+R00992,Wastewater treatment,utility,2026-11-21T03:00:00+01:00,50.4,50.16,LOW
+R00994,Compressed air station,compressor,2026-11-21T04:00:00+01:00,161.0,50.84,LOW
+R00995,Chiller with cold storage,cooling,2026-11-21T04:00:00+01:00,202.1,50.84,LOW
+R00997,Paint shop dryer,process_heat,2026-11-21T04:00:00+01:00,57.5,50.84,LOW
+R00999,Hall ventilation and HVAC,hvac,2026-11-21T04:00:00+01:00,96.2,50.84,LOW
+R01000,Wastewater treatment,utility,2026-11-21T04:00:00+01:00,47.2,50.84,LOW
+R01002,Compressed air station,compressor,2026-11-21T05:00:00+01:00,167.4,58.71,MEDIUM
+R01003,Chiller with cold storage,cooling,2026-11-21T05:00:00+01:00,188.4,58.71,MEDIUM
+R01005,Paint shop dryer,process_heat,2026-11-21T05:00:00+01:00,56.4,58.71,MEDIUM
+R01007,Hall ventilation and HVAC,hvac,2026-11-21T05:00:00+01:00,98.8,58.71,MEDIUM
+R01008,Wastewater treatment,utility,2026-11-21T05:00:00+01:00,51.5,58.71,MEDIUM
+R01009,Induction furnace 1,furnace,2026-11-21T06:00:00+01:00,1469.2,72.33,MEDIUM
+R01010,Compressed air station,compressor,2026-11-21T06:00:00+01:00,316.3,72.33,MEDIUM
+R01011,Chiller with cold storage,cooling,2026-11-21T06:00:00+01:00,366.1,72.33,MEDIUM
+R01012,Forklift charging,charging,2026-11-21T06:00:00+01:00,187.4,72.33,MEDIUM
+R01013,Paint shop dryer,process_heat,2026-11-21T06:00:00+01:00,724.1,72.33,MEDIUM
+R01014,CNC machining line,production,2026-11-21T06:00:00+01:00,433.2,72.33,MEDIUM
+R01015,Hall ventilation and HVAC,hvac,2026-11-21T06:00:00+01:00,209.6,72.33,MEDIUM
+R01016,Wastewater treatment,utility,2026-11-21T06:00:00+01:00,100.4,72.33,MEDIUM
+R01017,Induction furnace 1,furnace,2026-11-21T07:00:00+01:00,1575.2,95.18,MEDIUM
+R01018,Compressed air station,compressor,2026-11-21T07:00:00+01:00,305.5,95.18,MEDIUM
+R01019,Chiller with cold storage,cooling,2026-11-21T07:00:00+01:00,334.4,95.18,MEDIUM
+R01020,Forklift charging,charging,2026-11-21T07:00:00+01:00,180.4,95.18,MEDIUM
+R01021,Paint shop dryer,process_heat,2026-11-21T07:00:00+01:00,705.6,95.18,MEDIUM
+R01022,CNC machining line,production,2026-11-21T07:00:00+01:00,407.2,95.18,MEDIUM
+R01023,Hall ventilation and HVAC,hvac,2026-11-21T07:00:00+01:00,191.3,95.18,MEDIUM
+R01024,Wastewater treatment,utility,2026-11-21T07:00:00+01:00,89.1,95.18,MEDIUM
+R01025,Induction furnace 1,furnace,2026-11-21T08:00:00+01:00,1673.1,103.31,HIGH
+R01026,Compressed air station,compressor,2026-11-21T08:00:00+01:00,306.4,103.31,HIGH
+R01027,Chiller with cold storage,cooling,2026-11-21T08:00:00+01:00,309.3,103.31,HIGH
+R01028,Forklift charging,charging,2026-11-21T08:00:00+01:00,190.0,103.31,HIGH
+R01029,Paint shop dryer,process_heat,2026-11-21T08:00:00+01:00,745.7,103.31,HIGH
+R01030,CNC machining line,production,2026-11-21T08:00:00+01:00,397.2,103.31,HIGH
+R01031,Hall ventilation and HVAC,hvac,2026-11-21T08:00:00+01:00,209.9,103.31,HIGH
+R01032,Wastewater treatment,utility,2026-11-21T08:00:00+01:00,98.1,103.31,HIGH
+R01033,Induction furnace 1,furnace,2026-11-21T09:00:00+01:00,1569.7,94.17,MEDIUM
+R01034,Compressed air station,compressor,2026-11-21T09:00:00+01:00,285.2,94.17,MEDIUM
+R01035,Chiller with cold storage,cooling,2026-11-21T09:00:00+01:00,329.9,94.17,MEDIUM
+R01036,Forklift charging,charging,2026-11-21T09:00:00+01:00,183.0,94.17,MEDIUM
+R01037,Paint shop dryer,process_heat,2026-11-21T09:00:00+01:00,725.8,94.17,MEDIUM
+R01038,CNC machining line,production,2026-11-21T09:00:00+01:00,432.9,94.17,MEDIUM
+R01039,Hall ventilation and HVAC,hvac,2026-11-21T09:00:00+01:00,203.7,94.17,MEDIUM
+R01040,Wastewater treatment,utility,2026-11-21T09:00:00+01:00,89.3,94.17,MEDIUM
+R01041,Induction furnace 1,furnace,2026-11-21T10:00:00+01:00,1378.0,76.09,MEDIUM
+R01042,Compressed air station,compressor,2026-11-21T10:00:00+01:00,283.3,76.09,MEDIUM
+R01043,Chiller with cold storage,cooling,2026-11-21T10:00:00+01:00,317.7,76.09,MEDIUM
+R01044,Forklift charging,charging,2026-11-21T10:00:00+01:00,175.6,76.09,MEDIUM
+R01045,Paint shop dryer,process_heat,2026-11-21T10:00:00+01:00,730.6,76.09,MEDIUM
+R01046,CNC machining line,production,2026-11-21T10:00:00+01:00,434.6,76.09,MEDIUM
+R01047,Hall ventilation and HVAC,hvac,2026-11-21T10:00:00+01:00,195.7,76.09,MEDIUM
+R01048,Wastewater treatment,utility,2026-11-21T10:00:00+01:00,92.4,76.09,MEDIUM
+R01049,Induction furnace 1,furnace,2026-11-21T11:00:00+01:00,1424.4,57.92,MEDIUM
+R01050,Compressed air station,compressor,2026-11-21T11:00:00+01:00,311.4,57.92,MEDIUM
+R01051,Chiller with cold storage,cooling,2026-11-21T11:00:00+01:00,340.7,57.92,MEDIUM
+R01052,Forklift charging,charging,2026-11-21T11:00:00+01:00,180.7,57.92,MEDIUM
+R01053,Paint shop dryer,process_heat,2026-11-21T11:00:00+01:00,710.7,57.92,MEDIUM
+R01054,CNC machining line,production,2026-11-21T11:00:00+01:00,456.7,57.92,MEDIUM
+R01055,Hall ventilation and HVAC,hvac,2026-11-21T11:00:00+01:00,190.9,57.92,MEDIUM
+R01056,Wastewater treatment,utility,2026-11-21T11:00:00+01:00,97.5,57.92,MEDIUM
+R01057,Induction furnace 1,furnace,2026-11-21T12:00:00+01:00,1516.9,50.25,LOW
+R01058,Compressed air station,compressor,2026-11-21T12:00:00+01:00,296.8,50.25,LOW
+R01059,Chiller with cold storage,cooling,2026-11-21T12:00:00+01:00,350.9,50.25,LOW
+R01060,Forklift charging,charging,2026-11-21T12:00:00+01:00,172.0,50.25,LOW
+R01061,Paint shop dryer,process_heat,2026-11-21T12:00:00+01:00,749.2,50.25,LOW
+R01062,CNC machining line,production,2026-11-21T12:00:00+01:00,433.4,50.25,LOW
+R01063,Hall ventilation and HVAC,hvac,2026-11-21T12:00:00+01:00,183.1,50.25,LOW
+R01064,Wastewater treatment,utility,2026-11-21T12:00:00+01:00,97.5,50.25,LOW
+R01065,Induction furnace 1,furnace,2026-11-21T13:00:00+01:00,1398.2,43.4,LOW
+R01066,Compressed air station,compressor,2026-11-21T13:00:00+01:00,315.4,43.4,LOW
+R01067,Chiller with cold storage,cooling,2026-11-21T13:00:00+01:00,342.0,43.4,LOW
+R01068,Forklift charging,charging,2026-11-21T13:00:00+01:00,232.5,43.4,LOW
+R01069,Paint shop dryer,process_heat,2026-11-21T13:00:00+01:00,728.1,43.4,LOW
+R01070,CNC machining line,production,2026-11-21T13:00:00+01:00,424.3,43.4,LOW
+R01071,Hall ventilation and HVAC,hvac,2026-11-21T13:00:00+01:00,197.5,43.4,LOW
+R01072,Wastewater treatment,utility,2026-11-21T13:00:00+01:00,92.9,43.4,LOW
+R01074,Compressed air station,compressor,2026-11-21T14:00:00+01:00,165.0,57.8,MEDIUM
+R01075,Chiller with cold storage,cooling,2026-11-21T14:00:00+01:00,202.6,57.8,MEDIUM
+R01077,Paint shop dryer,process_heat,2026-11-21T14:00:00+01:00,62.8,57.8,MEDIUM
+R01079,Hall ventilation and HVAC,hvac,2026-11-21T14:00:00+01:00,94.7,57.8,MEDIUM
+R01080,Wastewater treatment,utility,2026-11-21T14:00:00+01:00,52.4,57.8,MEDIUM
+R01082,Compressed air station,compressor,2026-11-21T15:00:00+01:00,172.1,60.42,MEDIUM
+R01083,Chiller with cold storage,cooling,2026-11-21T15:00:00+01:00,199.9,60.42,MEDIUM
+R01085,Paint shop dryer,process_heat,2026-11-21T15:00:00+01:00,59.6,60.42,MEDIUM
+R01087,Hall ventilation and HVAC,hvac,2026-11-21T15:00:00+01:00,101.4,60.42,MEDIUM
+R01088,Wastewater treatment,utility,2026-11-21T15:00:00+01:00,53.7,60.42,MEDIUM
+R01090,Compressed air station,compressor,2026-11-21T16:00:00+01:00,157.6,72.93,MEDIUM
+R01091,Chiller with cold storage,cooling,2026-11-21T16:00:00+01:00,226.6,72.93,MEDIUM
+R01093,Paint shop dryer,process_heat,2026-11-21T16:00:00+01:00,63.7,72.93,MEDIUM
+R01095,Hall ventilation and HVAC,hvac,2026-11-21T16:00:00+01:00,99.7,72.93,MEDIUM
+R01096,Wastewater treatment,utility,2026-11-21T16:00:00+01:00,48.8,72.93,MEDIUM
+R01098,Compressed air station,compressor,2026-11-21T17:00:00+01:00,160.5,101.62,MEDIUM
+R01099,Chiller with cold storage,cooling,2026-11-21T17:00:00+01:00,217.3,101.62,MEDIUM
+R01101,Paint shop dryer,process_heat,2026-11-21T17:00:00+01:00,60.8,101.62,MEDIUM
+R01103,Hall ventilation and HVAC,hvac,2026-11-21T17:00:00+01:00,102.7,101.62,MEDIUM
+R01104,Wastewater treatment,utility,2026-11-21T17:00:00+01:00,51.9,101.62,MEDIUM
+R01106,Compressed air station,compressor,2026-11-21T18:00:00+01:00,170.0,134.55,HIGH
+R01107,Chiller with cold storage,cooling,2026-11-21T18:00:00+01:00,240.0,134.55,HIGH
+R01109,Paint shop dryer,process_heat,2026-11-21T18:00:00+01:00,56.4,134.55,HIGH
+R01111,Hall ventilation and HVAC,hvac,2026-11-21T18:00:00+01:00,102.5,134.55,HIGH
+R01112,Wastewater treatment,utility,2026-11-21T18:00:00+01:00,54.6,134.55,HIGH
+R01114,Compressed air station,compressor,2026-11-21T19:00:00+01:00,162.8,140.33,HIGH
+R01115,Chiller with cold storage,cooling,2026-11-21T19:00:00+01:00,236.4,140.33,HIGH
+R01117,Paint shop dryer,process_heat,2026-11-21T19:00:00+01:00,58.8,140.33,HIGH
+R01119,Hall ventilation and HVAC,hvac,2026-11-21T19:00:00+01:00,106.4,140.33,HIGH
+R01120,Wastewater treatment,utility,2026-11-21T19:00:00+01:00,55.6,140.33,HIGH
+R01122,Compressed air station,compressor,2026-11-21T20:00:00+01:00,155.8,102.93,HIGH
+R01123,Chiller with cold storage,cooling,2026-11-21T20:00:00+01:00,244.3,102.93,HIGH
+R01125,Paint shop dryer,process_heat,2026-11-21T20:00:00+01:00,60.5,102.93,HIGH
+R01127,Hall ventilation and HVAC,hvac,2026-11-21T20:00:00+01:00,105.2,102.93,HIGH
+R01128,Wastewater treatment,utility,2026-11-21T20:00:00+01:00,53.9,102.93,HIGH
+R01130,Compressed air station,compressor,2026-11-21T21:00:00+01:00,161.8,82.49,MEDIUM
+R01131,Chiller with cold storage,cooling,2026-11-21T21:00:00+01:00,243.3,82.49,MEDIUM
+R01133,Paint shop dryer,process_heat,2026-11-21T21:00:00+01:00,58.7,82.49,MEDIUM
+R01135,Hall ventilation and HVAC,hvac,2026-11-21T21:00:00+01:00,103.3,82.49,MEDIUM
+R01136,Wastewater treatment,utility,2026-11-21T21:00:00+01:00,53.3,82.49,MEDIUM
+R01138,Compressed air station,compressor,2026-11-21T22:00:00+01:00,170.9,82.62,MEDIUM
+R01139,Chiller with cold storage,cooling,2026-11-21T22:00:00+01:00,233.7,82.62,MEDIUM
+R01141,Paint shop dryer,process_heat,2026-11-21T22:00:00+01:00,59.3,82.62,MEDIUM
+R01143,Hall ventilation and HVAC,hvac,2026-11-21T22:00:00+01:00,108.5,82.62,MEDIUM
+R01144,Wastewater treatment,utility,2026-11-21T22:00:00+01:00,51.7,82.62,MEDIUM
+R01146,Compressed air station,compressor,2026-11-21T23:00:00+01:00,175.1,54.75,LOW
+R01147,Chiller with cold storage,cooling,2026-11-21T23:00:00+01:00,243.6,54.75,LOW
+R01149,Paint shop dryer,process_heat,2026-11-21T23:00:00+01:00,64.2,54.75,LOW
+R01151,Hall ventilation and HVAC,hvac,2026-11-21T23:00:00+01:00,101.5,54.75,LOW
+R01152,Wastewater treatment,utility,2026-11-21T23:00:00+01:00,50.0,54.75,LOW
+R01154,Compressed air station,compressor,2026-11-22T00:00:00+01:00,173.9,57.33,MEDIUM
+R01155,Chiller with cold storage,cooling,2026-11-22T00:00:00+01:00,236.1,57.33,MEDIUM
+R01157,Paint shop dryer,process_heat,2026-11-22T00:00:00+01:00,59.5,57.33,MEDIUM
+R01159,Hall ventilation and HVAC,hvac,2026-11-22T00:00:00+01:00,96.2,57.33,MEDIUM
+R01160,Wastewater treatment,utility,2026-11-22T00:00:00+01:00,54.4,57.33,MEDIUM
+R01162,Compressed air station,compressor,2026-11-22T01:00:00+01:00,157.7,58.28,MEDIUM
+R01163,Chiller with cold storage,cooling,2026-11-22T01:00:00+01:00,217.9,58.28,MEDIUM
+R01165,Paint shop dryer,process_heat,2026-11-22T01:00:00+01:00,62.1,58.28,MEDIUM
+R01167,Hall ventilation and HVAC,hvac,2026-11-22T01:00:00+01:00,96.5,58.28,MEDIUM
+R01168,Wastewater treatment,utility,2026-11-22T01:00:00+01:00,54.2,58.28,MEDIUM
+R01170,Compressed air station,compressor,2026-11-22T02:00:00+01:00,161.2,51.09,MEDIUM
+R01171,Chiller with cold storage,cooling,2026-11-22T02:00:00+01:00,204.2,51.09,MEDIUM
+R01173,Paint shop dryer,process_heat,2026-11-22T02:00:00+01:00,58.5,51.09,MEDIUM
+R01175,Hall ventilation and HVAC,hvac,2026-11-22T02:00:00+01:00,100.5,51.09,MEDIUM
+R01176,Wastewater treatment,utility,2026-11-22T02:00:00+01:00,48.0,51.09,MEDIUM
+R01178,Compressed air station,compressor,2026-11-22T03:00:00+01:00,154.9,46.43,MEDIUM
+R01179,Chiller with cold storage,cooling,2026-11-22T03:00:00+01:00,216.6,46.43,MEDIUM
+R01181,Paint shop dryer,process_heat,2026-11-22T03:00:00+01:00,58.3,46.43,MEDIUM
+R01183,Hall ventilation and HVAC,hvac,2026-11-22T03:00:00+01:00,99.8,46.43,MEDIUM
+R01184,Wastewater treatment,utility,2026-11-22T03:00:00+01:00,55.0,46.43,MEDIUM
+R01186,Compressed air station,compressor,2026-11-22T04:00:00+01:00,169.0,46.18,LOW
+R01187,Chiller with cold storage,cooling,2026-11-22T04:00:00+01:00,203.5,46.18,LOW
+R01189,Paint shop dryer,process_heat,2026-11-22T04:00:00+01:00,58.8,46.18,LOW
+R01191,Hall ventilation and HVAC,hvac,2026-11-22T04:00:00+01:00,98.0,46.18,LOW
+R01192,Wastewater treatment,utility,2026-11-22T04:00:00+01:00,53.3,46.18,LOW
+R01194,Compressed air station,compressor,2026-11-22T05:00:00+01:00,160.3,61.79,MEDIUM
+R01195,Chiller with cold storage,cooling,2026-11-22T05:00:00+01:00,185.2,61.79,MEDIUM
+R01197,Paint shop dryer,process_heat,2026-11-22T05:00:00+01:00,61.4,61.79,MEDIUM
+R01199,Hall ventilation and HVAC,hvac,2026-11-22T05:00:00+01:00,102.7,61.79,MEDIUM
+R01200,Wastewater treatment,utility,2026-11-22T05:00:00+01:00,50.2,61.79,MEDIUM
+R01202,Compressed air station,compressor,2026-11-22T06:00:00+01:00,166.1,73.1,MEDIUM
+R01203,Chiller with cold storage,cooling,2026-11-22T06:00:00+01:00,195.9,73.1,MEDIUM
+R01205,Paint shop dryer,process_heat,2026-11-22T06:00:00+01:00,62.2,73.1,MEDIUM
+R01207,Hall ventilation and HVAC,hvac,2026-11-22T06:00:00+01:00,106.6,73.1,MEDIUM
+R01208,Wastewater treatment,utility,2026-11-22T06:00:00+01:00,51.3,73.1,MEDIUM
+R01210,Compressed air station,compressor,2026-11-22T07:00:00+01:00,170.1,88.59,MEDIUM
+R01211,Chiller with cold storage,cooling,2026-11-22T07:00:00+01:00,170.7,88.59,MEDIUM
+R01213,Paint shop dryer,process_heat,2026-11-22T07:00:00+01:00,56.6,88.59,MEDIUM
+R01215,Hall ventilation and HVAC,hvac,2026-11-22T07:00:00+01:00,104.4,88.59,MEDIUM
+R01216,Wastewater treatment,utility,2026-11-22T07:00:00+01:00,50.0,88.59,MEDIUM
+R01218,Compressed air station,compressor,2026-11-22T08:00:00+01:00,173.6,118.86,HIGH
+R01219,Chiller with cold storage,cooling,2026-11-22T08:00:00+01:00,181.4,118.86,HIGH
+R01221,Paint shop dryer,process_heat,2026-11-22T08:00:00+01:00,56.8,118.86,HIGH
+R01223,Hall ventilation and HVAC,hvac,2026-11-22T08:00:00+01:00,110.5,118.86,HIGH
+R01224,Wastewater treatment,utility,2026-11-22T08:00:00+01:00,56.4,118.86,HIGH
+R01226,Compressed air station,compressor,2026-11-22T09:00:00+01:00,166.8,93.81,MEDIUM
+R01227,Chiller with cold storage,cooling,2026-11-22T09:00:00+01:00,176.6,93.81,MEDIUM
+R01229,Paint shop dryer,process_heat,2026-11-22T09:00:00+01:00,62.5,93.81,MEDIUM
+R01231,Hall ventilation and HVAC,hvac,2026-11-22T09:00:00+01:00,96.5,93.81,MEDIUM
+R01232,Wastewater treatment,utility,2026-11-22T09:00:00+01:00,53.8,93.81,MEDIUM
+R01234,Compressed air station,compressor,2026-11-22T10:00:00+01:00,169.2,64.59,MEDIUM
+R01235,Chiller with cold storage,cooling,2026-11-22T10:00:00+01:00,180.6,64.59,MEDIUM
+R01237,Paint shop dryer,process_heat,2026-11-22T10:00:00+01:00,62.7,64.59,MEDIUM
+R01239,Hall ventilation and HVAC,hvac,2026-11-22T10:00:00+01:00,103.4,64.59,MEDIUM
+R01240,Wastewater treatment,utility,2026-11-22T10:00:00+01:00,55.9,64.59,MEDIUM
+R01242,Compressed air station,compressor,2026-11-22T11:00:00+01:00,167.9,40.76,LOW
+R01243,Chiller with cold storage,cooling,2026-11-22T11:00:00+01:00,190.5,40.76,LOW
+R01245,Paint shop dryer,process_heat,2026-11-22T11:00:00+01:00,61.2,40.76,LOW
+R01247,Hall ventilation and HVAC,hvac,2026-11-22T11:00:00+01:00,96.9,40.76,LOW
+R01248,Wastewater treatment,utility,2026-11-22T11:00:00+01:00,52.8,40.76,LOW
+R01250,Compressed air station,compressor,2026-11-22T12:00:00+01:00,181.8,9.27,LOW
+R01251,Chiller with cold storage,cooling,2026-11-22T12:00:00+01:00,180.4,9.27,LOW
+R01253,Paint shop dryer,process_heat,2026-11-22T12:00:00+01:00,61.8,9.27,LOW
+R01255,Hall ventilation and HVAC,hvac,2026-11-22T12:00:00+01:00,98.7,9.27,LOW
+R01256,Wastewater treatment,utility,2026-11-22T12:00:00+01:00,52.6,9.27,LOW
+R01258,Compressed air station,compressor,2026-11-22T13:00:00+01:00,164.0,-5.37,LOW
+R01259,Chiller with cold storage,cooling,2026-11-22T13:00:00+01:00,197.0,-5.37,LOW
+R01261,Paint shop dryer,process_heat,2026-11-22T13:00:00+01:00,61.1,-5.37,LOW
+R01263,Hall ventilation and HVAC,hvac,2026-11-22T13:00:00+01:00,99.8,-5.37,LOW
+R01264,Wastewater treatment,utility,2026-11-22T13:00:00+01:00,53.4,-5.37,LOW
+R01266,Compressed air station,compressor,2026-11-22T14:00:00+01:00,166.9,-5.68,LOW
+R01267,Chiller with cold storage,cooling,2026-11-22T14:00:00+01:00,213.7,-5.68,LOW
+R01269,Paint shop dryer,process_heat,2026-11-22T14:00:00+01:00,59.6,-5.68,LOW
+R01271,Hall ventilation and HVAC,hvac,2026-11-22T14:00:00+01:00,100.5,-5.68,LOW
+R01272,Wastewater treatment,utility,2026-11-22T14:00:00+01:00,54.5,-5.68,LOW
+R01274,Compressed air station,compressor,2026-11-22T15:00:00+01:00,169.1,38.99,LOW
+R01275,Chiller with cold storage,cooling,2026-11-22T15:00:00+01:00,204.7,38.99,LOW
+R01277,Paint shop dryer,process_heat,2026-11-22T15:00:00+01:00,64.2,38.99,LOW
+R01279,Hall ventilation and HVAC,hvac,2026-11-22T15:00:00+01:00,109.2,38.99,LOW
+R01280,Wastewater treatment,utility,2026-11-22T15:00:00+01:00,53.6,38.99,LOW
+R01282,Compressed air station,compressor,2026-11-22T16:00:00+01:00,158.6,76.81,MEDIUM
+R01283,Chiller with cold storage,cooling,2026-11-22T16:00:00+01:00,227.5,76.81,MEDIUM
+R01285,Paint shop dryer,process_heat,2026-11-22T16:00:00+01:00,59.7,76.81,MEDIUM
+R01287,Hall ventilation and HVAC,hvac,2026-11-22T16:00:00+01:00,112.0,76.81,MEDIUM
+R01288,Wastewater treatment,utility,2026-11-22T16:00:00+01:00,52.6,76.81,MEDIUM
+R01290,Compressed air station,compressor,2026-11-22T17:00:00+01:00,160.8,96.02,MEDIUM
+R01291,Chiller with cold storage,cooling,2026-11-22T17:00:00+01:00,228.7,96.02,MEDIUM
+R01293,Paint shop dryer,process_heat,2026-11-22T17:00:00+01:00,60.4,96.02,MEDIUM
+R01295,Hall ventilation and HVAC,hvac,2026-11-22T17:00:00+01:00,100.7,96.02,MEDIUM
+R01296,Wastewater treatment,utility,2026-11-22T17:00:00+01:00,53.2,96.02,MEDIUM
+R01298,Compressed air station,compressor,2026-11-22T18:00:00+01:00,158.4,134.14,HIGH
+R01299,Chiller with cold storage,cooling,2026-11-22T18:00:00+01:00,240.8,134.14,HIGH
+R01301,Paint shop dryer,process_heat,2026-11-22T18:00:00+01:00,56.7,134.14,HIGH
+R01303,Hall ventilation and HVAC,hvac,2026-11-22T18:00:00+01:00,97.8,134.14,HIGH
+R01304,Wastewater treatment,utility,2026-11-22T18:00:00+01:00,48.4,134.14,HIGH
+R01306,Compressed air station,compressor,2026-11-22T19:00:00+01:00,152.7,140.5,HIGH
+R01307,Chiller with cold storage,cooling,2026-11-22T19:00:00+01:00,240.9,140.5,HIGH
+R01309,Paint shop dryer,process_heat,2026-11-22T19:00:00+01:00,56.1,140.5,HIGH
+R01311,Hall ventilation and HVAC,hvac,2026-11-22T19:00:00+01:00,94.2,140.5,HIGH
+R01312,Wastewater treatment,utility,2026-11-22T19:00:00+01:00,53.9,140.5,HIGH
+R01314,Compressed air station,compressor,2026-11-22T20:00:00+01:00,163.2,110.09,HIGH
+R01315,Chiller with cold storage,cooling,2026-11-22T20:00:00+01:00,239.8,110.09,HIGH
+R01317,Paint shop dryer,process_heat,2026-11-22T20:00:00+01:00,59.2,110.09,HIGH
+R01319,Hall ventilation and HVAC,hvac,2026-11-22T20:00:00+01:00,99.8,110.09,HIGH
+R01320,Wastewater treatment,utility,2026-11-22T20:00:00+01:00,52.5,110.09,HIGH
+R01322,Compressed air station,compressor,2026-11-22T21:00:00+01:00,165.4,89.12,MEDIUM
+R01323,Chiller with cold storage,cooling,2026-11-22T21:00:00+01:00,221.8,89.12,MEDIUM
+R01325,Paint shop dryer,process_heat,2026-11-22T21:00:00+01:00,64.6,89.12,MEDIUM
+R01327,Hall ventilation and HVAC,hvac,2026-11-22T21:00:00+01:00,96.9,89.12,MEDIUM
+R01328,Wastewater treatment,utility,2026-11-22T21:00:00+01:00,52.8,89.12,MEDIUM
+R01330,Compressed air station,compressor,2026-11-22T22:00:00+01:00,154.1,61.39,MEDIUM
+R01331,Chiller with cold storage,cooling,2026-11-22T22:00:00+01:00,232.2,61.39,MEDIUM
+R01333,Paint shop dryer,process_heat,2026-11-22T22:00:00+01:00,60.9,61.39,MEDIUM
+R01335,Hall ventilation and HVAC,hvac,2026-11-22T22:00:00+01:00,98.2,61.39,MEDIUM
+R01336,Wastewater treatment,utility,2026-11-22T22:00:00+01:00,50.0,61.39,MEDIUM
+R01338,Compressed air station,compressor,2026-11-22T23:00:00+01:00,166.6,68.01,MEDIUM
+R01339,Chiller with cold storage,cooling,2026-11-22T23:00:00+01:00,227.2,68.01,MEDIUM
+R01341,Paint shop dryer,process_heat,2026-11-22T23:00:00+01:00,56.7,68.01,MEDIUM
+R01343,Hall ventilation and HVAC,hvac,2026-11-22T23:00:00+01:00,97.3,68.01,MEDIUM
+R01344,Wastewater treatment,utility,2026-11-22T23:00:00+01:00,52.1,68.01,MEDIUM
