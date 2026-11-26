@@ -1,11 +1,12 @@
-import { asc, desc, type SQL } from 'drizzle-orm';
+import { asc, desc, sum, type SQL } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import { energyReadings, type EnergyReading } from '../db/schema';
-import type { ReadingsQuery } from './readings.schemas';
+import type { HourlyReading, ReadingsQuery } from './readings.schemas';
 
 export interface ReadingsRepository {
   findPage(query: ReadingsQuery): Promise<EnergyReading[]>;
   count(): Promise<number>;
+  findHours(): Promise<HourlyReading[]>;
 }
 
 function buildSortOrder(query: ReadingsQuery): SQL {
@@ -31,5 +32,18 @@ export function createReadingsRepository(database: Database): ReadingsRepository
     return database.$count(energyReadings);
   }
 
-  return { findPage, count };
+  async function findHours(): Promise<HourlyReading[]> {
+    return database
+      .select({
+        hour: energyReadings.measuredAt,
+        totalEnergyKwh: sum(energyReadings.energyKwh).mapWith(Number),
+        priceEurMwh: energyReadings.priceEurMwh,
+        priceLevel: energyReadings.priceLevel,
+      })
+      .from(energyReadings)
+      .groupBy(energyReadings.measuredAt, energyReadings.priceEurMwh, energyReadings.priceLevel)
+      .orderBy(asc(energyReadings.measuredAt));
+  }
+
+  return { findPage, count, findHours };
 }

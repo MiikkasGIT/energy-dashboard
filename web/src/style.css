@@ -1,1 +1,16 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource/instrument-serif/400-italic.css';
+
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, serif;
+  --color-page: #0d0d0f;
+  --color-module: #1a1a1d;
+  --color-brand: #3b82f7;
+  --color-good: #34c759;
+  --color-bad: #ff453a;
+  --color-neutral: #aeaeb2;
+  /* A stronger curve than the built-in ease-out, used by every ease-out class. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}

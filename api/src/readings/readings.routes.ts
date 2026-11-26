@@ -1,8 +1,8 @@
 import type { FastifyInstance } from 'fastify';
 import type { Database } from '../db/client';
 import { createReadingsRepository } from './readings.repository';
-import { readingsQuerySchema, type ReadingsPage } from './readings.schemas';
-import { getReadingsPage } from './readings.service';
+import { readingsQuerySchema, type HourlyReadings, type ReadingsPage } from './readings.schemas';
+import { getHourlyReadings, getReadingsPage } from './readings.service';
 
 export interface ReadingsRoutesOptions {
   database: Database;
@@ -18,5 +18,9 @@ export async function readingsRoutes(
     // An invalid query throws a ZodError, the central error handler turns it into a 400.
     const query = readingsQuerySchema.parse(request.query);
     return getReadingsPage(repository, query);
+  });
+
+  app.get('/api/readings/hourly', async (): Promise<HourlyReadings> => {
+    return getHourlyReadings(repository);
   });
 }

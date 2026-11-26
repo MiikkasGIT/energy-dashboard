@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fetchReadings } from '../src/readings/readings.api';
+import { fetchHourlyReadings, fetchReadings } from '../src/readings/readings.api';
 import type { ReadingsQuery } from '../src/readings/readings.types';
 
 const query: ReadingsQuery = { page: 2, size: 10, sortBy: 'energyKwh', direction: 'desc' };
@@ -59,5 +59,40 @@ describe('fetchReadings', () => {
     mockFetch(Response.json({ message: 'Internal server error' }, { status: 500 }));
 
     await expect(fetchReadings(query)).rejects.toThrow('status 500');
+  });
+});
+
+const hourlyReadingsJson = {
+  hours: [
+    {
+      hour: '2026-11-15T23:00:00.000Z',
+      totalEnergyKwh: 626.9,
+      priceEurMwh: 87.54,
+      priceLevel: 'MEDIUM',
+    },
+  ],
+  summary: { totalEnergyMwh: 0.6269, averagePricePaidEurMwh: 87.54, highPriceEnergyShare: 0 },
+};
+
+describe('fetchHourlyReadings', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('returns the hours with the hour as a Date and the summary', async () => {
+    const fetchMock = mockFetch(Response.json(hourlyReadingsJson));
+
+    const hourlyReadings = await fetchHourlyReadings();
+
+    expect(fetchMock).toHaveBeenCalledWith('/api/readings/hourly');
+    expect(hourlyReadings.hours[0]?.hour).toEqual(new Date('2026-11-15T23:00:00.000Z'));
+    expect(hourlyReadings.hours[0]?.totalEnergyKwh).toBe(626.9);
+    expect(hourlyReadings.summary).toEqual(hourlyReadingsJson.summary);
+  });
+
+  it('throws when the server answers with an error', async () => {
+    mockFetch(Response.json({ message: 'Internal server error' }, { status: 500 }));
+
+    await expect(fetchHourlyReadings()).rejects.toThrow('status 500');
   });
 });

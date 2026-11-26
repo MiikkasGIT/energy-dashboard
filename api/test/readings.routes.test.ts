@@ -19,6 +19,20 @@ interface ReadingJson {
   priceLevel: string;
 }
 
+interface HourlyReadingsJson {
+  hours: {
+    hour: string;
+    totalEnergyKwh: number;
+    priceEurMwh: number;
+    priceLevel: string;
+  }[];
+  summary: {
+    totalEnergyMwh: number;
+    averagePricePaidEurMwh: number;
+    highPriceEnergyShare: number;
+  };
+}
+
 interface ReadingsPageJson {
   content: ReadingJson[];
   totalElements: number;
@@ -156,5 +170,51 @@ describe('GET /api/readings', () => {
 
     expect(response.statusCode).toBe(400);
     expect(response.json()).toEqual({ message: 'Invalid request parameters' });
+  });
+});
+
+describe('GET /api/readings/hourly', () => {
+  let connection: DatabaseConnection;
+  let app: FastifyInstance;
+  let hourlyReadings: HourlyReadingsJson;
+
+  beforeAll(async () => {
+    connection = await connectToTestDatabase();
+    await deleteAllReadings(connection);
+    await loadReadings(connection.database, REAL_CSV);
+    app = buildApp({ database: connection.database, logger: false });
+    await app.ready();
+
+    const response = await app.inject({ method: 'GET', url: '/api/readings/hourly' });
+    expect(response.statusCode).toBe(200);
+    hourlyReadings = response.json<HourlyReadingsJson>();
+  });
+
+  afterAll(async () => {
+    await app.close();
+    await deleteAllReadings(connection);
+    await connection.pool.end();
+  });
+
+  it('returns hours and summary directly', () => {
+    expect(Object.keys(hourlyReadings).sort()).toEqual(['hours', 'summary']);
+  });
+
+  it('returns one entry per hour of the week, oldest first', () => {
+    expect(hourlyReadings.hours).toHaveLength(168);
+    expect(hourlyReadings.hours[0]).toEqual({
+      hour: '2026-11-15T23:00:00.000Z',
+      totalEnergyKwh: 626.9,
+      priceEurMwh: 87.54,
+      priceLevel: 'MEDIUM',
+    });
+    expect(hourlyReadings.hours[1]?.hour).toBe('2026-11-16T00:00:00.000Z');
+    expect(hourlyReadings.hours[167]?.hour).toBe('2026-11-22T22:00:00.000Z');
+  });
+
+  it('returns the summary of the whole dataset', () => {
+    expect(hourlyReadings.summary.totalEnergyMwh).toBeCloseTo(382.0192, 4);
+    expect(hourlyReadings.summary.averagePricePaidEurMwh).toBeCloseTo(102.488, 3);
+    expect(hourlyReadings.summary.highPriceEnergyShare).toBeCloseTo(0.22607, 5);
   });
 });

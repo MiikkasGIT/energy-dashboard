@@ -1,8 +1,16 @@
-import type { Reading, ReadingsPage, ReadingsQuery } from './readings.types';
+import type {
+  HourlyReading,
+  HourlyReadings,
+  Reading,
+  ReadingsPage,
+  ReadingsQuery,
+} from './readings.types';
 
 // JSON has no date type, so the time arrives as an ISO string.
 type ReadingJson = Omit<Reading, 'measuredAt'> & { measuredAt: string };
 type ReadingsPageJson = Omit<ReadingsPage, 'content'> & { content: ReadingJson[] };
+type HourlyReadingJson = Omit<HourlyReading, 'hour'> & { hour: string };
+type HourlyReadingsJson = Omit<HourlyReadings, 'hours'> & { hours: HourlyReadingJson[] };
 
 function buildReadingsUrl(query: ReadingsQuery): string {
   const parameters = new URLSearchParams({
@@ -29,4 +37,21 @@ export async function fetchReadings(query: ReadingsQuery): Promise<ReadingsPage>
   }
   const pageJson: ReadingsPageJson = await response.json();
   return { ...pageJson, content: parseReadings(pageJson.content) };
+}
+
+function parseHours(hoursJson: HourlyReadingJson[]): HourlyReading[] {
+  const hours: HourlyReading[] = [];
+  for (const hourJson of hoursJson) {
+    hours.push({ ...hourJson, hour: new Date(hourJson.hour) });
+  }
+  return hours;
+}
+
+export async function fetchHourlyReadings(): Promise<HourlyReadings> {
+  const response = await fetch('/api/readings/hourly');
+  if (!response.ok) {
+    throw new Error(`Loading hourly readings failed with status ${response.status}`);
+  }
+  const hourlyReadingsJson: HourlyReadingsJson = await response.json();
+  return { ...hourlyReadingsJson, hours: parseHours(hourlyReadingsJson.hours) };
 }

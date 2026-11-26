@@ -1,12 +1,7 @@
-import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { mount, type VueWrapper } from '@vue/test-utils';
+import { describe, expect, it } from 'vitest';
 import ReadingsTable from '../src/readings/ReadingsTable.vue';
-import { fetchReadings } from '../src/readings/readings.api';
 import type { ReadingsPage } from '../src/readings/readings.types';
-
-vi.mock('../src/readings/readings.api');
-
-const fetchReadingsMock = vi.mocked(fetchReadings);
 
 const firstPage: ReadingsPage = {
   content: [
@@ -37,6 +32,16 @@ const firstPage: ReadingsPage = {
   size: 10,
 };
 
+type TableProps = InstanceType<typeof ReadingsTable>['$props'];
+
+const loadedProps: TableProps = {
+  readingsPage: firstPage,
+  sortBy: 'measuredAt',
+  direction: 'asc',
+  isLoading: false,
+  hasError: false,
+};
+
 function findButton(wrapper: VueWrapper, label: string): ReturnType<VueWrapper['find']> {
   const buttons = wrapper.findAll('button');
   for (const button of buttons) {
@@ -47,119 +52,83 @@ function findButton(wrapper: VueWrapper, label: string): ReturnType<VueWrapper['
   throw new Error(`Button "${label}" not found`);
 }
 
-async function mountLoadedTable(): Promise<VueWrapper> {
-  const wrapper = mount(ReadingsTable);
-  await flushPromises();
-  return wrapper;
-}
-
 describe('ReadingsTable', () => {
-  beforeEach(() => {
-    fetchReadingsMock.mockReset();
-    fetchReadingsMock.mockResolvedValue(firstPage);
-    vi.spyOn(console, 'error').mockImplementation(() => {});
-  });
-
-  it('shows a loading text until the first page has arrived', async () => {
-    const wrapper = mount(ReadingsTable);
-    await wrapper.vm.$nextTick();
+  it('shows a loading text until the first page has arrived', () => {
+    const wrapper = mount(ReadingsTable, {
+      props: { ...loadedProps, readingsPage: null, isLoading: true },
+    });
 
     expect(wrapper.text()).toContain('Loading readings');
     expect(wrapper.find('table').exists()).toBe(false);
-
-    await flushPromises();
-
-    expect(wrapper.text()).not.toContain('Loading readings');
-    expect(wrapper.find('table').exists()).toBe(true);
   });
 
-  it('loads the first page sorted by time', async () => {
-    await mountLoadedTable();
-
-    expect(fetchReadingsMock).toHaveBeenCalledWith({
-      page: 0,
-      size: 10,
-      sortBy: 'measuredAt',
-      direction: 'asc',
-    });
-  });
-
-  it('shows one row per reading with formatted values and a badge', async () => {
-    const wrapper = await mountLoadedTable();
+  it('shows one row per reading with formatted values and a badge', () => {
+    const wrapper = mount(ReadingsTable, { props: loadedProps });
 
     const rows = wrapper.findAll('tbody tr');
     expect(rows).toHaveLength(2);
 
     const cells = rows[0]!.findAll('td');
     expect(cells[0]!.text()).toBe('Compressed air station');
-    expect(cells[1]!.text()).toBe('compressor');
+    expect(cells[1]!.text()).toBe('Compressor');
     expect(cells[2]!.text()).toContain('2026');
     expect(cells[3]!.text()).toBe('169.0');
     expect(cells[4]!.text()).toBe('87.50');
     expect(cells[5]!.find('span').text()).toBe('MEDIUM');
-    expect(cells[5]!.find('span').classes()).toContain('bg-amber-100');
-    expect(rows[1]!.findAll('td')[5]!.find('span').classes()).toContain('bg-red-100');
+    expect(cells[5]!.find('span').classes()).toContain('bg-neutral/15');
+    expect(rows[1]!.findAll('td')[5]!.find('span').classes()).toContain('bg-bad/15');
   });
 
-  it('sorts ascending on the first click on a header and descending on the second', async () => {
-    const wrapper = await mountLoadedTable();
-
-    await findButton(wrapper, 'Energy (kWh)').trigger('click');
-    expect(fetchReadingsMock).toHaveBeenLastCalledWith({
-      page: 0,
-      size: 10,
-      sortBy: 'energyKwh',
-      direction: 'asc',
+  it('marks the sorted column', () => {
+    const wrapper = mount(ReadingsTable, {
+      props: { ...loadedProps, sortBy: 'energyKwh', direction: 'desc' },
     });
 
-    await findButton(wrapper, 'Energy (kWh)').trigger('click');
-    expect(fetchReadingsMock).toHaveBeenLastCalledWith({
-      page: 0,
-      size: 10,
-      sortBy: 'energyKwh',
-      direction: 'desc',
-    });
-    expect(wrapper.findAll('th')[3]!.attributes('aria-sort')).toBe('descending');
+    const headers = wrapper.findAll('th');
+    expect(headers[3]!.attributes('aria-sort')).toBe('descending');
+    expect(headers[3]!.find('svg').classes()).toContain('rotate-180');
+    expect(headers[0]!.attributes('aria-sort')).toBe('none');
+    expect(headers[0]!.find('svg').exists()).toBe(false);
   });
 
-  it('moves between pages and goes back to the first page when the sorting changes', async () => {
-    const wrapper = await mountLoadedTable();
+  it('emits the field of the clicked column header', async () => {
+    const wrapper = mount(ReadingsTable, { props: loadedProps });
 
-    expect(findButton(wrapper, 'Previous').attributes('disabled')).toBeDefined();
+    await findButton(wrapper, 'Energy (kWh)').trigger('click');
 
+    expect(wrapper.emitted('sort')).toEqual([['energyKwh']]);
+  });
+
+  it('emits when a pagination button is clicked', async () => {
+    const wrapper = mount(ReadingsTable, {
+      props: { ...loadedProps, readingsPage: { ...firstPage, page: 1 } },
+    });
+
+    await findButton(wrapper, 'Previous').trigger('click');
     await findButton(wrapper, 'Next').trigger('click');
-    expect(fetchReadingsMock).toHaveBeenLastCalledWith({
-      page: 1,
-      size: 10,
-      sortBy: 'measuredAt',
-      direction: 'asc',
-    });
 
-    await findButton(wrapper, 'Asset').trigger('click');
-    expect(fetchReadingsMock).toHaveBeenLastCalledWith({
-      page: 0,
-      size: 10,
-      sortBy: 'asset',
-      direction: 'asc',
-    });
+    expect(wrapper.emitted('previousPage')).toHaveLength(1);
+    expect(wrapper.emitted('nextPage')).toHaveLength(1);
+    expect(wrapper.text()).toContain('Page 2 of 3');
   });
 
-  it('disables "Next" on the last page', async () => {
-    fetchReadingsMock.mockResolvedValue({ ...firstPage, totalPages: 1 });
+  it('disables "Previous" on the first page and "Next" on the last page', () => {
+    const firstPageWrapper = mount(ReadingsTable, { props: loadedProps });
+    const lastPageWrapper = mount(ReadingsTable, {
+      props: { ...loadedProps, readingsPage: { ...firstPage, page: 2 } },
+    });
 
-    const wrapper = await mountLoadedTable();
-
-    expect(findButton(wrapper, 'Next').attributes('disabled')).toBeDefined();
-    expect(wrapper.text()).toContain('Page 1 of 1');
+    expect(findButton(firstPageWrapper, 'Previous').attributes('disabled')).toBeDefined();
+    expect(findButton(firstPageWrapper, 'Next').attributes('disabled')).toBeUndefined();
+    expect(findButton(lastPageWrapper, 'Next').attributes('disabled')).toBeDefined();
   });
 
-  it('shows a neutral message when loading fails', async () => {
-    fetchReadingsMock.mockRejectedValue(new Error('Loading readings failed with status 500'));
-
-    const wrapper = await mountLoadedTable();
+  it('shows a neutral message when loading failed', () => {
+    const wrapper = mount(ReadingsTable, {
+      props: { ...loadedProps, readingsPage: null, hasError: true },
+    });
 
     expect(wrapper.find('[role="alert"]').text()).toContain('could not be loaded');
-    expect(wrapper.text()).not.toContain('status 500');
     expect(wrapper.find('table').exists()).toBe(false);
   });
 });

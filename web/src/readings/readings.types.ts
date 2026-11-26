@@ -30,3 +30,22 @@ export interface ReadingsQuery {
   sortBy: SortField;
   direction: SortDirection;
 }
+
+export interface HourlyReading {
+  hour: Date;
+  totalEnergyKwh: number;
+  priceEurMwh: number;
+  priceLevel: PriceLevel;
+}
+
+export interface ReadingsSummary {
+  totalEnergyMwh: number;
+  averagePricePaidEurMwh: number;
+  /** Share of the total energy that was used in HIGH price hours, between 0 and 1. */
+  highPriceEnergyShare: number;
+}
+
+export interface HourlyReadings {
+  hours: HourlyReading[];
+  summary: ReadingsSummary;
+}

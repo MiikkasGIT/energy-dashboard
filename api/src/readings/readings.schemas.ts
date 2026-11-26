@@ -28,3 +28,22 @@ export interface ReadingsPage {
   page: number;
   size: number;
 }
+
+/** All readings of one hour added up. Price and price level are the same for every asset in an hour. */
+export type HourlyReading = Pick<EnergyReading, 'priceEurMwh' | 'priceLevel'> & {
+  hour: Date;
+  totalEnergyKwh: number;
+};
+
+export interface ReadingsSummary {
+  totalEnergyMwh: number;
+  /** Energy-weighted average price: total cost divided by total energy. */
+  averagePricePaidEurMwh: number;
+  /** Share of the total energy that was used in HIGH price hours, between 0 and 1. */
+  highPriceEnergyShare: number;
+}
+
+export interface HourlyReadings {
+  hours: HourlyReading[];
+  summary: ReadingsSummary;
+}
