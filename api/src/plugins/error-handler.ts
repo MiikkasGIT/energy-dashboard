@@ -5,13 +5,11 @@ import { ZodError } from 'zod';
 const FIRST_CLIENT_ERROR_STATUS = 400;
 const FIRST_SERVER_ERROR_STATUS = 500;
 
-function isClientError(error: FastifyError): boolean {
-  if (typeof error.statusCode !== 'number') {
+function isClientErrorStatus(statusCode: number | undefined): statusCode is number {
+  if (statusCode === undefined) {
     return false;
   }
-  return (
-    error.statusCode >= FIRST_CLIENT_ERROR_STATUS && error.statusCode < FIRST_SERVER_ERROR_STATUS
-  );
+  return statusCode >= FIRST_CLIENT_ERROR_STATUS && statusCode < FIRST_SERVER_ERROR_STATUS;
 }
 
 /**
@@ -25,9 +23,10 @@ function handleError(error: FastifyError, request: FastifyRequest, reply: Fastif
     return;
   }
 
-  if (isClientError(error)) {
+  const statusCode = error.statusCode;
+  if (isClientErrorStatus(statusCode)) {
     request.log.info({ err: error }, 'Request rejected');
-    reply.status(error.statusCode ?? 400).send({ message: 'Request could not be processed' });
+    reply.status(statusCode).send({ message: 'Request could not be processed' });
     return;
   }
 
