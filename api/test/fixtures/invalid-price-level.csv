@@ -1,0 +1,3 @@
+readingId,asset,assetType,timestamp,energyKwh,priceEurMwh,priceLevel
+T00001,Compressed air station,compressor,2026-11-16T00:00:00+01:00,169.1,87.54,MEDIUM
+T00002,Chiller with cold storage,cooling,2026-11-16T01:00:00+01:00,241.3,87.54,EXTREME
