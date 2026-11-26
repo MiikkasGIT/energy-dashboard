@@ -1,6 +1,8 @@
 services:
   postgres:
-    image: postgres:19-alpine
+    # Debian image on purpose: it has the en_US collation, so text sorts the way people expect
+    # ("Chiller" before "CNC"). The alpine image only sorts by byte value.
+    image: postgres:19
     environment:
       POSTGRES_USER: energy
       POSTGRES_PASSWORD: energy
