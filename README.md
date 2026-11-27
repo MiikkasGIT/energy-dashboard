@@ -16,7 +16,7 @@ npm run dev
 ```
 
 Then open http://localhost:5173. The API listens on http://localhost:3000, for example
-`GET /api/readings/by-asset?range=7d&sortBy=totalEnergyKwh&direction=desc`.
+`GET /api/readings/by-asset?range=7d&sortBy=totalEnergyMwh&direction=desc`.
 
 ## Check
 

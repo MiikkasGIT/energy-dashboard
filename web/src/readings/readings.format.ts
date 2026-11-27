@@ -63,31 +63,3 @@ export function formatShare(share: number): string {
 export function formatPercentagePoints(shareDifference: number): string {
   return `${percentagePointsFormat.format(shareDifference * 100)} pp`;
 }
-
-/** The digits before the first thousands separator of a whole number, shown in the primary text colour. */
-export function thousandsPart(formattedValue: string): string {
-  const separatorIndex = formattedValue.indexOf(',');
-  if (separatorIndex === -1) {
-    return formattedValue;
-  }
-  return formattedValue.slice(0, separatorIndex);
-}
-
-/** The first thousands separator and everything after it, shown in the secondary text colour. */
-export function belowThousandsPart(formattedValue: string): string {
-  const separatorIndex = formattedValue.indexOf(',');
-  if (separatorIndex === -1) {
-    return '';
-  }
-  return formattedValue.slice(separatorIndex);
-}
-
-/** The digits before the decimal point of a formatted number, shown in the primary text colour. */
-export function integerPart(formattedValue: string): string {
-  return formattedValue.slice(0, formattedValue.indexOf('.'));
-}
-
-/** The decimal point and everything after it, shown in the secondary text colour. */
-export function decimalPart(formattedValue: string): string {
-  return formattedValue.slice(formattedValue.indexOf('.'));
-}

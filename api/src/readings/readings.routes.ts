@@ -1,10 +1,13 @@
+import type { ZodTypeProvider } from '@fastify/type-provider-zod';
 import type { FastifyInstance } from 'fastify';
 import type { Database } from '../db/client';
+import { InvalidRequestParametersError } from '../plugins/error-handler';
 import { createReadingsRepository } from './readings.repository';
 import {
   assetsQuerySchema,
-  createAssetQuerySchema,
-  rangeQuerySchema,
+  energyByAssetSchema,
+  hourlyQuerySchema,
+  hourlyReadingsSchema,
   type AssetEnergyShare,
   type AssetFilter,
   type HourlyReadings,
@@ -20,21 +23,34 @@ export async function readingsRoutes(
   options: ReadingsRoutesOptions,
 ): Promise<void> {
   const repository = createReadingsRepository(options.database);
+  // The schemas of a route validate the query, type the handler and serialize the response.
+  const typedApp = app.withTypeProvider<ZodTypeProvider>();
 
-  async function parseAsset(requestQuery: unknown): Promise<AssetFilter> {
+  /** Only the names of the assets that have readings are valid. */
+  async function checkAssetExists(asset: AssetFilter): Promise<void> {
+    if (asset === undefined) {
+      return;
+    }
     const assetNames = await repository.findAssetNames();
-    return createAssetQuerySchema(assetNames).parse(requestQuery).asset;
+    if (!assetNames.includes(asset)) {
+      throw new InvalidRequestParametersError();
+    }
   }
 
-  app.get('/api/readings/hourly', async (request): Promise<HourlyReadings> => {
-    // An invalid query throws a ZodError, the central error handler turns it into a 400.
-    const query = rangeQuerySchema.parse(request.query);
-    const asset = await parseAsset(request.query);
-    return getHourlyReadings(repository, query.range, asset);
-  });
+  typedApp.get(
+    '/api/readings/hourly',
+    { schema: { querystring: hourlyQuerySchema, response: { 200: hourlyReadingsSchema } } },
+    async (request): Promise<HourlyReadings> => {
+      await checkAssetExists(request.query.asset);
+      return getHourlyReadings(repository, request.query.range, request.query.asset);
+    },
+  );
 
-  app.get('/api/readings/by-asset', async (request): Promise<AssetEnergyShare[]> => {
-    const query = assetsQuerySchema.parse(request.query);
-    return getEnergyByAsset(repository, query);
-  });
+  typedApp.get(
+    '/api/readings/by-asset',
+    { schema: { querystring: assetsQuerySchema, response: { 200: energyByAssetSchema } } },
+    async (request): Promise<AssetEnergyShare[]> => {
+      return getEnergyByAsset(repository, request.query);
+    },
+  );
 }

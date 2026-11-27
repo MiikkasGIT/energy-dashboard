@@ -5,16 +5,13 @@ interface Props {
   isFlush?: boolean;
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  title: undefined,
-  isFlush: false,
-});
+const { title = undefined, isFlush = false } = defineProps<Props>();
 
 function bodyClass(): string {
-  if (props.isFlush) {
+  if (isFlush) {
     return '';
   }
-  if (props.title === undefined) {
+  if (title === undefined) {
     return 'p-4 sm:p-6';
   }
   return 'px-4 pb-4 sm:px-6 sm:pb-6';

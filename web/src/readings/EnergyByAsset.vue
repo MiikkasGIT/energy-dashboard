@@ -1,16 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import BaseCard from '../components/BaseCard.vue';
-import {
-  belowThousandsPart,
-  decimalPart,
-  formatAssetType,
-  formatEnergy,
-  formatShare,
-  formatWholeNumber,
-  integerPart,
-  thousandsPart,
-} from './readings.format';
+import SplitNumber from '../components/SplitNumber.vue';
+import { formatAssetType, formatEnergy, formatShare, formatWholeNumber } from './readings.format';
 import type { AssetEnergyShare, AssetSortField, SortDirection } from './readings.types';
 
 interface Column {
@@ -59,7 +51,7 @@ const columns: Column[] = [
   },
   {
     label: 'Consumption (MWh)',
-    field: 'totalEnergyKwh',
+    field: 'totalEnergyMwh',
     isNumeric: true,
     cellClass: 'sm:w-[16%]',
     paddingClass: 'px-2 sm:px-4',
@@ -227,20 +219,16 @@ function barCellClass(asset: AssetEnergyShare): string {
               />
             </td>
             <td class="px-2 text-end whitespace-nowrap sm:px-4">
-              {{ integerPart(formatEnergy(asset.totalEnergyKwh / 1000))
-              }}<span class="text-white/60">{{
-                decimalPart(formatEnergy(asset.totalEnergyKwh / 1000))
-              }}</span>
+              <SplitNumber :formatted-value="formatEnergy(asset.totalEnergyMwh)" separator="." />
             </td>
             <td class="px-2 text-end whitespace-nowrap sm:px-4">
-              {{ integerPart(formatShare(asset.energyShare))
-              }}<span class="text-white/60">{{ decimalPart(formatShare(asset.energyShare)) }}</span>
+              <SplitNumber :formatted-value="formatShare(asset.energyShare)" separator="." />
             </td>
             <td class="ps-2 pe-4 text-end whitespace-nowrap sm:ps-4 sm:pe-6">
-              {{ thousandsPart(formatWholeNumber(asset.highPriceCostEur))
-              }}<span class="text-white/60">{{
-                belowThousandsPart(formatWholeNumber(asset.highPriceCostEur))
-              }}</span>
+              <SplitNumber
+                :formatted-value="formatWholeNumber(asset.highPriceCostEur)"
+                separator=","
+              />
             </td>
           </tr>
         </tbody>

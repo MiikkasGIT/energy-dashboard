@@ -7,6 +7,8 @@ function mockFetch(response: Response): ReturnType<typeof vi.fn> {
   return fetchMock;
 }
 
+const signal = new AbortController().signal;
+
 const hourlyReadingsJson = {
   period: { start: '2026-11-15T23:00:00.000Z', end: '2026-11-22T22:00:00.000Z' },
   workdayProfile: [
@@ -34,9 +36,9 @@ describe('fetchHourlyReadings', () => {
   it('asks for the range and returns the period as Dates with the rest unchanged', async () => {
     const fetchMock = mockFetch(Response.json(hourlyReadingsJson));
 
-    const hourlyReadings = await fetchHourlyReadings('7d', null);
+    const hourlyReadings = await fetchHourlyReadings('7d', null, signal);
 
-    expect(fetchMock).toHaveBeenCalledWith('/api/readings/hourly?range=7d');
+    expect(fetchMock).toHaveBeenCalledWith('/api/readings/hourly?range=7d', { signal });
     expect(hourlyReadings.period).toEqual({
       start: new Date('2026-11-15T23:00:00.000Z'),
       end: new Date('2026-11-22T22:00:00.000Z'),
@@ -49,15 +51,17 @@ describe('fetchHourlyReadings', () => {
   it('asks for the selected asset only', async () => {
     const fetchMock = mockFetch(Response.json(hourlyReadingsJson));
 
-    await fetchHourlyReadings('7d', 'Paint shop dryer');
+    await fetchHourlyReadings('7d', 'Paint shop dryer', signal);
 
-    expect(fetchMock).toHaveBeenCalledWith('/api/readings/hourly?range=7d&asset=Paint+shop+dryer');
+    expect(fetchMock).toHaveBeenCalledWith('/api/readings/hourly?range=7d&asset=Paint+shop+dryer', {
+      signal,
+    });
   });
 
   it('throws when the server answers with an error', async () => {
     mockFetch(Response.json({ message: 'Internal server error' }, { status: 500 }));
 
-    await expect(fetchHourlyReadings('7d', null)).rejects.toThrow('status 500');
+    await expect(fetchHourlyReadings('7d', null, signal)).rejects.toThrow('status 500');
   });
 });
 
@@ -71,17 +75,18 @@ describe('fetchEnergyByAsset', () => {
       {
         asset: 'Paint shop dryer',
         assetType: 'process_heat',
-        totalEnergyKwh: 68308.3,
+        totalEnergyMwh: 68.3083,
         highPriceCostEur: 0,
         energyShare: 1,
       },
     ];
     const fetchMock = mockFetch(Response.json(assetsJson));
 
-    const assets = await fetchEnergyByAsset('all', 'highPriceCostEur', 'asc');
+    const assets = await fetchEnergyByAsset('all', 'highPriceCostEur', 'asc', signal);
 
     expect(fetchMock).toHaveBeenCalledWith(
       '/api/readings/by-asset?range=all&sortBy=highPriceCostEur&direction=asc',
+      { signal },
     );
     expect(assets).toEqual(assetsJson);
   });
@@ -89,6 +94,8 @@ describe('fetchEnergyByAsset', () => {
   it('throws when the server answers with an error', async () => {
     mockFetch(Response.json({ message: 'Internal server error' }, { status: 500 }));
 
-    await expect(fetchEnergyByAsset('all', 'totalEnergyKwh', 'desc')).rejects.toThrow('status 500');
+    await expect(fetchEnergyByAsset('all', 'totalEnergyMwh', 'desc', signal)).rejects.toThrow(
+      'status 500',
+    );
   });
 });

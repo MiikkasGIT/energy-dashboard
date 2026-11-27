@@ -85,12 +85,25 @@ async function getWindow(
   return calculateWindow(range, dataPeriod);
 }
 
-/** What the energy of one hour cost at the day-ahead price of that hour. */
+/**
+ * What the energy of one hour cost at the day-ahead price of that hour. The same formula as the
+ * SQL cost expression in the repository. Change both together.
+ */
 function calculateCostEur(hour: HourlyReading): number {
   return (hour.totalEnergyKwh / KWH_PER_MWH) * hour.priceEurMwh;
 }
 
 export function summarizeHours(hours: HourlyReading[]): ReadingsSummary {
+  // Without hours there is nothing to divide by. An asset can have no readings in a period.
+  if (hours.length === 0) {
+    return {
+      totalEnergyMwh: 0,
+      averagePricePaidEurMwh: 0,
+      highPriceEnergyShare: 0,
+      highPriceCostShare: 0,
+    };
+  }
+
   let totalEnergyKwh = 0;
   let highPriceEnergyKwh = 0;
   let totalCostEur = 0;
@@ -224,16 +237,16 @@ export async function getHourlyReadings(
 }
 
 export function addEnergyShares(assets: AssetEnergy[]): AssetEnergyShare[] {
-  let totalEnergyKwh = 0;
+  let totalEnergyMwh = 0;
   for (const asset of assets) {
-    totalEnergyKwh += asset.totalEnergyKwh;
+    totalEnergyMwh += asset.totalEnergyMwh;
   }
 
   const assetsWithShare: AssetEnergyShare[] = [];
   for (const asset of assets) {
     assetsWithShare.push({
       ...asset,
-      energyShare: asset.totalEnergyKwh / totalEnergyKwh,
+      energyShare: asset.totalEnergyMwh / totalEnergyMwh,
     });
   }
   return assetsWithShare;

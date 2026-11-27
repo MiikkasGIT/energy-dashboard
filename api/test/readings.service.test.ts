@@ -42,10 +42,10 @@ const assets: AssetEnergy[] = [
   {
     asset: 'Induction furnace 1',
     assetType: 'furnace',
-    totalEnergyKwh: 1500,
+    totalEnergyMwh: 1.5,
     highPriceCostEur: 45,
   },
-  { asset: 'Forklift charging', assetType: 'charging', totalEnergyKwh: 500, highPriceCostEur: 0 },
+  { asset: 'Forklift charging', assetType: 'charging', totalEnergyMwh: 0.5, highPriceCostEur: 0 },
 ];
 
 // Eight weeks of data, Mon 28 Sep 0:00 to Sun 22 Nov 23:00 in the local time of the plant.
@@ -147,6 +147,15 @@ describe('calculatePreviousWindow', () => {
 });
 
 describe('summarizeHours', () => {
+  it('returns zeros for an empty list', () => {
+    expect(summarizeHours([])).toEqual({
+      totalEnergyMwh: 0,
+      averagePricePaidEurMwh: 0,
+      highPriceEnergyShare: 0,
+      highPriceCostShare: 0,
+    });
+  });
+
   it('adds up the energy in MWh', () => {
     expect(summarizeHours(hours).totalEnergyMwh).toBe(2);
   });

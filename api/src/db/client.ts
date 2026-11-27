@@ -17,6 +17,11 @@ const MIGRATIONS_FOLDER = path.resolve(import.meta.dirname, '../../drizzle');
 
 export function connectToDatabase(connectionString: string): DatabaseConnection {
   const pool = new Pool({ connectionString });
+  // An idle connection that breaks, for example when the database restarts, emits 'error' on
+  // the pool. Without a listener that would end the process. The pool connects again by itself.
+  pool.on('error', (error: Error): void => {
+    console.error('Database connection failed', error);
+  });
   const database = drizzle({ client: pool, schema });
   return { database, pool };
 }

@@ -3,16 +3,14 @@ import type {
   AssetFilter,
   AssetSortField,
   HourlyReadings,
-  Period,
+  JsonOf,
   ReadingsRange,
   SortDirection,
 } from './readings.types';
 
-// JSON has no date type, so the times arrive as ISO strings.
-type PeriodJson = Record<keyof Period, string>;
-type HourlyReadingsJson = Omit<HourlyReadings, 'period'> & { period: PeriodJson };
+type HourlyReadingsJson = JsonOf<HourlyReadings>;
 
-function parsePeriod(periodJson: PeriodJson): Period {
+function parsePeriod(periodJson: HourlyReadingsJson['period']): HourlyReadings['period'] {
   return { start: new Date(periodJson.start), end: new Date(periodJson.end) };
 }
 
@@ -27,8 +25,9 @@ function buildHourlyReadingsUrl(range: ReadingsRange, asset: AssetFilter): strin
 export async function fetchHourlyReadings(
   range: ReadingsRange,
   asset: AssetFilter,
+  signal: AbortSignal,
 ): Promise<HourlyReadings> {
-  const response = await fetch(buildHourlyReadingsUrl(range, asset));
+  const response = await fetch(buildHourlyReadingsUrl(range, asset), { signal });
   if (!response.ok) {
     throw new Error(`Loading hourly readings failed with status ${response.status}`);
   }
@@ -40,9 +39,10 @@ export async function fetchEnergyByAsset(
   range: ReadingsRange,
   sortBy: AssetSortField,
   direction: SortDirection,
+  signal: AbortSignal,
 ): Promise<AssetEnergyShare[]> {
   const parameters = new URLSearchParams({ range, sortBy, direction });
-  const response = await fetch(`/api/readings/by-asset?${parameters.toString()}`);
+  const response = await fetch(`/api/readings/by-asset?${parameters.toString()}`, { signal });
   if (!response.ok) {
     throw new Error(`Loading energy by asset failed with status ${response.status}`);
   }

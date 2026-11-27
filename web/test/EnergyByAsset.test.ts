@@ -7,20 +7,20 @@ const assets: AssetEnergyShare[] = [
   {
     asset: 'Paint shop dryer',
     assetType: 'process_heat',
-    totalEnergyKwh: 68308.3,
+    totalEnergyMwh: 68.3083,
     highPriceCostEur: 2417.6,
     energyShare: 0.6,
   },
   {
     asset: 'Hall ventilation and HVAC',
     assetType: 'hvac',
-    totalEnergyKwh: 22769.4,
+    totalEnergyMwh: 22.7694,
     highPriceCostEur: 0,
     energyShare: 0.15,
   },
 ];
 
-const sorting = { sortBy: 'totalEnergyKwh', direction: 'desc' } as const;
+const sorting = { sortBy: 'totalEnergyMwh', direction: 'desc' } as const;
 
 function cellTexts(row: ReturnType<ReturnType<typeof mount>['find']>): string[] {
   const texts: string[] = [];
@@ -84,7 +84,7 @@ describe('EnergyByAsset', () => {
       await button.trigger('click');
     }
 
-    expect(wrapper.emitted('sort')).toEqual([['asset'], ['totalEnergyKwh'], ['highPriceCostEur']]);
+    expect(wrapper.emitted('sort')).toEqual([['asset'], ['totalEnergyMwh'], ['highPriceCostEur']]);
     expect(wrapper.emitted('select')).toBeUndefined();
   });
 

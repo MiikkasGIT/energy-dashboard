@@ -30,7 +30,7 @@ interface HourlyReadingsJson {
 interface AssetEnergyShareJson {
   asset: string;
   assetType: string;
-  totalEnergyKwh: number;
+  totalEnergyMwh: number;
   highPriceCostEur: number;
   energyShare: number;
 }
@@ -196,28 +196,28 @@ describe('GET /api/readings/by-asset', () => {
   it('returns one entry per asset for the last 7 days, the largest consumer first', () => {
     expect(assets).toHaveLength(8);
     for (let index = 1; index < assets.length; index += 1) {
-      expect(assets[index - 1]!.totalEnergyKwh).toBeGreaterThanOrEqual(
-        assets[index]!.totalEnergyKwh,
+      expect(assets[index - 1]!.totalEnergyMwh).toBeGreaterThanOrEqual(
+        assets[index]!.totalEnergyMwh,
       );
     }
   });
 
   it('returns the total energy and the share of every asset', () => {
-    let totalEnergyKwh = 0;
+    let totalEnergyMwh = 0;
     let totalShare = 0;
     for (const asset of assets) {
-      totalEnergyKwh += asset.totalEnergyKwh;
+      totalEnergyMwh += asset.totalEnergyMwh;
       totalShare += asset.energyShare;
     }
 
-    expect(totalEnergyKwh).toBeCloseTo(382019.2, 1);
+    expect(totalEnergyMwh).toBeCloseTo(382.0192, 4);
     expect(totalShare).toBeCloseTo(1, 10);
     expect(Object.keys(assets[0]!).sort()).toEqual([
       'asset',
       'assetType',
       'energyShare',
       'highPriceCostEur',
-      'totalEnergyKwh',
+      'totalEnergyMwh',
     ]);
   });
 
@@ -236,17 +236,17 @@ describe('GET /api/readings/by-asset', () => {
   });
 
   it.each([
-    ['7d', 382019.2],
-    ['28d', 1544191.9],
-    ['all', 3063891.2],
-  ])('adds up only the energy of the range %s', async (range, expectedTotalEnergyKwh) => {
+    ['7d', 382.0192],
+    ['28d', 1544.1919],
+    ['all', 3063.8912],
+  ])('adds up only the energy of the range %s', async (range, expectedTotalEnergyMwh) => {
     const assetsOfRange = await getAssets(`?range=${range}`);
 
-    let totalEnergyKwh = 0;
+    let totalEnergyMwh = 0;
     for (const asset of assetsOfRange) {
-      totalEnergyKwh += asset.totalEnergyKwh;
+      totalEnergyMwh += asset.totalEnergyMwh;
     }
-    expect(totalEnergyKwh).toBeCloseTo(expectedTotalEnergyKwh, 1);
+    expect(totalEnergyMwh).toBeCloseTo(expectedTotalEnergyMwh, 4);
   });
 
   it('ignores a given asset and still returns all assets', async () => {
@@ -256,7 +256,7 @@ describe('GET /api/readings/by-asset', () => {
   });
 
   it.each([
-    ['?sortBy=totalEnergyKwh', 'totalEnergyKwh'],
+    ['?sortBy=totalEnergyMwh', 'totalEnergyMwh'],
     ['?sortBy=highPriceCostEur', 'highPriceCostEur'],
   ] as const)('sorts %s descending when no direction is given', async (queryString, field) => {
     const sortedAssets = await getAssets(queryString);
@@ -267,7 +267,7 @@ describe('GET /api/readings/by-asset', () => {
     }
   });
 
-  it.each(['totalEnergyKwh', 'highPriceCostEur'] as const)(
+  it.each(['totalEnergyMwh', 'highPriceCostEur'] as const)(
     'sorts by %s in both directions',
     async (sortBy) => {
       const ascendingAssets = await getAssets(`?sortBy=${sortBy}&direction=asc`);
@@ -278,7 +278,17 @@ describe('GET /api/readings/by-asset', () => {
           ascendingAssets[index]![sortBy],
         );
       }
-      expect(descendingAssets).toEqual(ascendingAssets.toReversed());
+      // The shares are added up in the order of the rows, so their last digit depends on it.
+      // The order itself is what both directions have to agree on.
+      const ascendingNames: string[] = [];
+      for (const asset of ascendingAssets) {
+        ascendingNames.push(asset.asset);
+      }
+      const descendingNames: string[] = [];
+      for (const asset of descendingAssets) {
+        descendingNames.push(asset.asset);
+      }
+      expect(descendingNames).toEqual(ascendingNames.toReversed());
     },
   );
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, ref } from 'vue';
 import AssetFilterSelect from './readings/AssetFilterSelect.vue';
 import EnergyByAsset from './readings/EnergyByAsset.vue';
 import RangeSelector from './readings/RangeSelector.vue';
@@ -19,17 +19,12 @@ const range = ref<ReadingsRange>('7d');
 /** Drives the KPIs and the load profile. "Consumption by asset" always shows all assets. */
 const selectedAsset = ref<AssetFilter>(null);
 
-const {
-  hourlyReadings,
-  hasError: hasHourlyError,
-  loadHourlyReadings,
-} = useHourlyReadings(range, selectedAsset);
+const { hourlyReadings, hasError: hasHourlyError } = useHourlyReadings(range, selectedAsset);
 const {
   assets,
   hasError: hasAssetsError,
   sortBy,
   direction,
-  loadEnergyByAsset,
   sortByColumn,
 } = useEnergyByAsset(range);
 
@@ -86,11 +81,6 @@ const assetNames = computed((): string[] => {
   return names;
 });
 
-function loadEverything(): void {
-  void loadHourlyReadings();
-  void loadEnergyByAsset();
-}
-
 /** Clicking the selected asset again clears the filter. */
 function toggleAsset(asset: string): void {
   if (selectedAsset.value === asset) {
@@ -98,20 +88,15 @@ function toggleAsset(asset: string): void {
   } else {
     selectedAsset.value = asset;
   }
-  void loadHourlyReadings();
 }
 
 function selectAsset(asset: AssetFilter): void {
   selectedAsset.value = asset;
-  void loadHourlyReadings();
 }
 
 function selectRange(newRange: ReadingsRange): void {
   range.value = newRange;
-  loadEverything();
 }
-
-onMounted(loadEverything);
 </script>
 
 <template>

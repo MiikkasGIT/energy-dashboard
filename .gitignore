@@ -6,3 +6,8 @@ dist/
 *.log
 .DS_Store
 coverage/
+
+# Local agent tooling
+.agents/
+.claude/
+skills-lock.json

@@ -17,7 +17,8 @@ export interface ReadingsRepository {
   findAssets(window: TimeWindow, query: AssetsQuery): Promise<AssetEnergy[]>;
 }
 
-const assetTotalEnergyKwh = sum(energyReadings.energyKwh).mapWith(Number);
+const assetTotalEnergyMwh = sql`sum(${energyReadings.energyKwh}) / 1000`.mapWith(Number);
+// The cost is the same formula as calculateCostEur in the service. Change both together.
 // An asset that never ran in a HIGH price hour has no rows to add up, so the sum is null.
 const assetHighPriceCostEur =
   sql`coalesce(sum(${energyReadings.energyKwh} * ${energyReadings.priceEurMwh} / 1000) filter (where ${energyReadings.priceLevel} = 'HIGH'), 0)`.mapWith(
@@ -40,7 +41,7 @@ function findAssetSortColumn(sortBy: AssetsQuery['sortBy']): SQLWrapper {
   if (sortBy === 'highPriceCostEur') {
     return assetHighPriceCostEur;
   }
-  return assetTotalEnergyKwh;
+  return assetTotalEnergyMwh;
 }
 
 function buildAssetSortOrder(query: AssetsQuery): SQL {
@@ -95,7 +96,7 @@ export function createReadingsRepository(database: Database): ReadingsRepository
       .select({
         asset: energyReadings.asset,
         assetType: energyReadings.assetType,
-        totalEnergyKwh: assetTotalEnergyKwh,
+        totalEnergyMwh: assetTotalEnergyMwh,
         highPriceCostEur: assetHighPriceCostEur,
       })
       .from(energyReadings)
