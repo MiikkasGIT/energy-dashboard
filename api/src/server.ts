@@ -1,3 +1,4 @@
+import { attachDatabasePool } from '@vercel/functions';
 import type { FastifyInstance } from 'fastify';
 import { buildApp } from './app';
 import { connectToDatabase } from './db/client';
@@ -19,6 +20,8 @@ function closeOnShutdownSignals(app: FastifyInstance): void {
 async function startServer(): Promise<void> {
   const environment = readEnvironment(process.env);
   const connection = connectToDatabase(environment.DATABASE_URL);
+  // On Vercel this closes idle connections before an instance is suspended. It does nothing locally.
+  attachDatabasePool(connection.pool);
   const app = buildApp({ database: connection.database, logger: true });
   app.addHook('onClose', async (): Promise<void> => {
     await connection.pool.end();
