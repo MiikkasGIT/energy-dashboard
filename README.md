@@ -1,5 +1,7 @@
 # Energy dashboard
 
+Live: https://energy-dashboard-lac.vercel.app
+
 Shows the energy consumption and the day-ahead prices of an industrial plant: four KPIs, a weekday load profile and the consumption by asset, with an asset filter and a time range.
 The data is generated.
 
@@ -16,6 +18,8 @@ npm run dev
 ```
 
 Then open http://localhost:5173. The API listens on http://localhost:3000.
+
+For a hosted database, `DATABASE_URL=<connection string> npm run db:setup` runs the migrations and the CSV import once; `npm run dev` does this by itself for the local database.
 
 ## API
 
