@@ -1,15 +1,12 @@
 <script setup lang="ts">
 interface Props {
   title?: string;
-  /** A secondary line below the title. */
-  subtitle?: string;
   /** Content that brings its own padding, like a table, reaches the card border. */
   isFlush?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   title: undefined,
-  subtitle: undefined,
   isFlush: false,
 });
 
@@ -25,15 +22,14 @@ function bodyClass(): string {
 </script>
 
 <template>
-  <section class="overflow-hidden rounded-[20px] bg-module sm:rounded-3xl">
+  <section class="surface overflow-hidden rounded-[20px] sm:rounded-3xl">
     <header
       v-if="title !== undefined"
       class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 pt-4 pb-4 sm:px-6 sm:pt-6"
     >
-      <div>
-        <h2 class="text-[17px] font-semibold tracking-[-0.01em]">{{ title }}</h2>
-        <p v-if="subtitle !== undefined" class="text-[13px] text-white/60">{{ subtitle }}</p>
-      </div>
+      <h2 class="text-[1.0625rem] leading-[1.3] font-semibold tracking-[-0.01em] text-balance">
+        {{ title }}
+      </h2>
       <slot name="aside" />
     </header>
     <div :class="bodyClass()">

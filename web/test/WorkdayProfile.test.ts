@@ -206,15 +206,14 @@ describe('WorkdayProfile', () => {
     expect(energyChart.find('text').text()).toBe('4,000 kWh');
   });
 
-  it('shows the price as a line with a band over the HIGH hours and the threshold', () => {
+  it('shows the price as a line with the threshold of the HIGH hours', () => {
     const wrapper = mountWorkdayProfile();
     const priceChart = wrapper.findAll('svg')[1]!;
 
     expect(priceChart.findAll('path.stroke-brand')).toHaveLength(1);
-    expect(priceChart.findAll('rect.fill-bad\\/18')).toHaveLength(4);
-    expect(priceChart.findAll('line.stroke-bad')).toHaveLength(1);
+    expect(priceChart.findAll('line.stroke-bad\\/75')).toHaveLength(1);
     expect(priceChart.find('text.fill-bad').text()).toBe('High-price threshold');
-    expect(priceChart.findAll('text.fill-white\\/40')).toHaveLength(3);
+    expect(priceChart.findAll('text.fill-white\\/60')).toHaveLength(3);
   });
 
   it('highlights a hovered hour in both charts and describes it', async () => {
@@ -228,7 +227,17 @@ describe('WorkdayProfile', () => {
     const crosshair = wrapper.find('line.stroke-white\\/15');
     expect(Number.parseFloat(crosshair.attributes('x1')!)).toBeCloseTo(77.0833, 3);
     expect(wrapper.findAll('circle')).toHaveLength(1);
-    expect(wrapper.find('[data-tooltip]').text()).toBe('162 €/MWh18:003,932 kWh · 637 € per hour');
+    expect(wrapper.find('[data-tooltip]').text()).toBe(
+      '162 €/MWh18:003,932 kWh · 637 € per hourHigh-price hour',
+    );
+  });
+
+  it('names a high-price hour in the tooltip only when the hour is one', async () => {
+    const wrapper = mountWorkdayProfile();
+
+    await wrapper.findAll('svg')[0]!.find('[data-hour="6"]').trigger('pointerenter');
+
+    expect(wrapper.find('[data-tooltip]').text()).not.toContain('High-price hour');
   });
 
   it('removes the highlight when the pointer leaves the charts', async () => {

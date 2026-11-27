@@ -118,13 +118,21 @@ function barWidth(asset: AssetEnergyShare): string {
   return `${(asset.energyShare / largestEnergyShare.value) * 100}%`;
 }
 
-/** The selected asset stands out, the others step back. */
+/** The selected asset stands out. */
 function rowClass(asset: AssetEnergyShare): string {
+  if (asset.asset === props.selectedAsset) {
+    return 'bg-white/8';
+  }
+  return '';
+}
+
+/** The bars of the other assets step back, their text keeps its full contrast. */
+function barCellClass(asset: AssetEnergyShare): string {
   if (props.selectedAsset === null) {
     return '';
   }
   if (asset.asset === props.selectedAsset) {
-    return 'bg-white/8';
+    return '';
   }
   return 'opacity-50';
 }
@@ -133,18 +141,18 @@ function rowClass(asset: AssetEnergyShare): string {
 <template>
   <BaseCard title="Consumption by asset" is-flush>
     <template #aside>
-      <p v-if="period !== ''" class="text-[13px] text-white/60">{{ period }}</p>
+      <p v-if="period !== ''" class="text-[0.8125rem] text-white/60">{{ period }}</p>
     </template>
 
     <p
       v-if="hasError"
       role="alert"
-      class="mx-4 mb-4 rounded-xl bg-bad/15 px-4 py-3 text-sm text-bad sm:mx-6"
+      class="mx-4 mb-4 rounded-xl bg-bad/15 px-4 py-3 text-sm text-white sm:mx-6"
     >
       Data could not be loaded. Try again.
     </p>
 
-    <div v-if="assets.length > 0" class="overflow-x-auto pb-2">
+    <div v-if="assets.length > 0" class="overflow-x-auto">
       <table class="w-full text-start sm:min-w-3xl sm:table-fixed sm:whitespace-nowrap">
         <thead class="text-xs text-white/60">
           <tr>
@@ -159,7 +167,7 @@ function rowClass(asset: AssetEnergyShare): string {
               <button
                 v-if="column.field !== null"
                 type="button"
-                class="flex w-full cursor-pointer items-center gap-1 pt-1 pb-2.5 transition-colors duration-150 ease-out motion-reduce:transition-none hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand"
+                class="flex w-full cursor-pointer items-center gap-1 pt-1 pb-2.5 transition-colors duration-150 ease-out hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand"
                 :class="[column.paddingClass, alignmentClass(column)]"
                 @click="$emit('sort', column.field)"
               >
@@ -193,7 +201,7 @@ function rowClass(asset: AssetEnergyShare): string {
           <tr
             v-for="asset in assets"
             :key="asset.asset"
-            class="relative border-t border-white/5 transition-[opacity,background-color] duration-150 ease-out motion-reduce:transition-none hover:bg-white/4"
+            class="relative border-t border-white/5 transition-[background-color] duration-150 ease-out hover:bg-white/4"
             :class="rowClass(asset)"
           >
             <td class="h-14 px-4 py-2 sm:ps-6">
@@ -208,10 +216,13 @@ function rowClass(asset: AssetEnergyShare): string {
               </button>
               <p class="text-xs text-white/60">{{ formatAssetType(asset.assetType) }}</p>
             </td>
-            <td class="hidden px-4 sm:table-cell">
+            <td
+              class="hidden px-4 transition-opacity duration-150 ease-out sm:table-cell"
+              :class="barCellClass(asset)"
+            >
               <!-- Uncovered from left to right once, then it moves to its new width. -->
               <div
-                class="h-1.5 rounded-full bg-brand transition-[clip-path,width] duration-500 ease-out [clip-path:inset(0)] motion-reduce:transition-none starting:[clip-path:inset(0_100%_0_0)]"
+                class="h-1.5 rounded-full bg-brand transition-[clip-path,width] duration-300 ease-out [clip-path:inset(0)] motion-reduce:transition-none starting:[clip-path:inset(0_100%_0_0)]"
                 :style="{ width: barWidth(asset) }"
               />
             </td>

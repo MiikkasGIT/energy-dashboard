@@ -153,12 +153,12 @@ describe('EnergyByAsset', () => {
     });
 
     for (const row of wrapper.findAll('tbody tr')) {
-      expect(row.classes()).not.toContain('opacity-50');
+      expect(row.findAll('td')[1]!.classes()).not.toContain('opacity-50');
       expect(row.find('button').attributes('aria-pressed')).toBe('false');
     }
   });
 
-  it('marks the selected asset and dims the others', () => {
+  it('marks the selected asset and dims only the bars of the others', () => {
     const wrapper = mount(EnergyByAsset, {
       props: {
         assets,
@@ -170,8 +170,9 @@ describe('EnergyByAsset', () => {
     });
 
     const rows = wrapper.findAll('tbody tr');
-    expect(rows[0]!.classes()).toContain('opacity-50');
-    expect(rows[1]!.classes()).not.toContain('opacity-50');
+    expect(rows[0]!.classes()).not.toContain('opacity-50');
+    expect(rows[0]!.findAll('td')[1]!.classes()).toContain('opacity-50');
+    expect(rows[1]!.findAll('td')[1]!.classes()).not.toContain('opacity-50');
     expect(rows[1]!.classes()).toContain('bg-white/8');
     expect(rows[1]!.find('button').attributes('aria-pressed')).toBe('true');
   });

@@ -26,19 +26,19 @@ defineProps<Props>();
 
 <template>
   <div
-    class="grid gap-px overflow-hidden rounded-[20px] bg-white/10 min-[480px]:grid-cols-2 min-[900px]:grid-cols-4 sm:rounded-3xl"
+    class="surface grid overflow-hidden rounded-[20px] min-[30rem]:grid-cols-2 min-[56.25rem]:grid-cols-4 sm:rounded-3xl"
   >
-    <section class="group flex flex-col bg-module px-[18px] py-4">
-      <p class="mb-auto flex items-center gap-1.5 text-[13px] text-white/60">
+    <section class="group flex flex-col px-[18px] py-4">
+      <p class="mb-auto flex items-center gap-1.5 text-[0.8125rem] text-balance text-white/60">
         <SystemIcon
           name="thunder"
           :size="16"
           aria-hidden="true"
-          class="shrink-0 text-white/40 transition-colors duration-150 ease-out motion-reduce:transition-none group-hover:text-warn"
+          class="shrink-0 text-white/40 transition-colors duration-150 ease-out group-hover:text-white/70"
         />
         Consumption
       </p>
-      <p class="mt-1 text-[28px] tracking-[-0.03em] whitespace-nowrap">
+      <p class="mt-1 text-[1.75rem] leading-[1.2] tracking-[-0.03em] whitespace-nowrap">
         <span v-if="summary === null" class="text-white/60">–</span>
         <template v-else>
           {{ integerPart(formatEnergy(summary.totalEnergyMwh))
@@ -56,17 +56,19 @@ defineProps<Props>();
       />
       <p v-else class="text-xs text-white/60">{{ assetLabel }}</p>
     </section>
-    <section class="group flex flex-col bg-module px-[18px] py-4">
-      <p class="mb-auto flex items-center gap-1.5 text-[13px] text-white/60">
+    <section
+      class="group flex flex-col border-t border-white/10 min-[30rem]:border-s min-[30rem]:border-t-0 px-[18px] py-4"
+    >
+      <p class="mb-auto flex items-center gap-1.5 text-[0.8125rem] text-balance text-white/60">
         <SystemIcon
           name="coins"
           :size="16"
           aria-hidden="true"
-          class="shrink-0 text-white/40 transition-colors duration-150 ease-out motion-reduce:transition-none group-hover:text-good"
+          class="shrink-0 text-white/40 transition-colors duration-150 ease-out group-hover:text-white/70"
         />
         Weighted avg. price
       </p>
-      <p class="mt-1 text-[28px] tracking-[-0.03em] whitespace-nowrap">
+      <p class="mt-1 text-[1.75rem] leading-[1.2] tracking-[-0.03em] whitespace-nowrap">
         <span v-if="summary === null" class="text-white/60">–</span>
         <template v-else>
           {{ integerPart(formatPrice(summary.averagePricePaidEurMwh))
@@ -84,17 +86,19 @@ defineProps<Props>();
       />
       <p v-else class="text-xs text-white/60">Weighted by consumption</p>
     </section>
-    <section class="group flex flex-col bg-module px-[18px] py-4">
-      <p class="mb-auto flex items-center gap-1.5 text-[13px] text-white/60">
+    <section
+      class="group flex flex-col border-t border-white/10 min-[56.25rem]:border-s min-[56.25rem]:border-t-0 px-[18px] py-4"
+    >
+      <p class="mb-auto flex items-center gap-1.5 text-[0.8125rem] text-balance text-white/60">
         <SystemIcon
           name="clock"
           :size="16"
           aria-hidden="true"
-          class="shrink-0 text-white/40 transition-colors duration-150 ease-out motion-reduce:transition-none group-hover:text-brand"
+          class="shrink-0 text-white/40 transition-colors duration-150 ease-out group-hover:text-white/70"
         />
         Consumption in high-price hours
       </p>
-      <p class="mt-1 text-[28px] tracking-[-0.03em] whitespace-nowrap">
+      <p class="mt-1 text-[1.75rem] leading-[1.2] tracking-[-0.03em] whitespace-nowrap">
         <span v-if="summary === null" class="text-white/60">–</span>
         <template v-else>
           {{ integerPart(formatShare(summary.highPriceEnergyShare))
@@ -112,17 +116,19 @@ defineProps<Props>();
       />
       <p v-else class="text-xs text-white/60">Share of total consumption</p>
     </section>
-    <section class="group flex flex-col bg-module px-[18px] py-4">
-      <p class="mb-auto flex items-center gap-1.5 text-[13px] text-white/60">
+    <section
+      class="group flex flex-col border-t border-white/10 min-[30rem]:border-s min-[56.25rem]:border-t-0 px-[18px] py-4"
+    >
+      <p class="mb-auto flex items-center gap-1.5 text-[0.8125rem] text-balance text-white/60">
         <SystemIcon
           name="receipt"
           :size="16"
           aria-hidden="true"
-          class="shrink-0 text-white/40 transition-colors duration-150 ease-out motion-reduce:transition-none group-hover:text-bad"
+          class="shrink-0 text-white/40 transition-colors duration-150 ease-out group-hover:text-white/70"
         />
         Cost in high-price hours
       </p>
-      <p class="mt-1 text-[28px] tracking-[-0.03em] whitespace-nowrap">
+      <p class="mt-1 text-[1.75rem] leading-[1.2] tracking-[-0.03em] whitespace-nowrap">
         <span v-if="summary === null" class="text-white/60">–</span>
         <template v-else>
           {{ integerPart(formatShare(summary.highPriceCostShare))

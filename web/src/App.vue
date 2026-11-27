@@ -118,9 +118,15 @@ onMounted(loadEverything);
   <main class="mx-auto flex max-w-[1120px] flex-col gap-4 px-4 py-8 sm:py-12">
     <header class="mb-4 flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
       <div>
-        <h1 class="text-[32px] font-medium tracking-[-0.04em]">Energy dashboard</h1>
-        <p v-if="period === ''" class="text-white/60">Energy consumption and day-ahead prices</p>
-        <p v-else class="text-white/60">Energy consumption and day-ahead prices · {{ period }}</p>
+        <h1 class="text-[2rem] leading-[1.1] font-medium tracking-[-0.04em] text-balance">
+          Energy dashboard
+        </h1>
+        <p v-if="period === ''" class="mt-1 text-pretty text-white/60">
+          Energy consumption and day-ahead prices
+        </p>
+        <p v-else class="mt-1 text-pretty text-white/60">
+          Energy consumption and day-ahead prices · {{ period }}
+        </p>
       </div>
       <div class="flex flex-wrap items-center gap-1">
         <AssetFilterSelect

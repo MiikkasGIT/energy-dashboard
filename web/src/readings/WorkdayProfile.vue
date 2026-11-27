@@ -95,7 +95,7 @@ const chart = computed((): WorkdayChart => {
   return revealWorkdayChart(targetChart.value, hours, reveal.progress.value);
 });
 
-/** The scales and grids, the fill below the line and the HIGH markers fade in one after the other. */
+/** The scales and grids, the fill below the line and the threshold fade in one after the other. */
 const scaleOpacity = computed((): number => {
   return smoothstep(reveal.progress.value, 0.15, 0.7);
 });
@@ -156,17 +156,14 @@ function barOpacityClass(hour: WorkdayChartHour): string {
 </script>
 
 <template>
-  <BaseCard
-    title="Weekday load profile"
-    subtitle="Average hourly consumption and day-ahead price, Mon–Fri"
-  >
+  <BaseCard title="Weekday load profile">
     <!-- Stays empty until the hours are loaded, then the charts fade in once. -->
     <div
       v-if="workdayProfile.length > 0"
-      class="transition-opacity duration-250 ease-out motion-reduce:transition-none starting:opacity-0"
+      class="transition-opacity duration-250 ease-out starting:opacity-0"
       @pointerleave="clearHoveredHour"
     >
-      <p class="text-[11px] text-white/60">Consumption (kWh)</p>
+      <p class="text-[0.8125rem] text-white/60">Consumption (kWh)</p>
       <svg
         width="100%"
         :height="CHART_HEIGHT"
@@ -182,7 +179,11 @@ function barOpacityClass(hour: WorkdayChartHour): string {
             :y2="chart.energyScaleTop"
             class="stroke-white/8"
           />
-          <text x="0" :y="chart.energyScaleTop - 5" class="fill-white/40 text-[11px] tabular-nums">
+          <text
+            x="0"
+            :y="chart.energyScaleTop - 5"
+            class="fill-white/60 text-[0.8125rem] tabular-nums"
+          >
             {{ chart.energyScaleLabel }}
           </text>
         </g>
@@ -209,7 +210,7 @@ function barOpacityClass(hour: WorkdayChartHour): string {
         />
       </svg>
 
-      <p class="mt-5 text-[11px] text-white/60">Day-ahead price (€/MWh)</p>
+      <p class="mt-5 text-[0.8125rem] text-white/60">Day-ahead price (€/MWh)</p>
       <div class="relative mt-2">
         <svg
           width="100%"
@@ -241,22 +242,10 @@ function barOpacityClass(hour: WorkdayChartHour): string {
               <rect width="100%" :height="CHART_HEIGHT" :fill="`url(#${edgeGradientId})`" />
             </mask>
           </defs>
-          <g :opacity="thresholdOpacity">
-            <template v-for="hour in chart.hours" :key="hour.hourOfDay">
-              <rect
-                v-if="hour.isHighPrice"
-                :x="hour.columnStart"
-                y="0"
-                :width="COLUMN_WIDTH"
-                :height="CHART_HEIGHT"
-                class="fill-bad/18"
-              />
-            </template>
-          </g>
           <g :opacity="scaleOpacity">
             <g v-for="gridLine in chart.priceGridLines" :key="gridLine.label">
               <line x1="0" x2="100%" :y1="gridLine.top" :y2="gridLine.top" class="stroke-white/6" />
-              <text x="0" :y="gridLine.top - 5" class="fill-white/40 text-[11px] tabular-nums">
+              <text x="0" :y="gridLine.top - 5" class="fill-white/60 text-[0.8125rem] tabular-nums">
                 {{ gridLine.label }}
               </text>
             </g>
@@ -268,13 +257,13 @@ function barOpacityClass(hour: WorkdayChartHour): string {
               :y1="chart.thresholdTop"
               :y2="chart.thresholdTop"
               stroke-dasharray="4 4"
-              class="stroke-bad"
+              class="stroke-bad/75"
             />
             <text
               x="100%"
               :y="chart.thresholdTop - 5"
               text-anchor="end"
-              class="fill-bad text-[11px] font-semibold"
+              class="fill-bad text-[0.8125rem]"
             >
               High-price threshold
             </text>
@@ -340,13 +329,17 @@ function barOpacityClass(hour: WorkdayChartHour): string {
           :class="tooltipClass(hoveredHour)"
           :style="{ left: hoveredHour.columnCentre, top: `${hoveredHour.priceTop}px` }"
         >
-          <p class="text-[13px] font-semibold tabular-nums">{{ hoveredHour.priceLabel }}</p>
-          <p class="text-[11px] text-white/60">{{ hoveredHour.hourLabel }}</p>
-          <p class="text-[11px] text-white/60 tabular-nums">{{ hoveredHour.energyAndCostLabel }}</p>
+          <p class="text-[0.8125rem] font-semibold tabular-nums">{{ hoveredHour.priceLabel }}</p>
+          <p class="text-xs text-white/60">{{ hoveredHour.hourLabel }}</p>
+          <p class="text-xs text-white/60 tabular-nums">{{ hoveredHour.energyAndCostLabel }}</p>
+          <p v-if="hoveredHour.isHighPrice" class="text-xs text-bad">High-price hour</p>
         </div>
       </div>
 
-      <div class="relative mt-1.5 h-4 text-[11px] text-white/60" :style="{ opacity: scaleOpacity }">
+      <div
+        class="relative mt-1.5 h-5 text-[0.8125rem] text-white/60"
+        :style="{ opacity: scaleOpacity }"
+      >
         <p
           v-for="hourLabel in hourLabels"
           :key="hourLabel.text"

@@ -56,7 +56,7 @@ describe('ReadingsKpiRow', () => {
     ]);
   });
 
-  it('shows an icon before each label that takes its colour when the card is hovered', () => {
+  it('shows a grey icon before each label that gets lighter when the card is hovered', () => {
     const wrapper = mount(ReadingsKpiRow, {
       props: {
         summary,
@@ -66,18 +66,11 @@ describe('ReadingsKpiRow', () => {
       },
     });
 
-    const hoverClasses: string[] = [];
     for (const card of wrapper.findAll('section')) {
       const icon = card.find('p svg');
       expect(icon.classes()).toContain('text-white/40');
-      hoverClasses.push(icon.classes().find((name) => name.startsWith('group-hover:'))!);
+      expect(icon.classes()).toContain('group-hover:text-white/70');
     }
-    expect(hoverClasses).toEqual([
-      'group-hover:text-warn',
-      'group-hover:text-good',
-      'group-hover:text-brand',
-      'group-hover:text-bad',
-    ]);
   });
 
   it('shows the change against the previous period under each figure, green down and red up', () => {
