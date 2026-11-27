@@ -5,7 +5,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['**/node_modules/**', '**/dist/**', '**/coverage/**', 'api/drizzle/**'],
+    ignores: ['**/node_modules/**', '**/dist/**', '**/coverage/**', 'api/drizzle/**', '.vercel/**'],
   },
   js.configs.recommended,
   tseslint.configs.recommended,
