@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
+    "dev": "npm run db:setup && tsx watch src/server.ts",
+    "db:setup": "tsx src/db/setup.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
